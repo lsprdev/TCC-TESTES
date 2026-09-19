@@ -1,0 +1,74 @@
+% Adaptado do modelo pessoal lsprdev/TCC. Compilar com pdfLaTeX e BibTeX.
+\documentclass[12pt,oneside,a4paper,brazil]{abntex2}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,indentfirst,graphicx,xcolor}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{amsmath,amssymb,enumitem,listings,xurl,etoolbox,float,needspace}
+\usepackage[alf]{abntex2cite}
+\definecolor{institucional}{HTML}{185C40}
+\definecolor{fundocodigo}{HTML}{F4F5F4}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist{nosep,leftmargin=*,topsep=0.3em}
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Lista de códigos}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+ keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{gray!35},
+ backgroundcolor=\color{fundocodigo},numbers=left,numberstyle=\tiny,
+ numbersep=7pt,captionpos=b,tabsize=4,
+ literate={á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1
+ {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1
+ {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1 {Á}{{\'A}}1 {É}{{\'E}}1
+ {Ç}{{\c C}}1 {Ã}{{\~A}}1}
+\input{definicoes}
+\instituicao{Instituto Federal Catarinense -- IFC\par Campus Araquari\par Bacharelado em Sistemas de Informação}
+\tipotrabalho{Projeto de Trabalho de Conclusão de Curso}
+\preambulo{Projeto de Trabalho de Conclusão de Curso apresentado ao Bacharelado em Sistemas de Informação do Instituto Federal Catarinense, Campus Araquari. Proposta de desenvolvimento e avaliação experimental de um artefato, segundo Design Science Research.}
+\hypersetup{pdftitle={Políticas de contexto na geração de testes unitários por agentes de programação},
+ pdfauthor={Gabriel Lopes Pereira},pdfsubject={Projeto de TCC e protocolo experimental com DSR},
+ hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=institucional,bookmarksdepth=3}
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.08cm}
+\settocdepth{section}
+\maxtocdepth{section}
+\AtBeginEnvironment{longtable}{\small\SingleSpacing}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+\pretextual
+\imprimircapa
+\imprimirfolhaderosto{}
+\input{resumo}
+\begin{siglas}
+ \item[API] Interface de Programação de Aplicações
+ \item[AST] Árvore de Sintaxe Abstrata
+ \item[CLI] Interface de Linha de Comando
+ \item[DSR] Design Science Research
+ \item[IFC] Instituto Federal Catarinense
+ \item[JSONL] JSON Lines
+ \item[LLM] Large Language Model
+ \item[MS] Escore de mutação
+ \item[Q] Efetividade operacional por tarefa
+ \item[RAG] Retrieval-Augmented Generation
+ \item[TCC] Trabalho de Conclusão de Curso
+\end{siglas}
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+\textual
+\input{introducao}
+\input{referencial}
+\input{metodologia}
+\input{artefato}
+\input{experimentos}
+\input{planejamento}
+\input{conclusao}
+\postextual
+\bibliography{referencias}
+\begin{apendicesenv}
+\input{apendices}
+\end{apendicesenv}
+\end{document}

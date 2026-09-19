@@ -1,0 +1,91 @@
+\chapter{Metodologia}
+\label{cap:metodologia}
+
+\section{Enquadramento da pesquisa}
+
+Esta pesquisa será desenvolvida segundo a \textit{Design Science Research} (DSR), com construção de um artefato e avaliação experimental de sua aplicação. O problema de projeto consiste em disponibilizar contexto a agentes de programação de forma controlada e produzir evidências sobre a efetividade e o consumo de recursos dos testes gerados. A pesquisa terá caráter aplicado, com análise quantitativa complementada por inspeção qualitativa de falhas. Este capítulo descreve um protocolo prospectivo: os experimentos, a seleção definitiva das unidades e a implementação integral do artefato ainda serão realizados.
+
+\citeonline{hevner2004} incluem métodos e instanciações entre as formas de artefato e destacam a necessidade de avaliar sua utilidade. Neste trabalho, o artefato reunirá um método de construção e acesso ao contexto, sua implementação em uma aplicação de linha de comando e um protocolo rastreável de avaliação. O conhecimento produzido deverá explicar as relações observadas entre políticas, efetividade e recursos, dentro das condições estudadas. A utilidade não depende de uma política predeterminada vencer: constatar ganho pequeno, custo excessivo ou falhas de isolamento também pode orientar decisões, desde que apoiado em avaliação adequada.
+
+O processo adotará as seis atividades de \citeonline{peffers2007}, com a seguinte aplicação proposta:
+
+\begin{enumerate}
+\item \textbf{Identificação do problema e motivação:} examinar dificuldades de geração e a possibilidade de acesso a informações além do contexto declarado.
+\item \textbf{Definição dos objetivos da solução:} estabelecer requisitos de controle, rastreabilidade, avaliação e medição de recursos.
+\item \textbf{Projeto e desenvolvimento:} implementar construtor de contexto, adaptadores, orquestrador e avaliador.
+\item \textbf{Demonstração:} executar o fluxo completo em tarefas do piloto e registrar suas evidências.
+\item \textbf{Avaliação:} verificar o artefato e comparar os tratamentos sob protocolo congelado.
+\item \textbf{Comunicação:} apresentar monografia, artefatos de reprodução, resultados e limitações.
+\end{enumerate}
+
+O piloto terá finalidade formativa, pois seus resultados permitirão corrigir o artefato. A coleta principal terá finalidade somativa, com configurações estabilizadas. Ambas ocorrerão em ambiente controlado de laboratório. Essa classificação utiliza a distinção entre finalidade e ambiente do FEDS \cite{venable2016}; o emprego de código de projetos reais não equivale a uma avaliação naturalística com equipes de desenvolvimento.
+
+\section{Requisitos e avaliação do artefato}
+
+A implementação proposta utilizará Python, favorecendo a integração entre análise de código, execução de processos e tratamento de dados. A interface principal será uma CLI. Arquivos de configuração, manifestos e registros estruturados serão suficientes; uma interface gráfica não integra os requisitos do estudo. Ferramentas existentes poderão ser reutilizadas com identificação de versões, licenças e adaptações. A contribuição não consiste em reimplementar parsers ou instrumentos de cobertura.
+
+O artefato deverá: construir pacotes determinísticos; aplicar permissões coerentes com cada política; iniciar sessões independentes; executar validação limitada; medir qualidade e recursos; preservar falhas e permitir recálculo das métricas. Sua aceitação será verificada pelos seguintes critérios operacionais:
+
+\begin{itemize}
+\item configurações iguais produzem pacotes com o mesmo hash;
+\item ambos os agentes recebem os mesmos bytes de contexto para uma unidade e política;
+\item cada trajetória possui identificação, configuração, submissões e resultado rastreáveis;
+\item o código de produção permanece inalterado;
+\item os ensaios definidos de leitura e exfiltração de arquivos não autorizados são bloqueados;
+\item as métricas podem ser reconstruídas a partir dos registros preservados.
+\end{itemize}
+
+Esses critérios avaliam o funcionamento do instrumento. A comparação entre políticas avaliará sua aplicação ao problema de geração. A realização de ensaios de isolamento não será apresentada como prova formal de segurança contra qualquer programa; serão documentadas as barreiras e situações efetivamente verificadas.
+
+\section{Desenho experimental}
+
+O estudo principal será fatorial e pareado, com dois projetos Python, oito unidades focais por projeto, dois sistemas agentivos, quatro políticas de contexto e três repetições por combinação. A matriz resultará em:
+
+\begin{equation}
+N=2\times8\times2\times4\times3=384.
+\end{equation}
+
+Cada trajetória corresponde a uma sessão nova para gerar uma suíte de testes de uma função ou método. Uma suíte poderá conter vários casos; o número de casos não será confundido com o número de trajetórias. As políticas C0, C1, C2 e C3 serão tratamentos categóricos, não posições de uma escala linear de quantidade de contexto. Elas distinguem implementação focal, estrutura local, evidências de uso e recuperação estruturada, conforme operacionalização apresentada no protocolo técnico.
+
+Codex e Claude Code serão comparados como sistemas completos, nas versões e configurações registradas. Eventuais diferenças incluirão modelo, ferramentas e mecanismos internos. A integração de cada sistema ao ambiente restrito deverá ser comprovada no piloto; não se presumirá que sua CLI oferece todos os controles necessários. Uma substituição por chamadas diretas a modelos alteraria o objeto da comparação e exigiria revisão explícita do escopo.
+
+O desfecho principal será a efetividade por tarefa, combinando validade da suíte e escore de mutação com regras explícitas para saídas inválidas. Custo por tarefa será o principal eixo de recursos. Validade inicial e final, cobertura focal, tempo e reparos serão medidas complementares. As definições, denominadores e tratamento de ausências constam do capítulo de experimentos. Nenhuma métrica isolada será interpretada como prova de correção semântica completa.
+
+\section{Projetos e unidades focais}
+
+Django e Sphinx são os candidatos prioritários, por pertencerem ao mesmo ecossistema Python e oferecerem código modular com rotinas potencialmente avaliáveis sem serviços externos. Seus repositórios e manifestos foram inspecionados para identificar candidatas; a executabilidade do ambiente e a elegibilidade das funções dependerão do piloto \cite{django2026,sphinx2026}. Os snapshots de descoberta não substituem os commits definitivos, que serão congelados antes da coleta.
+
+Manter a linguagem constante reduz a mistura entre política de contexto e diferenças de ecossistema. Entretanto, dois repositórios não permitem isolar causalmente o efeito do porte: arquitetura, finalidade e organização também variam. Os resultados serão apresentados por projeto, e as conclusões permanecerão restritas aos casos e às unidades observadas.
+
+Será elaborado um inventário inicial de aproximadamente quinze candidatas por projeto. A ficha conterá símbolo qualificado, arquivo e intervalo, tamanho, ramificações, dependências locais, recursos externos, fixtures, testes de referência e fontes possíveis de contexto. Os critérios iniciais de elegibilidade serão:
+
+\begin{itemize}
+\item comportamento observável e execução determinística sem rede externa;
+\item ambiente reproduzível e testes de referência relevantes executáveis;
+\item preservação da implementação real, sem substituição por versão simplificada;
+\item pacotes focal e estrutural dentro dos limites estabelecidos;
+\item lógica não trivial e inventário suficiente de mutantes elegíveis;
+\item ausência de instabilidade persistente ou dependência externa incompatível com o avaliador.
+\end{itemize}
+
+O mínimo inicial de dez mutantes elegíveis por unidade será avaliado no piloto. Não se exigirá que a suíte de referência mate todos esses mutantes. A dificuldade de um agente para gerar testes não constituirá motivo de exclusão quando o ambiente da tarefa funcionar corretamente.
+
+Propõe-se selecionar quatro unidades por projeto com nenhuma ou uma dependência local externa ao arquivo e quatro com duas ou mais. As relações serão contadas antes da geração e o número exato será preservado. Esses cortes são operacionais e poderão ser ajustados antes do congelamento, caso o inventário não ofereça candidatas suficientes. Dentro de cada estrato, será realizado sorteio com semente registrada, evitando concentrar todas as unidades em um único arquivo. Exclusões e substituições terão justificativa anterior à inspeção das saídas principais.
+
+Os testes que exercitam diretamente a unidade focal serão reservados. Casos indiretos serão investigados por análise de referências e, quando possível, rastreamento da suíte original. Testes vizinhos autorizados servirão às convenções de C2; exemplos ambíguos serão excluídos do pacote. Essa restrição reduz acesso direto aos oráculos existentes, mas não elimina possível conhecimento prévio dos modelos sobre repositórios públicos.
+
+\section{Piloto, pareamento e controle da execução}
+
+O piloto utilizará quatro unidades adicionais: duas por projeto, submetidas aos dois agentes e às quatro políticas, com uma repetição. Serão 32 trajetórias, separadas das 384 principais. Seu objetivo será confirmar compatibilidade, isolamento, instrumentação, custos e duração da mutação. Limites e ferramentas poderão ser corrigidos nessa fase; posteriormente, o protocolo e seus manifestos serão congelados.
+
+Cada unidade principal receberá todas as combinações de agente e política. A ordem será sorteada dentro de blocos por unidade e repetição, distribuindo as condições ao longo dos períodos de execução. A semente reproduzirá a ordem planejada, mas não tornará determinísticas as respostas dos provedores. Sessões, históricos e arquivos gerados não serão compartilhados entre trajetórias.
+
+Serão registrados commits, versões das dependências e agentes, identificadores dos modelos, configurações de esforço, imagens, recursos e limites externos. Um mesmo nome comercial de esforço não será considerado garantia de computação interna equivalente. Mudanças detectadas nos serviços exigirão registro e avaliação dos blocos afetados.
+
+Cada trajetória permitirá até três validações, incluindo a inicial, portanto no máximo dois reparos. A primeira submissão será preservada antes do feedback. A suíte final será a última submissão completa, segundo as regras de encerramento, sem escolha retrospectiva baseada na cobertura. Cobertura e mutação serão medidas externamente e não orientarão os reparos. A investigação de falhas de infraestrutura ficará separada de falhas de geração, evitando repetições seletivas até obter sucesso.
+
+\section{Síntese do plano de análise e viabilidade}
+
+As três repetições serão tratadas como medidas repetidas da mesma unidade. Haverá dezesseis blocos focais, e não 384 funções independentes. Serão priorizadas diferenças pareadas entre políticas adjacentes dentro de cada agente, acompanhadas de dispersão, magnitude e incerteza. Comparações entre agentes e estratos serão secundárias. A orientação geral de considerar a aleatoriedade dos algoritmos é sustentada por \citeonline{arcuri2014}; a quantidade de repetições e as decisões analíticas deste protocolo são escolhas de escopo, não números prescritos por essa referência.
+
+A janela proposta de trabalho será de 14 de setembro a 13 de outubro de 2026, condicionada à viabilidade demonstrada no piloto e com escrita em paralelo. Não corresponde a uma data institucional confirmada. Se o custo exigir redução, será possível adotar seis unidades por projeto, totalizando 288 trajetórias, antes da coleta principal. C4 permanecerá como extensão opcional, acrescentando 96 trajetórias ao desenho de oito unidades. Mudanças posteriores não poderão ser motivadas pela preferência por resultados favoráveis. Os produtos finais serão o artefato, seus manifestos, evidências, análise reproduzível, monografia e apresentação.

@@ -1,0 +1,56 @@
+# Saídas de compilação e arquivos temporários do projeto
+/.build/
+/TCC-IFC.pdf
+
+# Arquivos auxiliares do LaTeX, BibTeX e latexmk
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lol
+*.lot
+*.out
+*.run.xml
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.synctex.gz(busy)
+*.toc
+*.xdv
+*.dvi
+*.nav
+*.snm
+*.vrb
+
+# Metadados e caches da instalação local do TeX Live.
+# Os scripts e pacotes em .texmf/scripts/ e .texmf/tex/ são versionados.
+/.texmf/tlpkg/
+/.texmf/web2c/
+/.texmf/ls-R
+
+# Ambientes virtuais, bytecode e caches de testes Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Arquivos locais do sistema, editor e sessão
+.DS_Store
+._*
+*.swp
+*.swo
+*~
+/codex.txt
+.env
+.env.*
+!.env.example

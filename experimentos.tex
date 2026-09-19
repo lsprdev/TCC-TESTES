@@ -1,0 +1,132 @@
+\chapter{Execução e análise dos experimentos}
+\label{cap:experimentos}
+\section{Separação dos ambientes e controle de acesso}
+A preparação, a geração e a avaliação terão papéis distintos. O ambiente do pesquisador conterá o checkout de referência, os testes originais, os índices e os manifestos. O ambiente do agente conterá somente pacote de contexto, ferramentas permitidas e diretório de saída. O avaliador conterá a produção completa e as dependências fixadas, mas não disponibilizará os testes reservados à execução dos testes gerados.
+
+Uma branch ou um worktree separa alterações, mas não impede leitura. Por isso, a restrição será realizada por montagens, permissões e isolamento de processos, acompanhados de testes no piloto. O ambiente do agente não terá checkout completo, histórico Git, instalação importável do projeto, caches de código, socket de gerenciamento de containers ou volumes pessoais. A produção será montada como somente leitura no avaliador, e seus hashes serão conferidos antes e depois.
+
+A geração precisará acessar o serviço de inferência autorizado. A saída de rede ficará restrita aos endpoints necessários, sem navegação, busca externa ou download do repositório. O avaliador não terá rede nem credenciais dos provedores. O agente não escolherá comandos arbitrários para executar no avaliador: enviará um arquivo a uma operação restrita de validação.
+
+\subsection{Feedback limitado e mensurável}
+O avaliador não devolverá stdout, stderr, valores esperados ou obtidos, nomes de casos parametrizados ou mensagens arbitrárias de exceção. Esses campos podem transportar conteúdo lido pelo próprio teste, inclusive código oculto. Remover caminhos de um traceback não seria proteção suficiente.
+
+A resposta conterá etapa, categoria de falha de uma enumeração fechada e, quando disponível, linha do arquivo submetido. Exceções personalizadas serão convertidas para categoria genérica. Erros sintáticos poderão ser descritos a partir do teste já conhecido pelo agente. Os logs completos ficarão disponíveis apenas ao pesquisador.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Exemplo do feedback permitido}]
+{
+  "status": "failed",
+  "phase": "execution",
+  "code": "ASSERTION_FAILURE",
+  "submitted_test_line": 12
+}
+\end{lstlisting}
+\end{minipage}
+
+Mesmo uma resposta binária de sucesso ou falha informa algo sobre o comportamento. Portanto, o estudo avaliará políticas de contexto \textit{com feedback limitado}, e não ausência absoluta de informação dinâmica. O formato e o número máximo de respostas serão comuns; o conteúdo poderá variar conforme os testes submetidos.
+
+O piloto incluirá arquivos sentinela e tentativas de leitura por caminho relativo, link simbólico, importação, introspecção, subprocesso, saída textual, mensagens de exceção e nomes parametrizados. O objetivo será verificar que os sentinelas não aparecem em canais visíveis ao agente. Esses ensaios sustentam as barreiras testadas, mas não constituem prova formal contra toda possível exfiltração. Um vazamento observado bloqueará o início da coleta até sua correção.
+
+\section{Ciclo completo de uma trajetória}
+Uma trajetória será identificada por projeto, unidade focal, agente, política e repetição. Por exemplo, \texttt{sphinx-U07-claude-C2-r02} designa uma sessão específica, sem reutilização de histórico de outras tarefas.
+
+\begin{enumerate}
+ \item Selecionar a próxima célula da ordem sorteada e conferir os hashes de configuração, contexto e ambiente.
+ \item Criar uma sessão nova, fornecer o envelope e o pacote e iniciar a medição de tempo e recursos.
+ \item Receber a primeira submissão completa, salvando-a de forma imutável como \texttt{attempt\_1.py}, antes de qualquer feedback.
+ \item Executar a primeira validação. Se houver sucesso com testes ativos coletados, encerrar a geração. Caso contrário, retornar o diagnóstico limitado.
+ \item Permitir uma segunda e, se necessária, uma terceira submissão. São \textbf{três validações totais e até dois reparos}, com todas as versões preservadas.
+ \item Encerrar por sucesso, terceira validação ou limite temporal. A última submissão completa será a saída final; não selecionar retrospectivamente a versão de maior cobertura.
+ \item Executar a suíte final em três processos limpos, sem fornecer os resultados ao agente. Registrar estabilidade observada, sem afirmar que três execuções garantem determinismo.
+ \item Medir cobertura focal inicial e final. Realizar mutação somente sobre a versão final, fora do ciclo de geração.
+ \item Consolidar métricas, erros, custos e evidências, mantendo também os casos inválidos e incompletos.
+\end{enumerate}
+
+O limite inicial será cinco minutos por trajetória, incluindo as validações solicitadas, com até sessenta segundos por validação. Inicialização das imagens será preparada antes da medição; as convenções exatas de tempo ficarão congeladas após o piloto. Verificação final, cobertura e mutação terão tempos próprios. Se o prazo terminar durante um reparo, a última submissão completa permanecerá como final, e a interrupção será anotada.
+
+A primeira submissão define o resultado \textit{first-pass}. A comparação entre essa versão e a final mostrará o que o reparo acrescentou em executabilidade e cobertura, juntamente com seus tokens e tempo adicionais. Não se confundirá aumento do número de tentativas com melhora obtida na primeira geração.
+
+\section{Preparação dos projetos e execução dos testes}
+O pesquisador escolherá um runtime Python comum aos dois projetos e fixará dependências e versões. Os manifestos inspecionados de Django e Sphinx exigem Python 3.12 ou superior; a versão específica e a compatibilidade das unidades serão validadas no piloto \cite{django2026,sphinx2026}. Os utilitários selecionados serão avaliados com um executor externo de pytest e o setup mínimo necessário. Não se presumirá que a suíte oficial inteira do Django usa o mesmo fluxo do Sphinx.
+
+Antes da comparação, testes de referência relevantes deverão passar. Essa verificação comprova o funcionamento do ambiente para a unidade, sem somar os testes existentes à suíte produzida pelo agente. A avaliação de força considerará apenas a suíte gerada e as fixtures comuns estritamente necessárias.
+
+\begin{lstlisting}[caption={Comandos ilustrativos dentro do avaliador}]
+python -m pytest -q /work/generated/test_focal.py
+python -m coverage run --branch --source=/work/project \
+    -m pytest -q /work/generated/test_focal.py
+python -m coverage json -o /work/results/coverage.json
+\end{lstlisting}
+
+Os caminhos representam a organização proposta. Eles dependem da imagem e das configurações a implementar. A CLI não será considerada validada apenas porque esses comandos existem na documentação.
+
+\section{Validade e cobertura focal}
+A análise distinguirá sintaxe válida, coleta de testes, execução bem-sucedida e conformidade. A validade operacional final $V$ valerá um quando houver pelo menos um teste ativo, execução da unidade focal, aprovação nas verificações finais e atendimento às regras de escopo. Nos demais casos atribuíveis à geração, $V$ valerá zero.
+
+Suítes compostas apenas de \textit{skip} ou \textit{xfail}, ausência de verificação comportamental, alteração da produção, cópia de testes reservados e mock da própria unidade não satisfarão a validade. Verificações de exceção esperada contam como assertivas. Uma triagem automática ajudará a localizar problemas, mas não será apresentada como prova de conformidade semântica. Todas as suítes finais receberão revisão básica, preferencialmente com os rótulos de agente e política ocultos.
+
+A cobertura focal de linhas será a razão entre linhas executáveis cobertas e linhas elegíveis da unidade. A cobertura de ramificações será a razão entre saídas de ramificação cobertas e saídas elegíveis. O mapeamento considerará origem dos arcos dentro da unidade e uma regra fixa para funções aninhadas, validada em exemplos no piloto. Uma unidade sem ramificações terá resultado não aplicável nessa métrica \cite{coverageBranch}.
+
+Cobertura obtida parcialmente durante uma execução que falha poderá ser guardada como diagnóstico, mas aparecerá identificada como tal. O relatório não apresentará a porcentagem global de um arquivo ou repositório como se fosse a cobertura focal. Também não interpretará cobertura alta como demonstração de correção: o teste pode executar um caminho sem conferir adequadamente seu resultado \cite{inozemtseva2014}.
+
+\section{Mutação com inventário comum}
+\subsection{Construção do inventário}
+Antes de executar os agentes, será preparado um conjunto de mutantes de cada unidade. Um mutante corresponde a uma alteração localizada, como troca de operador relacional, inversão de condição ou mudança de constante. O manifesto guardará operador, posição, diff, ferramenta, versão e identificador.
+
+O ponto de partida será até quarenta mutantes elegíveis por unidade, amostrados com semente e distribuição entre operadores e posições. O mínimo inicial de dez será examinado no piloto. As mesmas alterações serão usadas em todos os agentes, políticas e repetições. O inventário não dependerá da cobertura dos testes gerados nem exigirá que cada mutante seja morto pela suíte original.
+
+Serão removidos, para todas as condições, mutantes estruturalmente inválidos e equivalentes cuja equivalência seja demonstrada e registrada. Sobrevivência não será tomada como prova de equivalência. Uma falha de importação no programa mutado poderá ser comportamento defeituoso detectável; não será motivo automático de exclusão.
+
+\subsection{Escolha e adaptação da ferramenta}
+mutmut é um candidato inicial, e Cosmic Ray é uma alternativa. A documentação de mutmut descreve seleção de funções chamadas e opções de restrição por cobertura. Portanto, desativar somente a filtragem por linhas cobertas não garante que todas as condições compartilhem o inventário. O piloto deverá confirmar uma integração que gere e execute patches fixos, ou escolher outro executor antes de congelar o estudo \cite{mutmutDocs,cosmicrayDocs}.
+
+A geração do inventário e a execução de cada mutante serão separadas. Mutantes não cobertos permanecerão no denominador. Se o instrumento não conseguir registrar essa situação, sua configuração será inadequada ao experimento. A limitação de custo e a presença de equivalentes justificam combinar mutação, cobertura e inspeção, sem tratar mutantes como representação completa de defeitos reais \cite{jia2011,just2014}.
+
+\subsection{Escore e tratamento de falhas}
+Sejam $M_u$ o número fixo de mutantes elegíveis da unidade $u$, $K_r$ os mortos pela suíte da trajetória $r$ e $T_r$ os que atingirem timeout. Para uma suíte válida e medição completa:
+\[
+ MS_r = \frac{K_r}{M_u}.
+\]
+No escore conservador, timeouts continuarão no denominador e não contarão como mortos. Uma análise de sensibilidade apresentará $(K_r+T_r)/M_u$. Falha comprovada de infraestrutura será registrada como medição ausente, e não como sobrevivência ou sucesso.
+
+O desfecho primário $Q_r$, denominado efetividade operacional por tarefa, será:
+\[
+Q_r =
+\begin{cases}
+0, & \text{saída inválida por motivo atribuível à geração};\\
+MS_r, & \text{saída válida e medição de mutação completa};\\
+\mathrm{NA}, & \text{medição indisponível por infraestrutura}.
+\end{cases}
+\]
+Essa definição evita multiplicar zero por uma métrica não calculada. $Q$ é uma escolha deste protocolo, não uma métrica atribuída à literatura. O relatório também exibirá $V$ e $MS$ entre as suítes válidas, com seus denominadores, evitando esconder taxas de falha.
+
+\textbf{Exemplo hipotético}: entre quarenta mutantes, 24 são mortos, 14 sobrevivem e dois atingem timeout. O escore conservador é 60\% e o limite superior de sensibilidade é 65\%. Se a suíte for inválida, $Q=0$ e $MS$ condicionado não se aplica. Se o avaliador cair, o resultado é ausente, acompanhado do motivo. Nenhum desses números descreve uma execução real do TCC.
+
+\section{Recursos e custo}
+Serão preservados eventos brutos de uso e suas categorias: entrada, entrada em cache, saída e outras cobranças expostas pelo provedor. A normalização usará categorias mutuamente exclusivas, sem contar cache duas vezes. O custo de uma trajetória somará todas as chamadas e cobranças identificáveis, inclusive reparos.
+
+Se a modalidade de acesso for assinatura sem cobrança observável por chamada, o gasto da assinatura será informado separadamente. Tokens e tempo continuarão sendo métricas úteis. Custo equivalente de API, se calculado, aparecerá como estimativa com modelo, preços e data compatíveis, sem ser confundido com gasto efetivo.
+
+\[
+\text{Custo por suíte válida}
+=\frac{\text{custo total da condição}}{\text{número de suítes válidas}}.
+\]
+Se não houver suítes válidas, a razão será indefinida, e o custo consumido será mostrado. Serão separados tempo de geração, validação, mutação, preparação e esforço humano de curadoria. C2/C3 não receberão preparação gratuita na interpretação econômica. Qualquer amortização informará o número de tarefas sobre o qual foi distribuída.
+
+\section{Análise quantitativa}
+As dezesseis unidades focais serão os blocos principais da comparação. As três repetições de cada condição são medidas repetidas: 384 trajetórias não equivalem a 384 unidades independentes. A primeira síntese calculará a média de $Q$ por unidade e condição, a validade e a dispersão entre repetições. Custo e tempo terão médias para planejamento, além de medianas e intervalos interquartis para descrever assimetria.
+
+Os contrastes principais serão C1--C0, C2--C1 e C3--C2, dentro de cada agente. A diferença será calculada nas mesmas unidades. As comparações entre agentes e entre estratos de dependência serão secundárias. Serão mostrados resultados por projeto e uma síntese com peso igual para cada unidade.
+
+Intervalos exploratórios poderão ser obtidos por bootstrap estratificado por projeto, com dez mil reamostragens de unidades inteiras e semente publicada. Cada reamostragem manterá juntas todas as políticas e repetições da unidade. O procedimento não criará diversidade de projetos nem corrigirá dependência residual entre funções do mesmo módulo. A inferência permanecerá condicionada aos casos selecionados \cite{arcuri2014}.
+
+Se forem empregados testes de hipótese, os pressupostos serão examinados antes de escolher o teste. Wilcoxon requer cuidado com simetria, zeros e empates; permutação pareada depende de condições de troca sob a hipótese nula. Nesse caso, será aplicada correção de Holm à família dos seis contrastes principais. A análise dará prioridade à magnitude, incerteza e consistência por unidade, e não dependerá de obter significância.
+
+Uma margem de relevância prática, por exemplo cinco pontos percentuais de $Q$, poderá ser acordada antes da coleta e justificada como critério de decisão. A ausência de diferença estatisticamente significativa não demonstrará equivalência. Caso a precisão seja insuficiente, a conclusão indicará que os dados não permitiram distinguir as políticas.
+
+\section{Análise qualitativa e resultados a apresentar}
+Além da revisão básica de conformidade, será realizada inspeção aprofundada de 32 suítes finais: uma repetição de duas unidades por projeto, uma de cada estrato, nas oito combinações de agente e política. A escolha será fixada antes da leitura dos resultados. Serão examinados fundamento das expectativas, fronteiras, mocks, legibilidade e falhas recorrentes.
+
+Quando houver um segundo avaliador, discordâncias e sua resolução serão registradas. Se a revisão for feita apenas pelo aluno, esse limite será declarado. A amostra aprofundada não será usada para estimar automaticamente a prevalência de todos os problemas nas 384 trajetórias.
+
+O relatório final incluirá tabelas de validade, $Q$, mutação condicionada, custo e tempo; comparação first-pass/final; diferenças pareadas; e distribuição de falhas. Figuras poderão relacionar custo e efetividade ou mostrar contrastes por unidade. Elas só receberão valores empíricos depois da coleta. Políticas eficientes serão discutidas com a incerteza observada, sem forçar a escolha de um vencedor universal.

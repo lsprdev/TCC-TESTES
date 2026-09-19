@@ -1,0 +1,75 @@
+\chapter{Introdução}
+\section{Contextualização}
+Testes unitários verificam comportamentos delimitados de funções, métodos e componentes. Sua utilidade depende tanto da execução dos caminhos relevantes quanto da capacidade de confrontar o resultado produzido com uma expectativa justificável. A geração de um arquivo de teste, por si só, não demonstra que o comportamento foi adequadamente verificado. Um teste pode apresentar erro de importação, não ser descoberto pelo executor, ignorar casos de fronteira ou passar mesmo quando uma alteração defeituosa é introduzida no programa.
+
+Modelos de linguagem podem produzir testes a partir de código e descrições. Entretanto, o código focal frequentemente depende de informações distribuídas: tipos auxiliares, constantes, funções importadas, documentação, formas de construir objetos e convenções de teste. TestPilot e ChatUniTest incorporam contexto e mecanismos de validação e reparo à geração. Esses trabalhos motivam investigar como a preparação da informação influencia a tarefa, mas não estabelecem uma relação universal entre quantidade de contexto e qualidade dos testes \cite{schaefer2024,chen2024chatunitest}.
+
+O problema se amplia quando a ferramenta utilizada é um agente de programação. Além de receber uma instrução, o agente pode ler arquivos, executar ferramentas e incorporar respostas ao histórico. Assim, afirmar que um experimento fornece apenas a função não basta se o sistema também consegue consultar todo o repositório. O contexto precisa ser definido pelo conjunto de informações efetivamente disponibilizadas e pelos canais de acesso permitidos. O presente projeto transforma essa necessidade em requisito do artefato e em variável explícita do protocolo.
+
+A investigação considera dois resultados em conjunto: a efetividade dos testes e os recursos necessários para produzi-los. A hipótese de que mais contexto sempre melhora a geração não será assumida. Uma política mais ampla pode esclarecer dependências, mas aumentar o volume de leitura, introduzir distrações ou consumir tempo que poderia ser dedicado à construção de casos relevantes. O resultado científico procurado será uma comparação delimitada entre políticas, acompanhada das condições de execução e das incertezas observadas.
+
+\section{Tema e delimitação}
+\textbf{Tema}: geração automática de testes unitários por agentes de programação baseados em modelos de linguagem, com controle do contexto e avaliação de efetividade e eficiência.
+
+\textbf{Delimitação}: será desenvolvido um artefato de linha de comando, denominado provisoriamente \texttt{context-harness}, para preparar pacotes de contexto, coordenar sessões dos agentes Codex e Claude Code, validar os testes em ambiente separado e registrar evidências. O estudo principal abrangerá dois repositórios Python, oito unidades focais por projeto, quatro políticas de contexto e três repetições de cada combinação. Django e Sphinx constituem candidatos preliminares, sujeitos aos critérios de elegibilidade e ao piloto.
+
+As condições C0 a C3 designam uma operacionalização própria deste TCC. C0 contém assinatura e implementação focal; C1 acrescenta estrutura local; C2 incorpora usos e convenções documentadas; C3 adiciona recuperação estruturada sob orçamento. C4, com acesso ao repositório sanitizado, permanece como extensão opcional. Esses rótulos não representam uma escala padronizada pela literatura.
+
+Uma unidade focal corresponde a uma função ou método previamente selecionado. O programa real e suas dependências serão mantidos no avaliador. Não se pretende substituir o código de produção por versões simplificadas nem gerar testes de todo o repositório em uma única tarefa. O tamanho do projeto será descrito como característica dos casos, sem atribuir a ele um efeito causal isolado.
+
+Ficam fora do escopo principal treinamento de modelos, comparação entre linguagens, testes de interface e carga, serviços externos reais, avaliação de equipes humanas e implantação dos testes nos repositórios públicos. Uma interface web não é necessária para o artefato proposto. A implementação de uma CLI favorece a execução em lote, o registro de parâmetros e a reprodução da coleta.
+
+\section{Problema de pesquisa}
+\textbf{Como diferentes políticas de disponibilização de contexto afetam a efetividade, o custo e o tempo da geração de testes unitários por agentes de programação, quando o acesso à informação e o processo de avaliação são explicitamente controlados?}
+
+A pergunta reúne dois desafios relacionados. O primeiro consiste em produzir testes úteis com informações suficientes sobre o programa. O segundo consiste em construir um ambiente capaz de aplicar a mesma política de forma verificável aos dois sistemas. Sem esse controle, diferenças atribuídas ao contexto podem decorrer de acesso a testes existentes, mensagens de erro excessivamente informativas, memória de sessões anteriores ou ferramentas configuradas de maneiras distintas.
+
+\section{Justificativa}
+\subsection{Relevância prática}
+Uma equipe que adota geração de testes precisa considerar o custo do processo completo. Uma saída que exige várias correções consome tempo adicional. Uma suíte executável pode continuar fraca se suas verificações forem tautológicas ou se um mock substituir a própria unidade em avaliação. Comparar políticas de contexto com validade, cobertura e mutação permite observar dimensões distintas desse problema.
+
+Os dados poderão apoiar decisões condicionais, como disponibilizar primeiro o arquivo e as convenções locais ou investir na recuperação de dependências em tarefas que a exigem. A pesquisa não promete eliminar revisão humana nem substituir o conhecimento dos requisitos. O benefício proposto é oferecer uma forma auditável de medir os compromissos entre efetividade e recursos.
+
+\subsection{Relevância científica e metodológica}
+A literatura já investiga geração de testes com LLMs e mecanismos de recuperação. A contribuição pretendida não está em declarar pioneirismo nessa área, mas em combinar políticas explicitamente definidas, isolamento de acesso, avaliação pareada e registro do custo. Estudos próximos utilizam diferentes linguagens, modelos, mecanismos de reparo e instrumentos de avaliação; por isso seus resultados não serão transportados diretamente para os agentes e projetos deste trabalho.
+
+A comparação entre Codex e Claude Code será uma comparação de sistemas configurados. Modelo subjacente, ferramentas e administração interna de contexto podem diferir. O efeito principal de interesse é a mudança entre políticas dentro de cada sistema. A comparação entre agentes será complementar e sempre acompanhada das versões e restrições utilizadas.
+
+\subsection{Adequação à Design Science Research}
+A pesquisa responde a um problema por meio da construção de um artefato e da avaliação de sua utilidade. O artefato inclui o método de construção de contexto, sua implementação e os instrumentos necessários para aplicar o experimento. O conhecimento resultante deverá explicitar quais decisões funcionaram, em quais condições e com quais limites. Uma tabela de desempenho sem caracterização do artefato ou uma implementação sem avaliação seriam insuficientes para o objetivo proposto.
+
+\section{Objetivos}
+\subsection{Objetivo geral}
+Desenvolver e avaliar, segundo Design Science Research, um artefato experimental para controlar políticas de contexto e investigar seus efeitos sobre a efetividade, o custo e o tempo da geração automática de testes unitários por agentes de programação.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+ \item Fundamentar quatro políticas de contexto e definir regras reproduzíveis de inclusão, exclusão e ordenação da informação.
+ \item Implementar a CLI, os adaptadores de agentes, o avaliador separado e a coleta de evidências.
+ \item Selecionar unidades focais de dois projetos Python e documentar dependências, elegibilidade e limitações.
+ \item Medir validade, cobertura focal, escore de mutação, consumo de tokens, custo, tempo e reparos.
+ \item Comparar as políticas em tarefas pareadas, examinando a variabilidade entre repetições e entre projetos.
+ \item Publicar o protocolo, o código e os dados permitidos pelas licenças, com instruções de reprodução e recomendações delimitadas.
+\end{enumerate}
+
+\section{Questões de pesquisa e expectativas}
+\begin{table}[htbp]
+\centering\small
+\caption{Questões e evidências planejadas}
+\begin{tabularx}{\textwidth}{P{1.6cm}YY}
+\toprule
+Questão & Formulação & Evidência principal\\
+\midrule
+Q1 & Como as políticas afetam a efetividade dos testes? & Validade, Q, mutação e cobertura focal.\\
+Q2 & Como variam os recursos necessários? & Tokens, custo por tarefa, tempos e reparos.\\
+Q3 & O efeito das políticas varia entre os sistemas agentivos? & Contrastes dentro de cada agente e comparação pareada secundária.\\
+Q4 & Que padrões aparecem nas unidades com diferentes dependências e nos dois projetos? & Resultados por unidade, estrato e projeto, com análise qualitativa.\\
+\bottomrule
+\end{tabularx}
+\fonte{Elaboração própria.}
+\end{table}
+
+Como expectativas de trabalho, C1 pode reduzir erros estruturais, C2 pode melhorar expectativas e uso da API, e C3 pode beneficiar unidades com dependências distribuídas. Esses efeitos podem ser pequenos, ausentes ou negativos. O estudo não será considerado malsucedido se C3 não superar C2: um resultado negativo, acompanhado de controle experimental adequado, também informa a escolha de contexto.
+
+\section{Organização do documento}
+O Capítulo 2 apresenta os fundamentos e trabalhos relacionados. O Capítulo 3 define a metodologia e o desenho experimental. O Capítulo 4 especifica o artefato, as políticas e um exemplo contínuo. O Capítulo 5 detalha execução, métricas e análise. O Capítulo 6 trata de recursos, cronograma e riscos. O Capítulo 7 explicita as contribuições esperadas. Os apêndices reúnem manifestos, exemplos editáveis e rastreabilidade das decisões.

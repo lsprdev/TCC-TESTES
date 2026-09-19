@@ -1,0 +1,89 @@
+\chapter{Fundamentação e trabalhos relacionados}
+\label{cap:referencial}
+
+\section{Escopo da revisão bibliográfica}
+
+A fundamentação resulta de uma revisão direcionada, atualizada em 13 de setembro de 2026. O levantamento partiu das referências dos documentos preparatórios e foi ampliado por buscas de títulos, identificadores e trabalhos próximos sobre geração de testes, contexto de repositório, sistemas agentivos e avaliação experimental. Foram priorizados artigos originais, registros das editoras, anais e repositórios dos autores. Os metadados foram confrontados com as versões consultadas, distinguindo publicação em periódico ou conferência de manuscrito disponibilizado como \textit{preprint}. Esse procedimento oferece rastreabilidade, mas não caracteriza revisão sistemática nem demonstra a inexistência de outras pesquisas semelhantes.
+
+A seleção privilegia três relações necessárias ao projeto: informações de contexto e geração de testes; executabilidade e capacidade de detectar alterações defeituosas; e organização do ambiente experimental e validade da comparação. Documentações de ferramentas complementam a implementação, enquanto os trabalhos acadêmicos sustentam os conceitos e a interpretação. Parâmetros como quantidade de unidades, orçamento e número de repetições pertencem ao protocolo proposto, devendo ser avaliados no piloto.
+
+\section{Testes unitários, oráculos e critérios de adequação}
+
+Um teste unitário prepara entradas e dependências, executa uma unidade delimitada e verifica propriedades do comportamento observado. Neste estudo, a unidade focal será uma função ou método identificado no código original do projeto. Embora essa unidade pertença a um repositório real, o teste deve permitir atribuir o resultado ao comportamento focal, mantendo sob controle efeitos de rede, relógio, aleatoriedade e estado compartilhado.
+
+A assertiva expressa o critério que distingue uma execução aceitável de uma execução defeituosa. A dificuldade de estabelecer esse resultado esperado constitui o problema do oráculo de teste, sistematizado por \citeonline{barr2015}. Gerar código executável não resolve automaticamente esse problema: um teste pode invocar a função e verificar apenas que o retorno existe, sem avaliar a regra de negócio. Também pode reproduzir um erro presente na implementação, caso a utilize como única descrição do comportamento desejado.
+
+Essa distinção orienta a interpretação dos resultados. A aprovação da suíte no código original será uma condição operacional de validade, acompanhada de requisitos de estabilidade e respeito às restrições. Ela não será apresentada como prova completa de correção semântica. Evidências comportamentais independentes, quando disponíveis em documentação e contratos, ajudarão a discutir a pertinência das assertivas. Testes originais da unidade focal permanecerão fora do contexto fornecido aos agentes para reduzir reprodução direta.
+
+A cobertura estrutural descreve quais elementos do programa foram executados. Cobertura de linhas e de ramificações informam aspectos diferentes: percorrer uma linha condicional não implica exercer todas as suas saídas. Contudo, a presença de uma execução não assegura que o teste verificou adequadamente seu resultado. \citeonline{inozemtseva2014} encontraram correlação baixa a moderada entre cobertura e efetividade ao controlar o tamanho da suíte em sistemas Java. Esse achado justifica combinar métricas; não elimina a utilidade da cobertura para localizar trechos pouco exercitados.
+
+A análise de mutação introduz alterações pequenas no programa, produzindo versões chamadas mutantes. Um mutante é considerado morto quando os testes identificam uma diferença em relação à versão original. A literatura de mutação discute tanto sua utilidade quanto problemas de custo computacional e equivalência semântica \cite{jia2011}. Um mutante sobrevivente pode revelar uma deficiência da suíte, mas também representar uma alteração equivalente dentro do domínio considerado. Por isso, o protocolo deve declarar operadores, exclusões, limites de tempo e denominador utilizado. O escore não será interpretado como porcentagem de todos os defeitos reais que a suíte encontraria.
+
+\section{Modelos de linguagem, agentes e contexto}
+
+Na geração de testes com modelos de linguagem, a instrução precisa ser acompanhada de informações suficientes para identificar a unidade, construir entradas, resolver dependências e formular verificações. O resultado depende do código apresentado, dos exemplos disponíveis, do modelo e da organização das interações. A literatura de geração de testes oferece soluções diferentes para selecionar essas informações e tratar falhas de compilação ou execução \cite{schaefer2024,chen2024chatunitest}.
+
+Um agente de programação acrescenta à chamada do modelo um processo de interação com ferramentas. Ele pode ler arquivos, realizar buscas, escrever testes, executar comandos e reconsiderar sua resposta a partir do retorno recebido. \citeonline{galster2026} descrevem o \textit{harness} como as camadas de software que organizam o ciclo do agente, montam o contexto por chamada, disponibilizam ferramentas e mantêm estado. Seu estudo aborda mecanismos de configuração de ferramentas como Claude Code e Codex; não é um experimento de geração de testes.
+
+Essa definição tem consequência direta para o objeto da pesquisa. A comparação proposta envolve sistemas agentivos e suas configurações registradas, incluindo o modelo utilizado e o comportamento do \textit{harness} interno. Diferenças observadas não poderão ser atribuídas exclusivamente ao modelo fundamental. O \textit{harness} experimental externo será responsável por impor o tratamento de contexto e registrar evidências, sem pretender tornar idênticos os mecanismos internos dos dois produtos.
+
+Neste projeto, serão distinguidos contexto fornecido, contexto recuperável e feedback dinâmico. O primeiro corresponde ao pacote inicial; o segundo, aos artefatos que podem ser consultados; o terceiro, às informações produzidas durante validação e reparo. Essa separação é uma operacionalização do estudo. Se um agente recebe apenas uma função no enunciado, mas acessa livremente todo o repositório, não se pode afirmar que trabalhou somente com contexto focal. A política precisa controlar o ambiente efetivamente acessível, e o protocolo deve registrar tanto o que foi disponibilizado quanto as leituras observáveis.
+
+\section{Geração de testes com contexto e feedback}
+
+O TestPilot utiliza assinatura e implementação da função, exemplos extraídos da documentação e mensagens de erro para reparo. \citeonline{schaefer2024} avaliaram a abordagem em 25 pacotes npm, abrangendo 1.684 funções de API. O trabalho demonstra uma combinação concreta de informação focal, evidência de uso e retorno da execução. Para este TCC, essa combinação fundamenta a separação entre contexto inicial e oportunidade de reparo; não estabelece resultados esperados para os agentes e projetos aqui propostos.
+
+O ChatUniTest organiza informações por um mecanismo de contexto focal adaptativo e segue um fluxo de geração, validação e reparo \cite{chen2024chatunitest}. A abordagem é relevante para o componente que localizará relações estruturais entre a unidade e outros arquivos. Entretanto, a política C3 deste projeto será uma heurística própria e auditável, definida no protocolo. Não se pretende reproduzir integralmente a ferramenta nem atribuir a ela a taxonomia C0--C4.
+
+\citeonline{yang2024} investigam fatores de prompt em cinco modelos abertos e 17 projetos Java. Seus resultados mostram que o efeito de informações adicionais depende da métrica e do conteúdo: outros métodos da classe podem ajudar a compilação, enquanto seu comprimento prejudica a efetividade global. A estratégia de recuperação de exemplos avaliada reduziu cobertura, com limitações associadas à adequação dos exemplos recuperados. Esse resultado sustenta investigar a relevância da seleção, evitando a hipótese de benefício automático de qualquer contexto adicional. Ele não demonstra que toda recuperação estruturada será prejudicial.
+
+O CoverUp combina contexto de código, análise de cobertura e feedback para gerar testes de regressão em Python \cite{pizzorno2025}. Sua organização iterativa evidencia que o comportamento do processo precisa ser considerado junto ao prompt. No desenho proposto, haverá um orçamento comum de validação, com preservação da primeira saída e da saída final. Assim, será possível discutir se uma condição chega a uma suíte válida com menos reparos, sem confundir o efeito do contexto com oportunidades diferentes de executar o código.
+
+O MuTAP utiliza mutantes sobreviventes para orientar a geração de testes \cite{dakhel2024}. Trata-se de uma estratégia de produção guiada por mutação. Aqui, a mutação será empregada como avaliação posterior, sobre uma lista previamente fixada. Os agentes não receberão os resultados desse instrumento durante o tratamento principal. Essa escolha busca medir a força dos testes com uma referência comum, mantendo separado o feedback permitido para reparar a execução.
+
+\section{Estudos de projeto e sistemas agentivos}
+
+O MultiFileTest aborda limitações de avaliações restritas a funções ou classes isoladas. O benchmark compreende projetos em Python, Java e JavaScript e examina dificuldades relacionadas à execução e a erros que se propagam entre componentes \cite{wang2026multifiletest}. Esse trabalho apoia o uso de unidades inseridas em projetos reais. A escolha de uma única linguagem no presente estudo atende a outra necessidade: reduzir variações de ecossistema na comparação das políticas.
+
+O CATGen apresenta uma experiência com dependências de projeto, construção determinística do esqueleto de teste e pós-processamento baseado em análise de programa \cite{chen2026catgen}. Os ganhos reportados pertencem a esse processo composto, incluindo decisões que reduzem chamadas de reparo ao modelo. Portanto, não podem ser tomados como demonstração isolada de que aumentar o contexto reduz custo. O manuscrito será utilizado como evidência recente, explicitamente identificado como \textit{preprint} consultado.
+
+O VibeCheck compara Kiro, Antigravity e Cursor, configurados com Claude Sonnet 4.5, e uma condição com o modelo sem a interface desses ambientes. A avaliação utiliza 15 repositórios estudantis, rubricas de qualidade e revisão cruzada por agentes \cite{tabassum2026}. O trabalho aproxima-se deste projeto ao tratar sistemas completos e distinguir execução de adequação comportamental. Seu desenho, porém, não corresponde à comparação pareada de políticas de acesso C0--C3 com mensuração de custo e uma lista fixa de mutantes. A avaliação por agentes também é distinta da medição executável prevista aqui. Essas diferenças delimitam a contribuição proposta sem reivindicar prioridade na comparação de agentes para geração de testes.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{P{2.4cm}P{3.55cm}P{3.5cm}P{4.25cm}}
+\caption{Síntese dos trabalhos relacionados e sua relação com a proposta}
+\label{tab:relacionados}\\
+\hline
+\textbf{Trabalho} & \textbf{Mecanismo central} & \textbf{Aporte ao TCC} & \textbf{Limite da aproximação}\\
+\hline
+\endfirsthead
+\hline
+\textbf{Trabalho} & \textbf{Mecanismo central} & \textbf{Aporte ao TCC} & \textbf{Limite da aproximação}\\
+\hline
+\endhead
+TestPilot & Implementação, exemplos e reparo & Distinguir contexto inicial e feedback & Pacotes JavaScript e modelos de outra geração\\
+ChatUniTest & Contexto focal adaptativo & Seleção de informações estruturais & Não define uma escala universal C0--C4\\
+Yang et al. & Ablações de prompt e recuperação & Investigar contexto relevante e ruído & Resultado depende dos modelos e da recuperação avaliada\\
+CoverUp & Geração guiada por cobertura & Observar evolução e custo dos reparos & Pipeline diferente do tratamento proposto\\
+MuTAP & Mutantes no processo de geração & Avaliar força além da execução & TCC usará mutação após a geração\\
+MultiFileTest & Benchmark entre arquivos & Preservar dependências reais & Não identifica efeito causal de porte no nosso recorte\\
+CATGen & Estrutura determinística e análise estática & Considerar suporte de engenharia & Ganhos do pipeline composto; preprint\\
+VibeCheck & Comparação de ambientes e rubrica & Distinguir sistema e qualidade de assertivas & Não testa nossas políticas; preprint\\
+\hline
+\end{longtable}
+\normalsize
+\end{center}
+\noindent\textit{Fonte: elaboração própria com base nos trabalhos discutidos nesta seção.}
+
+\section{Artefato de pesquisa e lacuna investigada}
+
+A Design Science Research relaciona a construção de um artefato à resolução de um problema relevante e à avaliação de sua utilidade \cite{hevner2004}. O artefato proposto será um ambiente experimental que transforma políticas de contexto em condições verificáveis, executa agentes por adaptadores e produz registros auditáveis. Seu valor dependerá de demonstrar que controla o acesso, preserva o código original e mede os resultados de modo consistente, inclusive quando os agentes falham.
+
+As atividades de identificação do problema, definição de objetivos, desenvolvimento, demonstração, avaliação e comunicação propostas por \citeonline{peffers2007} organizarão o trabalho. A distinção entre avaliação formativa e somativa discutida por \citeonline{venable2016} orientará o papel do piloto e da coleta principal. O piloto permitirá corrigir o instrumento; a coleta utilizará o protocolo congelado. A aplicação dessas atividades ao presente caso é uma decisão metodológica, não uma prescrição de amostra encontrada nesses autores.
+
+A revisão evidencia que contexto, reparo, avaliação de assertivas e comparação de ambientes já possuem antecedentes. A contribuição pretendida está na articulação desses elementos em um experimento delimitado: mesmas unidades focais, políticas de disponibilização verificáveis, repetição das trajetórias, avaliação independente e registro de custo. A aleatoriedade requer analisar distribuições e magnitudes de diferenças, conforme a preocupação metodológica de \citeonline{arcuri2014}; uma execução favorável não caracteriza superioridade consistente.
+
+A investigação buscará identificar em quais condições a informação adicional se associa a testes mais efetivos e qual esforço foi necessário para produzi-los. C3 poderá melhorar resultados, não acrescentar benefício ou introduzir custos injustificados. Com dois repositórios, diferenças entre casos não permitirão separar porte, arquitetura e identidade do projeto. A contribuição será uma evidência reproduzível dentro desse recorte, acompanhada de limites explícitos e de um artefato que permita ampliar a avaliação posteriormente.

@@ -1,0 +1,169 @@
+\chapter{Especificação do artefato e das políticas de contexto}
+\label{cap:artefato}
+\section{O que será implementado}
+O \texttt{context-harness} será uma aplicação de linha de comando em Python. Seu propósito será aplicar um protocolo experimental, mantendo separadas preparação, geração e avaliação. A escolha de Python permite reutilizar a biblioteca AST da linguagem e integrar análise tabular e instrumentos de teste. O artefato não exige uma nova LLM nem um algoritmo de aprendizado treinado pelo aluno.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Componentes e responsabilidades do artefato}
+\begin{tabularx}{\textwidth}{P{3cm}YY}
+\toprule
+Componente & Entrada & Saída e responsabilidade\\
+\midrule
+Inventário & Checkout e seleção preliminar & Símbolos, imports e ficha de cada unidade.\\
+Construtor de contexto & Unidade e política & Pacote, proveniência e razões de omissão.\\
+Orquestrador & Matriz e ordem sorteada & Sessões independentes e controle de limites.\\
+Adaptadores & Configuração de cada agente & Submissões e eventos brutos normalizados.\\
+Validador & Arquivo de teste & Feedback de formato restrito.\\
+Avaliador & Teste e produção completa & Validade, cobertura e resultados por mutante.\\
+Analisador & Evidências registradas & Tabelas, contrastes e figuras reproduzíveis.\\
+\bottomrule
+\end{tabularx}
+\fonte{Elaboração própria.}
+\end{table}
+
+O armazenamento inicial poderá usar arquivos JSON, JSONL e CSV. Cada execução terá diretório próprio. Um banco de dados ou sistema de filas só será adicionado se resolver uma necessidade observada no piloto. O processamento serial é suficiente para a primeira versão e evita introduzir disputa de recursos na comparação.
+
+O código poderá reutilizar bibliotecas e projetos abertos. A contribuição será o método integrado e avaliado, e não a reimplementação de parsers, executores ou ferramentas de isolamento. Toda reutilização deverá registrar licença, versão, arquivos adaptados e atribuição. ChatUniTest, CoverUp e seus artefatos poderão orientar decisões de engenharia, sem copiar conclusões nem apresentar código externo como autoria própria \cite{chen2024chatunitest,pizzorno2025}.
+
+\section{Integração com os agentes}
+As documentações oficiais descrevem execução não interativa e saídas estruturadas: Codex oferece \texttt{codex exec --json}, e Claude Code oferece \texttt{claude -p} com formatos JSON e JSONL. Esses recursos permitem construir adaptadores, mas não demonstram, por si, que o isolamento experimental funciona \cite{codexdocs2026,claudedocs2026}.
+
+O adaptador deverá preservar o sistema agentivo estudado. Se for necessário utilizar uma interface SDK, o piloto verificará se ela mantém o ciclo e as ferramentas do produto. Substituir as CLIs por chamadas diretas aos modelos mudaria o objeto da pesquisa e exigiria reformulação explícita dos objetivos. Os identificadores dos modelos, as versões dos agentes e os parâmetros de esforço serão escolhidos e congelados antes da coleta. Não será usado um identificador móvel como única descrição de uma condição.
+
+As instruções da tarefa terão o mesmo conteúdo para os dois sistemas. Apenas a tradução necessária ao formato de cada interface será permitida, e ficará registrada. Configurações pessoais, plugins adicionais, memórias e instruções globais não farão parte do ambiente experimental. As restrições serão aplicadas na fronteira do ambiente, sem depender de uma promessa do agente de não ler arquivos.
+
+\section{Definição operacional do contexto}
+O protocolo distingue: \textbf{contexto fornecido}, preparado antes da tarefa; \textbf{contexto recuperável}, acessível por ferramentas; e \textbf{contexto dinâmico}, obtido por mensagens de validação e histórico da trajetória. C0 a C3 limitam os dois primeiros a um pacote fechado. Todas as condições compartilham o mesmo esquema restrito de feedback.
+
+Um envelope comum informará linguagem e versão, framework de testes, caminho de importação da unidade, arquivo de saída, limite de validações e regras da tarefa. Ele não conterá exemplos de respostas esperadas nem testes focais reservados. Isso evita transformar desconhecimento do caminho de importação em uma dificuldade artificial exclusiva de C0.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Tratamentos e limites iniciais para o piloto}
+\begin{tabularx}{\textwidth}{P{1.6cm}YP{3.4cm}}
+\toprule
+Política & Informação disponível & Limite proposto\\
+\midrule
+C0 & Assinatura, corpo, decoradores indispensáveis e comentários internos da unidade. & Até 12.000 caracteres.\\
+C1 & C0, arquivo focal completo e declarações externas de tipos diretamente necessários. & Até 30.000 no total.\\
+C2 & C1, usos, documentação, testes vizinhos e convenções elegíveis. & Acréscimo de até 15.000.\\
+C3 & C2 e trechos adicionais selecionados por dependências e busca lexical controlada. & Até 60.000 no total.\\
+C4 & Repositório de produção e documentação sanitizados, acessíveis para exploração. & Extensão opcional, fora da matriz principal.\\
+\bottomrule
+\end{tabularx}
+\fonte{Proposta do protocolo. Os valores não representam capacidades dos modelos.}
+\end{table}
+
+Os limites contarão caracteres Unicode do pacote serializado, incluindo cabeçalhos e separadores. Bytes UTF-8 e tokens observados serão registrados separadamente. Um mesmo texto pode ter tokenizações diferentes em dois modelos; não se adotará conversão fixa de caracteres para tokens. O piloto verificará a acomodação de instruções, saída e histórico nas duas interfaces.
+
+\subsection{C0: focal mínimo}
+C0 preservará a implementação da função ou método e removerá somente a docstring descritiva, conforme regra registrada. Comentários internos permanecerão. Para métodos, o nome da classe e a assinatura serão informados, mas sua implementação completa não será acrescentada automaticamente. C0 não significa ausência de código ou de qualquer contexto.
+
+Se a unidade depender de um auxiliar oculto, a dificuldade resultante pertence à condição. Não será criada uma implementação simplificada para facilitar C0. O avaliador continuará utilizando o código de produção original, com suas dependências.
+
+\subsection{C1: estrutura local}
+C1 acrescentará o arquivo focal completo, inclusive imports, constantes, comentários e docstrings. Tipos externos diretamente necessários poderão ser apresentados como declarações extraídas. A implementação recursiva de todas as dependências não será fornecida automaticamente.
+
+Para simplificar a auditoria, a primeira versão conservará o bloco C0 e acrescentará o arquivo completo como outro componente. Haverá repetição do corpo focal, explicitamente contada no orçamento. Essa escolha assegura que C0 seja prefixo literal do pacote C1. Uma deduplicação mais sofisticada é possível, mas não será introduzida após a coleta começar.
+
+\subsection{C2: usos e convenções}
+C2 acrescentará até dois usos de produção, dois trechos de documentação e dois testes de unidades vizinhas, além das configurações e fixtures necessárias, respeitando o limite total do acréscimo. A ordem será uso de produção, documentação, convenções de teste e configuração. Empates serão resolvidos por caminho e linha. Essa seleção será congelada antes de conhecer as saídas dos agentes.
+
+Os testes que exercitem a unidade focal direta ou indiretamente ficarão reservados. A triagem combinará análise de referências, inspeção e, quando viável, rastreamento da suíte original. Trechos ambíguos serão excluídos do pacote e documentados. A reserva evita cópia direta durante a tarefa, mas não elimina exposição prévia no treinamento dos modelos.
+
+\subsection{C3: recuperação estruturada adicional}
+C3 acrescentará candidatos obtidos automaticamente a partir da estrutura do projeto. A recuperação ocorrerá \textbf{antes} da sessão do agente. O construtor poderá examinar o repositório autorizado do pesquisador; o agente receberá somente o resultado fechado dessa seleção. Dessa forma, os mesmos bytes serão disponibilizados a Codex e Claude Code.
+
+O mecanismo será determinístico e não usará outro LLM para escolher arquivos. Essa decisão reduz custo e variabilidade adicionais e permite explicar por que cada trecho entrou no pacote. C3 avalia a política completa de seleção e acréscimo. Uma eventual vantagem não comprovará superioridade sobre seleção aleatória de igual tamanho; essa ablação exigiria outro tratamento.
+
+\subsection{C4: acesso amplo opcional}
+C4 permitirá pesquisar produção e documentação sanitizadas, removendo testes focais, histórico Git, saídas anteriores e instruções particulares de agentes. Acesso completo designará esse conjunto permitido, e não o envio integral de todos os arquivos ao modelo. A condição não é um teto garantido de qualidade. Sua inclusão, se decidida no piloto, acrescentará 96 trajetórias à matriz principal.
+
+\section{Algoritmo de recuperação de C3}
+\subsection{Índice e resolução de relações}
+O inventário mapeará arquivos, funções, classes, imports, aliases e posições de origem. A AST fornece estrutura sintática e posições; ela não resolve integralmente chamadas dinâmicas de Python. A extração usará o texto original e rotinas compatíveis com as posições UTF-8, evitando cortar trechos incorretamente quando houver caracteres acentuados \cite{pythonAST}.
+
+O identificador de um símbolo combinará módulo e nome qualificado. Por exemplo, \texttt{from .tarifas import tarifa as obter} será associado à definição local de \texttt{tarifa}, e o uso de \texttt{obter} será resolvido por esse alias. Relações com \texttt{getattr}, reflexão ou plugins permanecerão marcadas como não resolvidas quando a análise estática não for suficiente.
+
+A expansão seguirá dependências de saída até dois saltos a partir da unidade focal. Chamadores diretos em produção poderão entrar como candidatos, sem expansão ilimitada do grafo reverso. Ocorrências lexicais de símbolos não resolvidos terão prioridade inferior e serão rotuladas como correspondências de texto, sem afirmar que constituem chamadas comprovadas.
+
+\subsection{Ordem, deduplicação e empacotamento}
+Os candidatos serão ordenados por uma tupla publicada: distância no grafo; tipo de evidência; caminho relativo; linha inicial; nome qualificado. A ordem de tipos será definição de dependência, tipo ou constante auxiliar, uso de produção e ocorrência lexical. Evidência lexical usará distância sentinela superior a dois.
+
+Componentes já incluídos não serão adicionados novamente. A comparação considerará caminho, intervalo e conteúdo, inclusive se um trecho já estiver contido em um arquivo completo. Essa deduplicação se aplica aos novos candidatos e não remove os componentes anteriores. C2 permanecerá prefixo imutável de C3.
+
+\begin{lstlisting}[language=Python,caption={Pseudocódigo do empacotamento de C3}]
+def construir_c3(c2, candidatos, limite=60_000):
+    pacote = list(c2)
+    omitidos = []
+    for item in sorted(candidatos, key=chave_deterministica):
+        if ja_incluido(item, pacote):
+            continue
+        proposta = pacote + [item]
+        if len(serializar(proposta)) <= limite:
+            pacote.append(item)
+        else:
+            omitidos.append((item.id, "orcamento"))
+    assert pacote[:len(c2)] == c2
+    assert len(serializar(pacote)) <= limite
+    return pacote, omitidos
+\end{lstlisting}
+
+As funções auxiliares representam responsabilidades a implementar, não uma biblioteca pronta. \texttt{serializar} terá formato fixo; \texttt{chave\_deterministica} devolverá a tupla descrita; \texttt{ja\_incluido} verificará sobreposição semântica dos trechos por proveniência. Cada inclusão e omissão terá motivo no manifesto.
+
+Um candidato que não couber será omitido, mas o algoritmo continuará percorrendo a lista, pois itens posteriores menores ainda podem caber. Nenhuma função será truncada no meio. Se não houver conteúdo adicional elegível, C3 poderá ser igual a C2, e esse fato será registrado.
+
+\textbf{Exemplo hipotético de orçamento}: C2 ocupa 43.000 caracteres. Restam 17.000. Um trecho de 8.000 entra; o próximo, de 12.000, é omitido; outro de 5.000 entra. C3 termina com 56.000 caracteres. Esses tamanhos explicam o algoritmo, sem representar pacotes já medidos dos projetos.
+
+\section{Exemplo contínuo de uma tarefa}
+\label{sec:frete}
+O exemplo a seguir é autoral e didático. Não foi extraído de Django ou Sphinx e não representa saída de um dos agentes.
+
+\begin{lstlisting}[language=Python,caption={Implementação focal do exemplo de frete}]
+def calcular_frete(peso, zona, cliente):
+    if peso <= 0:
+        raise ValueError("peso invalido")
+    base = tarifa(zona)
+    total = base + max(0, peso - 1) * 3
+    if cliente.vip and peso <= 5:
+        total *= 0.8
+    return round(total, 2)
+\end{lstlisting}
+
+O envelope identifica \texttt{loja.frete.calcular\_frete}. Em C0, o agente enxerga as decisões de peso e desconto, mas não conhece a implementação de \texttt{tarifa} nem a construção de \texttt{cliente}. C1 acrescenta o arquivo de frete, o import de tarifa e a classe \texttt{Cliente}, cujo atributo booleano \texttt{vip} é falso por padrão. C2 acrescenta um uso de produção e o contrato: desconto VIP para peso de até cinco quilogramas, inclusive; peso positivo; zonas desconhecidas inválidas.
+
+Em C3, a recuperação encontra a definição de \texttt{tarifa}, que usa \texttt{SUL=10.0} e \texttt{NORTE=20.0}, e lança \texttt{ValueError} em zona desconhecida. O algoritmo não inventa essa tabela; no exemplo ela existe em outro arquivo. A definição encontrada fornece valores concretos para expectativas numéricas.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Casos derivados do exemplo didático}
+\begin{tabularx}{\textwidth}{P{4.1cm}P{2.5cm}Y}
+\toprule
+Entrada & Expectativa & Comportamento observado\\
+\midrule
+5 kg, SUL, VIP & 17,60 & Inclusão do limite no desconto.\\
+5,01 kg, SUL, VIP & 22,03 & Ausência de desconto acima do limite.\\
+5 kg, SUL, não VIP & 22,00 & Tarifa sem desconto.\\
+0 ou peso negativo & ValueError & Rejeição de peso inválido.\\
+2 kg, zona inválida & ValueError & Contrato da dependência.\\
+\bottomrule
+\end{tabularx}
+\fonte{Cálculos do exemplo autoral. Não são resultados do experimento.}
+\end{table}
+
+Um teste que apenas verifica resultado não negativo pode passar no programa original e deixar escapar a troca de \texttt{peso <= 5} por \texttt{peso < 5}. Um teste com cinco quilogramas e expectativa 17,60 falha nesse mutante, que retornaria 22,00. O contraste mostra a utilidade da análise de mutação: os dois testes podem executar o código, mas somente um observa o defeito específico. A expectativa precisa de fundamento no contrato; repetir a mesma fórmula da implementação dentro do teste não estabelece um oráculo independente.
+
+\section{Interface e desenvolvimento incremental}
+Os nomes abaixo especificam a interface proposta da CLI. Eles não representam comandos já instalados ou a implementação completa do harness.
+\begin{lstlisting}[caption={Interface proposta para o artefato}]
+python -m tcc_harness inventory --project configs/django.yaml
+python -m tcc_harness build-context --tasks tasks.csv
+python -m tcc_harness pilot --config configs/pilot.yaml
+python -m tcc_harness freeze --config configs/main.yaml
+python -m tcc_harness run --manifest frozen/experiment.json
+python -m tcc_harness evaluate --runs runs/
+python -m tcc_harness analyze --runs runs/ --output analysis/
+\end{lstlisting}
+
+A implementação começará com uma unidade e um adaptador, seguida da extração C0/C1, da avaliação externa e dos registros. Depois serão adicionados C2/C3 e o segundo agente. A mutação e os testes de isolamento entrarão antes do piloto completo. Essa ordem resolve primeiro os riscos que podem impedir a coleta. O comando de retomada deverá repetir somente a etapa interrompida; ele não poderá gerar novas respostas até encontrar uma favorável.
