@@ -1,19 +1,9 @@
-\chapter{Fundamentação e trabalhos relacionados}
+\chapter{Fundamentação teórica}
 \label{cap:referencial}
 
 \section{Contexto preparado e exploração pelo agente}
 
-Gerar um teste exige identificar a função, construir entradas e dependências e formular verificações sobre o resultado. A implementação focal pode informar parte desse comportamento, mas detalhes necessários podem estar em outros arquivos. O problema deste TCC é decidir como disponibilizar essas informações: preparar um conjunto antes da geração ou permitir que o agente procure o que considera necessário. A comparação deve considerar a utilidade dos testes e o esforço de obtenção do contexto, sem pressupor a superioridade de uma alternativa.
-
-Neste estudo, \textit{contexto preparado} designa os arquivos e trechos selecionados por regras externas ao agente. \textit{Exploração autônoma} designa a escolha de leituras e buscas pelo próprio agente dentro do repositório sanitizado. Disponibilizar um arquivo não significa que todo seu conteúdo foi lido. Por isso, o artefato distinguirá o material acessível das consultas registradas. Essas definições operacionalizam as condições Local, Recuperada e Autônoma; não constituem uma taxonomia universal da literatura.
-
-\section{Geração de testes com informações do projeto}
-
-O TestPilot combina implementação, assinatura e exemplos extraídos da documentação, acrescentando mensagens de erro em tentativas de reparo \cite{schaefer2024}. O ChatUniTest organiza o contexto focal a partir de relações de dependência e de um orçamento de tokens, em um processo que também valida e repara testes \cite{chen2024chatunitest}. Esses trabalhos fornecem antecedentes para preparar informações relevantes. Não definem os limites de caracteres anteriormente propostos para este TCC, nem demonstram que a preparação vence a exploração autônoma. Aqui, o contexto será selecionado antes da geração, e não haverá retorno do avaliador para reparar a saída.
-
-\citeonline{yang2024} avaliam escolhas de prompt por critérios que incluem validade, cobertura e detecção de defeitos. Os resultados mostram que acrescentar código ou exemplos recuperados não assegura melhoria: o efeito depende da informação, de sua extensão e do modelo avaliado. O CoverUp, por sua vez, combina contexto, cobertura e feedback em Python \cite{pizzorno2025}. Sua ferramenta \texttt{get\_info} permite ao modelo solicitar definições e localizar informações seguindo imports. É um precedente próximo da consulta de contexto sob demanda, mas seus resultados pertencem a um processo iterativo. Não serão transferidos para o protocolo sem reparo deste trabalho.
-
-O MultiFileTest evidencia dificuldades de geração em projetos com relações entre arquivos e analisa erros que impedem a execução dos testes \cite{wang2026multifiletest}. Ele justifica observar dependências reais e registrar falhas de execução, sem exigir que se reproduza seu benchmark de várias linguagens. O CATGen reúne recuperação estruturada, construção determinística de esqueleto e pós-processamento \cite{chen2026catgen}. Esse \textit{preprint} recente aproxima-se da motivação do TCC, mas os ganhos relatados não isolam o efeito da recuperação: várias intervenções compõem o sistema. O estudo proposto compara políticas delimitadas de disponibilização de contexto, sem implementar integralmente essas ferramentas.
+Gerar testes exige identificar a função, construir entradas e formular verificações. Informações necessárias podem estar em outros arquivos. Neste estudo, \textit{contexto preparado} designa materiais selecionados por regras externas ao agente; \textit{exploração autônoma} designa a escolha de leituras e buscas pelo agente em um repositório sanitizado. Disponibilizar um arquivo não significa que seu conteúdo foi lido: o artefato distinguirá materiais acessíveis e consultas registradas.
 
 \section{Execução, aprovação e utilidade dos testes}
 
@@ -23,4 +13,4 @@ A cobertura de linhas e ramificações informa quais partes do código foram exe
 
 A avaliação também usará um conjunto pequeno e previamente definido de alterações defeituosas. O trabalho de \citeonline{just2014} oferece evidência empírica para o uso de mutantes como aproximação da detecção de falhas, sem torná-los equivalentes a todos os defeitos reais. Neste TCC, a mesma lista será aplicada às condições de cada alvo e permanecerá oculta durante a geração. Detectar essas alterações indica força das verificações dentro desse conjunto; não permite estimar a porcentagem de defeitos reais que os testes encontrariam.
 
-A revisão é direcionada, não sistemática. O mapa de fontes registra o grau de acesso, a justificativa de uso e os limites de cada referência.
+O Capítulo~\ref{cap:relacionados} situa a proposta frente a estudos que aplicam esses conceitos à geração de testes.

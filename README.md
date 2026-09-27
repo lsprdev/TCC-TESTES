@@ -41,7 +41,7 @@ Permanecem execução/aprovação, cobertura focal, detecção de poucas altera�
 2. Selecionar projetos e funções elegíveis; congelar revisões e configurações após piloto.
 3. Executar a matriz, conservar falhas, analisar e escrever resultados reais.
 
-Django e Sphinx foram candidatos anteriores, não escolhas confirmadas. Os projetos deverão permitir instalação e avaliação local simples. A meta pessoal de conclusão é **10/10/2026**, condicionada ao piloto e à orientação; não se afirma que seja um prazo institucional ou garantido. Título, orientadores preservados do modelo anterior e requisitos institucionais ainda devem ser conferidos pelo autor.
+Django e Sphinx foram candidatos anteriores, não escolhas confirmadas. Os projetos deverão permitir instalação e avaliação local simples. O planejamento organiza etapas e critérios de conclusão; a duração será estimada a partir do piloto. Título, orientadores preservados do modelo anterior e requisitos institucionais ainda devem ser conferidos pelo autor.
 
 ## Editar e compilar
 
@@ -67,11 +67,12 @@ pdflatex TCC-IFC.tex
 | Arquivo | Conteúdo |
 |---|---|
 | `introducao.tex` | Tema, delimitação, problema, justificativa e objetivos |
-| `referencial.tex` | Trabalhos próximos e fundamentos necessários |
+| `referencial.tex` | Conceitos de contexto, execução, oráculo e qualidade |
+| `trabalhos_relacionados.tex` | Seis estudos: abordagem, relação com o TCC, diferenças e quadro comparativo |
 | `metodologia.tex` | DSR, matriz, seleção e piloto |
 | `artefato.tex` | O programa, L/R/A, recuperação e isolamento |
 | `experimentos.tex` | Execução, métricas e análise exploratória |
-| `planejamento.tex` | Cronograma até 10/10 e limites de interpretação |
+| `planejamento.tex` | Etapas de execução, critérios de conclusão e limites de interpretação |
 | `conclusao.tex` | Expectativas, sem resultados inventados |
 | `apendices.tex` | Registro mínimo por tentativa |
 | `referencias.bib` | 19 referências ativas, todas citadas |

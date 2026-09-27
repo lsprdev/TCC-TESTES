@@ -6,6 +6,10 @@
 \usepackage{booktabs,longtable,array,tabularx}
 \usepackage{amsmath,amssymb,enumitem,listings,xurl,etoolbox,float,needspace}
 \usepackage[alf]{abntex2cite}
+\floatstyle{plaintop}
+\newfloat{quadro}{htbp}{loq}
+\floatstyle{plain}
+\floatname{quadro}{Quadro}
 \definecolor{institucional}{HTML}{185C40}
 \definecolor{fundocodigo}{HTML}{F4F5F4}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -53,11 +57,12 @@
  \item[TCC] Trabalho de Conclusão de Curso
 \end{siglas}
 \pdfbookmark[0]{\contentsname}{toc}
-{\SingleSpacing\tableofcontents*}
+{\SingleSpacing\setlength{\cftbeforechapterskip}{0.6em}\tableofcontents*}
 \cleardoublepage
 \textual
 \input{introducao}
 \input{referencial}
+\input{trabalhos_relacionados}
 \input{metodologia}
 \input{artefato}
 \input{experimentos}

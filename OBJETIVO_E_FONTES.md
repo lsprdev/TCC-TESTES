@@ -128,7 +128,7 @@ Para artigos, a identificação usa o ano editorial quando confirmado; preprints
 **Schäfer, Nadi, Eghbali e Tip.** *An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation*. IEEE TSE, 50(1), 85–105, 2024. [Artigo público v4](https://arxiv.org/html/2302.06527v4); [DOI 10.1109/TSE.2023.3334955](https://doi.org/10.1109/TSE.2023.3334955).
 
 - **Papel e por quê:** apresenta o TestPilot como precedente de geração baseada em assinatura, implementação e exemplos de uso.
-- **No TCC:** fundamentação e trabalhos relacionados (`referencial.tex`).
+- **No TCC:** fundamentação e trabalhos relacionados (`trabalhos_relacionados.tex`).
 - **Limites:** foi avaliado em JavaScript e utiliza reparo com feedback; seus resultados não antecipam este estudo em Python sem reparos.
 - **Acesso e correção:** texto integral público e metadados editoriais no Crossref consultados. Manter publicação de 2024 distinta do preprint de 2023.
 - **Decisão:** manter como precedente, em apresentação curta.
@@ -138,7 +138,7 @@ Para artigos, a identificação usa o ano editorial quando confirmado; preprints
 **Chen, Hu, Zhi, Han, Deng e Yin.** *ChatUniTest: A Framework for LLM-Based Test Generation*. FSE Companion 2024, 572–576. [Texto público v2](https://arxiv.org/html/2305.04764v2); [DOI 10.1145/3663529.3663801](https://doi.org/10.1145/3663529.3663801).
 
 - **Papel e por quê:** referência direta para selecionar informação por dependências e acomodar contexto a um orçamento que preserve espaço para a resposta.
-- **No TCC:** trabalhos relacionados e especificação de R (`referencial.tex`, `artefato.tex`).
+- **No TCC:** trabalhos relacionados e especificação de R (`trabalhos_relacionados.tex`, `artefato.tex`).
 - **Limites:** inclui construção de esqueleto, validação e reparo em Java. R é uma adaptação restrita, não reprodução do sistema. O artigo não determina os antigos tetos de caracteres nem uma profundidade obrigatória.
 - **Acesso e correção:** texto integral público e registro Crossref consultados; metadados confirmados.
 - **Decisão:** manter como fonte central do preparador de contexto.
@@ -148,7 +148,7 @@ Para artigos, a identificação usa o ano editorial quando confirmado; preprints
 **Yang et al.** *On the Evaluation of Large Language Models in Unit Test Generation*. ASE 2024, 1607–1619. [Texto público v2](https://arxiv.org/html/2406.18181v2); [DOI 10.1145/3691620.3695529](https://doi.org/10.1145/3691620.3695529).
 
 - **Papel e por quê:** relaciona escolhas de informação a validade, cobertura e detecção de defeitos; sustenta avaliar essas dimensões separadamente.
-- **No TCC:** introdução, fundamentação e métricas (`introducao.tex`, `referencial.tex`, `experimentos.tex`).
+- **No TCC:** introdução, fundamentação e métricas (`introducao.tex`, `trabalhos_relacionados.tex`, `experimentos.tex`).
 - **Limites:** estudo em projetos Java e configurações específicas; não compara as versões atuais de Codex e Claude nem justifica esta amostra.
 - **Acesso e correção:** texto integral público e registro Crossref consultados. Usar o título final indicado, evitando confundi-lo com título anterior presente em algumas bibliografias.
 - **Decisão:** manter como fundamento do problema e da avaliação.
@@ -158,8 +158,8 @@ Para artigos, a identificação usa o ano editorial quando confirmado; preprints
 **Juan Altmayer Pizzorno e Emery D. Berger.** *CoverUp: Effective High Coverage Test Generation for Python*. PACMSE, 2(FSE), artigo FSE128, 2897–2919, 2025. [Texto público v4](https://arxiv.org/html/2403.16218v4); [DOI 10.1145/3729398](https://doi.org/10.1145/3729398).
 
 - **Papel e por quê:** precedente em Python que recupera informação de símbolos e segue imports sob demanda; aproxima a discussão do ambiente escolhido para o TCC.
-- **No TCC:** fundamentação e comparação com trabalhos relacionados (`referencial.tex`).
-- **Limites:** combina contexto, feedback de cobertura e correções iterativas. Seus ganhos não podem ser atribuídos apenas ao contexto ou transferidos para o protocolo de uma entrega.
+- **No TCC:** fundamentação e comparação com trabalhos relacionados (`trabalhos_relacionados.tex`).
+- **Limites:** combina contexto, feedback de cobertura e correções iterativas. O trabalho inclui ablações, inclusive de contexto; elas não equivalem à comparação L/R/A sem feedback. Seus resultados não serão transferidos automaticamente ao nosso protocolo.
 - **Acesso e correção:** texto integral público e registro Crossref consultados. Preservar o sobrenome composto **Altmayer Pizzorno** e o ano editorial 2025.
 - **Decisão:** manter pela proximidade com Python e leitura sob demanda.
 
@@ -188,7 +188,7 @@ Para artigos, a identificação usa o ano editorial quando confirmado; preprints
 **Wang, Xia, Zhao, Du, Miao, Deng, Yu e Xing.** *MultiFileTest: A Multi-File-Level LLM Unit Test Generation Benchmark and Impact of Error Fixing Mechanisms*. Findings ACL 2026, 28151–28172. [Registro e PDF oficiais](https://aclanthology.org/2026.findings-acl.1403/); [DOI 10.18653/v1/2026.findings-acl.1403](https://doi.org/10.18653/v1/2026.findings-acl.1403).
 
 - **Papel e por quê:** aproxima a avaliação de funções que dependem de outros arquivos e evidencia falhas de imports ou símbolos que impedem executar os testes.
-- **No TCC:** fundamentação e classificação de resultados (`referencial.tex`, `experimentos.tex`).
+- **No TCC:** fundamentação e classificação de resultados (`trabalhos_relacionados.tex`, `experimentos.tex`).
 - **Limites:** cobre três linguagens e mecanismos de correção. Não será reproduzido integralmente nem fornece cotas universais de contexto ou amostra.
 - **Acesso e correção:** registro oficial e PDF integral consultados; metadados confirmados.
 - **Decisão:** manter para justificar dependências entre arquivos e contabilização de falhas de execução.
@@ -198,8 +198,8 @@ Para artigos, a identificação usa o ano editorial quando confirmado; preprints
 **Junjie Chen et al.** *Context Matters: Improving the Practical Reliability of LLM-Based Unit Test Generation (Experience Paper)*. [arXiv:2607.19682v1](https://arxiv.org/html/2607.19682v1), 22/07/2026, **preprint**.
 
 - **Papel e por quê:** trabalho próximo que organiza dependências e configuração para reduzir problemas práticos de geração; ajuda a delimitar uma contribuição modesta frente à literatura recente.
-- **No TCC:** fundamentação e delimitação da contribuição (`referencial.tex`, `introducao.tex`).
-- **Limites:** combina recuperação, esqueletos e pós-processamento; seus ganhos não isolam o efeito do contexto nem provam vantagem sobre exploração autônoma.
+- **No TCC:** fundamentação e delimitação da contribuição (`trabalhos_relacionados.tex`, `introducao.tex`).
+- **Limites:** combina recuperação, esqueletos e pós-processamento; apresenta ablações, mas não compara a nossa política de recuperação com exploração autônoma. Explicita não fazer comparação direta com Codex/Claude Code.
 - **Acesso e correção:** texto integral dos autores consultado. Não foi confirmada publicação editorial revisada por pares para essa versão; manter o status de preprint.
 - **Decisão:** manter como trabalho recente diretamente relacionado, sem incorporar seus demais componentes ao artefato.
 

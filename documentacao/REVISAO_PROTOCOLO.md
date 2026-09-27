@@ -54,8 +54,8 @@ Avaliar a entrega, sem reparo, em ambiente separado com o projeto completo e dep
 
 Registrar tempos de preparação, geração e avaliação separadamente, inclusive construção/reutilização do recuperador. Tokens ausentes não são zero; assinatura não é uma cobrança fictícia de API. A análise pode encontrar resultados mistos ou insuficientes.
 
-## Saída do piloto e prazo
+## Saída do piloto e planejamento
 
 O piloto deve demonstrar o fluxo nos dois agentes e nas três condições, inclusive recusas de acesso proibido e registro de falhas. Fixar versões, configurações, manifesto, limites, extração da resposta e inventário antes da coleta. Sem controle equivalente das ferramentas ou métricas confiáveis, a coleta não está pronta.
 
-A meta de 10/10/2026 depende da implementação e do piloto até 30/09. A duração deverá ser estimada com medidas reais. Não há garantia nem redução automática da matriz. Se houver bloqueio, renegociar o recorte antes da coleta, preservando comparação pareada e a condição autônoma.
+O planejamento é organizado por etapas e critérios de conclusão. A duração deverá ser estimada com medidas reais do piloto. Se houver bloqueio, renegociar o recorte antes da coleta, preservando comparação pareada e a condição autônoma. Não há redução automática da matriz.
