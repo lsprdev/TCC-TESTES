@@ -1,87 +1,85 @@
-# Projeto de TCC — políticas de contexto e testes unitários
+# TCC — contexto preparado ou exploração autônoma
 
-Autor: Gabriel Lopes Pereira. IFC, Campus Araquari, Sistemas de Informação.
-Versão de projeto e protocolo experimental, setembro de 2026.
+Gabriel Lopes Pereira · Sistemas de Informação · IFC Araquari
+Projeto e protocolo revisados em **27 de setembro de 2026**.
 
-## Como editar e compilar
+**Pergunta central:** preparar o contexto melhora os testes ou reduz o esforço, em comparação com deixar o agente procurar as informações no repositório?
 
-No terminal, dentro da pasta do projeto, execute `make pdf`. O arquivo gerado
-é `TCC-IFC.pdf`. Use `make clean` para remover os arquivos auxiliares.
-O Makefile usa o `latexmk` do sistema quando disponível; neste ambiente,
-há uma cópia local em `.texmf/`, junto com os pacotes `xurl` e `needspace`.
-Essa pasta deve ser preservada para compilar com o BasicTeX instalado no Mac.
+Comece por [OBJETIVO_E_FONTES.md](OBJETIVO_E_FONTES.md): ele explica o objetivo, o artefato, as decisões de escopo e o papel de **cada uma das 25 fontes anteriores e das duas novas fontes técnicas**, inclusive as retiradas.
 
-1. Extraia o ZIP inteiro.
-2. Abra TCC-IFC.tex como arquivo principal.
-3. No Overleaf, use New Project / Upload Project, envie o ZIP e selecione o compilador pdfLaTeX.
-4. Em TeX Live/MiKTeX com português instalado, execute:
+## Recorte atual
 
-    latexmk -pdf -interaction=nonstopmode -halt-on-error TCC-IFC.tex
+| Condição | O agente recebe ou pode consultar |
+|---|---|
+| **Local (L)** | Arquivo focal e declarações de tipos diretamente necessários à assinatura. |
+| **Recuperado (R)** | L + definições de dependências diretas identificadas por análise estática. |
+| **Autônomo (A)** | Produção e documentação sanitizadas; o próprio agente escolhe onde ler e buscar. |
 
-Sem latexmk, execute pdfLaTeX, BibTeX e pdfLaTeX duas vezes:
+A condição autônoma é parte central da comparação. “Autônomo” refere-se à escolha do contexto: todos os braços continuam sujeitos ao mesmo controle de ferramentas e avaliação.
 
-    pdflatex TCC-IFC.tex
-    bibtex TCC-IFC
-    pdflatex TCC-IFC.tex
-    pdflatex TCC-IFC.tex
+**2 projetos × 6 funções por projeto × 2 agentes × 3 condições × 3 repetições = 216 tentativas de geração.**
 
-Instale os pacotes declarados no preâmbulo e os padrões de hifenização portugueses.
-No Debian/Ubuntu, estes pertencem normalmente a texlive-lang-portuguese.
-As dependências abnTeX2/Babel incluídas mantêm seus avisos de licença. Veja VENDOR.md.
+- Codex e Claude Code recebem **as mesmas 12 funções** em todas as condições; não se dividem as funções entre os agentes.
+- São 18 gerações por função, 108 por projeto e 72 por condição.
+- Uma geração pode produzir muitos casos de teste. As execuções posteriores de pytest e dos defeitos selecionados são trabalho adicional, não outras gerações do agente.
+- Cada tentativa usa sessão nova e uma entrega, sem execução ou reparo durante a geração. O programa recolhe o teste na resposta final e o avalia depois, em outro ambiente.
+- O piloto fica fora das 216 gerações e usa outros alvos. Os números da matriz são escolhas de viabilidade, não uma amostra determinada por poder estatístico.
 
-## Versionamento
+## O que foi retirado
 
-O Git inclui os fontes LaTeX, referências, documentação, exemplos e dependências
-de compilação, inclusive os scripts e pacotes em `.texmf/`. O relatório
-`exemplos/loja/resultado_demonstracao.json` é mantido como registro da execução
-descrita na documentação do exemplo.
+Saíram a condição mínima C0, a curadoria manual de exemplos da antiga C2, reparos com feedback, busca transitiva e lexical em C3, integração obrigatória de duas ferramentas de mutação e análises estatísticas extensas. C1/C3/C4 foram reformulados como L/R/A: **R não é a antiga C3 apenas renomeada**.
 
-O `.gitignore` exclui o PDF gerado (`TCC-IFC.pdf`), os auxiliares do LaTeX,
-`.build/`, metadados locais do TeX Live, ambientes e caches Python, arquivos
-temporários e o comando de sessão local em `codex.txt`. Esses arquivos continuam
-disponíveis localmente; o PDF pode ser recriado com `make pdf`.
+Os tetos anteriores de caracteres e o número fixo de mutantes foram removidos por não terem base empírica suficiente. O piloto definirá orçamento de leitura, tempos e inventário de defeitos; tudo será congelado antes da coleta. Recuperar somente dependências diretas é outra escolha explícita de escopo.
+
+Permanecem execução/aprovação, cobertura focal, detecção de poucas alterações defeituosas previamente validadas e esforço de preparação/geração. As falhas entram nos resultados. Qualidade apenas das saídas aprovadas terá denominadores explícitos para não esconder saídas inutilizáveis.
+
+## Situação e próximos marcos
+
+**O artefato completo e o experimento principal ainda não foram executados.** Este repositório contém a especificação em LaTeX e uma demonstração autoral em `exemplos/loja/`, sem agentes. Os comandos de `experimento.py` no texto ilustram uma interface futura.
+
+1. Implementar o fluxo mínimo e demonstrar as restrições dos dois agentes.
+2. Selecionar projetos e funções elegíveis; congelar revisões e configurações após piloto.
+3. Executar a matriz, conservar falhas, analisar e escrever resultados reais.
+
+Django e Sphinx foram candidatos anteriores, não escolhas confirmadas. Os projetos deverão permitir instalação e avaliação local simples. O planejamento organiza etapas e critérios de conclusão; a duração será estimada a partir do piloto. Título, orientadores preservados do modelo anterior e requisitos institucionais ainda devem ser conferidos pelo autor.
+
+## Editar e compilar
+
+No terminal, dentro da pasta:
+
+```bash
+make pdf
+```
+
+A saída é `TCC-IFC.pdf`; `make clean` remove auxiliares. O Makefile usa `latexmk` do sistema ou a cópia versionada. As dependências locais de compilação foram preservadas. É necessário ter os pacotes do preâmbulo e hifenização em português instalados.
+
+No Overleaf, envie o ZIP da **branch revisada**, selecione `TCC-IFC.tex` como principal e use pdfLaTeX. Sem `latexmk`:
+
+```bash
+pdflatex TCC-IFC.tex
+bibtex TCC-IFC
+pdflatex TCC-IFC.tex
+pdflatex TCC-IFC.tex
+```
 
 ## Organização
 
 | Arquivo | Conteúdo |
 |---|---|
-| definicoes.tex | Título, autor, local, data e orientação |
-| resumo.tex | Resumo em português e abstract |
-| introducao.tex | Tema, delimitação, problema, justificativa e objetivos |
-| referencial.tex | Fundamentos e trabalhos relacionados |
-| metodologia.tex | DSR, matriz, amostragem e critérios do artefato |
-| artefato.tex | CLI, políticas, algoritmo C3 e exemplo contínuo |
-| experimentos.tex | Isolamento, ciclo, métricas, mutação e análise |
-| planejamento.tex | Recursos, cronograma e ameaças |
-| conclusao.tex | Contribuições e conclusão esperadas |
-| apendices.tex | Manifestos, candidatas e rastreabilidade |
-| referencias.bib | 25 referências verificadas e citadas |
-| documentacao/ | Auditoria de fontes e justificativas técnicas |
-| exemplos/loja/ | Demonstração executável e testes didáticos |
+| `introducao.tex` | Tema, delimitação, problema, justificativa e objetivos |
+| `referencial.tex` | Conceitos de contexto, execução, oráculo e qualidade |
+| `trabalhos_relacionados.tex` | Seis estudos: abordagem, relação com o TCC, diferenças e quadro comparativo |
+| `metodologia.tex` | DSR, matriz, seleção e piloto |
+| `artefato.tex` | O programa, L/R/A, recuperação e isolamento |
+| `experimentos.tex` | Execução, métricas e análise exploratória |
+| `planejamento.tex` | Etapas de execução, critérios de conclusão e limites de interpretação |
+| `conclusao.tex` | Expectativas, sem resultados inventados |
+| `apendices.tex` | Registro mínimo por tentativa |
+| `referencias.bib` | 19 referências ativas, todas citadas |
+| `OBJETIVO_E_FONTES.md` | Objetivo direto, justificativas e revisão das 27 fontes |
+| `documentacao/REVISAO_PROTOCOLO.md` | Decisões operacionais e pontos a congelar |
+| `documentacao/VERIFICACAO_TECNICA.md` | O que foi verificado e o que continua pendente |
 
-## Situação do trabalho e decisões pendentes
+O modelo mantém abnTeX2, capítulos separados e citações autor–data do projeto anterior `lsprdev/TCC`. As licenças e dependências de compilação permanecem preservadas em [VENDOR.md](VENDOR.md). A revisão não constitui certificação das normas institucionais.
 
-- O estudo principal **ainda não foi executado**. Não há resultados de Codex/Claude Code neste pacote.
-- A matriz proposta é 384 trajetórias: 2 projetos × 8 unidades × 2 agentes × 4 políticas × 3 repetições.
-- Há piloto separado de 32 trajetórias. C4 é opcional, acrescentando 96 à matriz principal.
-- C0 contém implementação focal. C1 acrescenta estrutura local. C2 acrescenta usos e convenções. C3 acrescenta recuperação determinística.
-- Django e Sphinx são candidatos com arquivos inspecionados. Ambiente, elegibilidade e revisões finais dependem do piloto.
-- O harness está **especificado**, não implementado integralmente. Os comandos com tcc_harness descrevem a interface proposta.
-- O exemplo loja é código autoral executável, sem agentes, com resultado local identificado. Ele não substitui o piloto.
-- O cronograma de 14/set a 13/out é uma atualização da janela de um mês dos anexos, não uma data institucional confirmada.
-- Os nomes de orientador e coorientador foram preservados de lsprdev/TCC. Confirmar continuidade antes da submissão.
-- Confirmar com a orientação título, prazo, orçamento, versões/modelos, unidades, limites, critérios de mutação e plano de análise.
-
-## Padrão do modelo anterior
-
-A estrutura deriva do repositório https://github.com/lsprdev/TCC, revisão
-a650f2b8d52b4a55d77c787814eca3f455f595c4: abnTeX2, A4, 12pt, impressão em um lado, Latin Modern, capítulos separados e citações autor-data.
-O tema de correção de provas foi substituído pelo novo tema.
-Ficha catalográfica, aprovação e dedicatória foram omitidas nesta versão de projeto para não apresentar documentação final ainda inexistente.
-A aparência mantém o padrão anterior, mas não constitui certificação das normas institucionais ou ABNT mais recentes.
-
-## Referências
-
-As 25 entradas foram verificadas em fontes originais/editoriais e documentação oficial em 13/09/2026. A revisão é direcionada, não sistemática exaustiva.
-O registro em documentacao/FONTES_VERIFICADAS.md explica correções de ano, título, autores e status de preprints.
-Decisões como 3 repetições, 60 mil caracteres e 40 mutantes são escolhas propostas para o piloto, não valores prescritos pelos artigos.
+A bibliografia foi reavaliada por registros editoriais, textos dos autores e documentação oficial. O mapa distingue texto integral, resumo e metadados; **não afirma leitura integral ou reprodução de todos os estudos**. O histórico Git conserva o protocolo anterior; a presente versão o substitui.

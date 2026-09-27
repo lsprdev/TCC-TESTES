@@ -1,139 +1,23 @@
-\chapter{Manifestos e registro de uma execução}
-\section{Configuração experimental proposta}
-O exemplo é uma especificação editável. Os campos de versão e identidade pendentes serão preenchidos pelo comando de congelamento; o programa deve rejeitar valores ausentes antes de iniciar a coleta.
-\begin{lstlisting}[caption={Exemplo de configuração do experimento}]
-study_id: contexto-testes-v1
-language: python
-projects: [django, sphinx]
-units_per_project: 8
-agents: [codex, claude_code]
-policies: [C0, C1, C2, C3]
-repetitions: 3
-randomization_seed: 20260914
-limits:
-  trajectory_seconds: 300
-  validation_seconds: 60
-  validations_total: 3
-  final_clean_runs: 3
-  mutation_max_per_unit: 40
-context:
-  c0_max_chars: 12000
-  c1_max_chars: 30000
-  c2_extra_max_chars: 15000
-  c3_max_chars: 60000
-  dependency_hops: 2
-freeze:
-  project_commits: null
-  agent_versions: null
-  model_ids: null
-  evaluator_image_digest: null
-\end{lstlisting}
+\chapter{Registro mínimo e rastreabilidade}
+\label{ap:registro}
+O manifesto principal deverá conter projetos e revisões, funções e caminhos, justificativas de seleção, versões do ambiente, agentes e modelos, condições, repetições, prompt e limites congelados. Dados indisponíveis serão marcados como tais. O manifesto não deverá conter credenciais.
 
-\Needspace{8\baselineskip}
-\section{Campos mínimos e proveniência}
-\begin{longtable}{P{3.1cm}P{10.7cm}}
-\caption{Dados necessários à reprodução e interpretação}\\
-\toprule Grupo & Campos e finalidade\\ \midrule
-\endfirsthead
-\toprule Grupo & Campos e finalidade\\ \midrule
-\endhead
-Identidade & run\_id, unidade, projeto, SHA, política, repetição, ordem e sessão.\\
-Configuração & Modelo exato, versão do agente, esforço, imagem, dependências e limites.\\
-Contexto & Componentes, caminhos, linhas, hashes, transformações, caracteres, bytes, tupla de ordenação e omissões.\\
-Trajetória & Todas as submissões, feedback permitido, eventos brutos, horários, chamadas e reparos.\\
-Qualidade & Sintaxe, coleta, estabilidade, conformidade, cobertura focal e resultado de cada mutante.\\
-Recursos & Tokens nas categorias originais e normalizadas, preço e data, custo efetivo ou estimado, tempos e curadoria.\\
-Desvios & Falha externa, timeout, ausência de evidência, recuperação, intervenção humana e vazamento observado.\\
-\bottomrule
-\end{longtable}
-
-Os arquivos de evidência serão vinculados por hashes, e não somente por nomes de pastas. Uma mesma tentativa não poderá ser sobrescrita. Os dados de análise manterão a diferença entre zero, não aplicável e medição ausente. O cálculo de custo não preencherá campos desconhecidos com zero.
-
-\chapter{Projetos candidatos e verificação preliminar}
-Em 13 de setembro de 2026 foram inspecionados arquivos de produção, manifestos e licenças dos dois repositórios pelo GitHub. A inspeção confirma a presença dos símbolos abaixo. Ela não confirma a elegibilidade final, o número suficiente de mutantes nem a instalação bem-sucedida do ambiente.
-
-\begin{itemize}
-\item Django: revisão \url{2b30f6255b5ef84afbd827993643d52ef2c0963a}.
-\item Sphinx: revisão \url{e44a40eb2f810558ccd9da1425421270ccb81351}.
-\end{itemize}
-
-As revisões efetivamente usadas no experimento serão congeladas no piloto e poderão diferir desses snapshots, desde que a mudança seja documentada. Ambos os manifestos inspecionados indicam Python $\geq$ 3.12. Django apresenta licença BSD de três cláusulas; Sphinx informa BSD de duas cláusulas como regra geral, com exceções identificadas internamente \cite{django2026,sphinx2026}.
-
-\begin{longtable}{P{1.5cm}P{5cm}P{7cm}}
-\caption{Inventário inicial de símbolos candidatos}\\
-\toprule Projeto & Arquivo & Unidades para triagem\\ \midrule
-\endfirsthead
-\toprule Projeto & Arquivo & Unidades para triagem\\ \midrule
-\endhead
-Django & \path{django/utils/text.py} & \texttt{slugify}, \texttt{get\_valid\_filename}, \texttt{normalize\_newlines}, \texttt{smart\_split}.\\
-Django & \path{django/utils/dateparse.py} & \texttt{parse\_date}, \texttt{parse\_time}, \texttt{parse\_datetime}, \texttt{parse\_duration}.\\
-Django & \path{django/utils/html.py} & \texttt{conditional\_escape}, \texttt{strip\_tags}.\\
-Django & \path{django/utils/encoding.py} & \texttt{force\_str}, \texttt{iri\_to\_uri}.\\
-Sphinx & \path{sphinx/util/matching.py} & \texttt{\_translate\_pattern}, \texttt{compile\_matchers}, \texttt{patmatch}, \texttt{patfilter}.\\
-Sphinx & \path{sphinx/util/docstrings.py} & \texttt{separate\_metadata}, \texttt{prepare\_docstring}, \texttt{prepare\_commentdoc}.\\
-Sphinx & \path{sphinx/util/_uri.py} & \texttt{encode\_uri}, \texttt{is\_url}.\\
-Sphinx & \path{sphinx/util/typing.py} & \texttt{get\_type\_hints}, \texttt{restify}, \texttt{stringify\_annotation}.\\
-\bottomrule
-\end{longtable}
-
-Funções muito simples podem não atingir o mínimo de mutantes; funções de reflexão podem exigir setup excessivo. Essas questões serão resolvidas por critérios de elegibilidade, sem consultar previamente qual agente produz melhor resultado. A amostra será distribuída entre arquivos sempre que possível.
-
-\chapter{Demonstração didática editável}
-O diretório \path{exemplos/loja/} contém a implementação autoral do cálculo de frete, uma suíte fraca, uma suíte com casos de fronteira e um executor de três mutantes fixos. O código permite compreender o instrumento de avaliação antes de conectá-lo aos agentes.
-
-\begin{lstlisting}[language=Python,caption={Verificação de fronteira no exemplo autoral}]
-def test_vip_no_limite():
-    cliente = Cliente(vip=True)
-    assert calcular_frete(5, "SUL", cliente) == 17.60
-
-def test_vip_acima_do_limite():
-    cliente = Cliente(vip=True)
-    assert calcular_frete(5.01, "SUL", cliente) == 22.03
-\end{lstlisting}
-
-O executor prepara cópias temporárias, modifica uma condição ou constante por vez e compara a execução das duas suítes. O arquivo JSON incluído nesse diretório registra somente essa demonstração local. Ela não envolve Codex ou Claude Code e não constitui piloto, evidência comparativa ou resultado principal do TCC. Os resultados dos agentes deverão ser obtidos pelo protocolo completo.
-
-\section{Modelo de tabela para os resultados futuros}
-\begin{table}[H]
-\centering\footnotesize
-\caption{Estrutura de síntese, ainda sem dados empíricos}
-\begin{tabularx}{\textwidth}{P{2.9cm}YYYYY}
+\begin{longtable}{P{3.1cm}P{10.8cm}}
+\caption{Campos mínimos por tentativa}\label{tab:registro}\\
 \toprule
-Agente/política & Válidas / total & Q médio & MS nas válidas & Custo / tarefa & Tempo\\
+Grupo & Dados a conservar \\
 \midrule
-Codex C0 & -- & -- & -- & -- & --\\
-Codex C1 & -- & -- & -- & -- & --\\
-Codex C2 & -- & -- & -- & -- & --\\
-Codex C3 & -- & -- & -- & -- & --\\
-Claude Code C0 & -- & -- & -- & -- & --\\
-Claude Code C1 & -- & -- & -- & -- & --\\
-Claude Code C2 & -- & -- & -- & -- & --\\
-Claude Code C3 & -- & -- & -- & -- & --\\
-\bottomrule
-\end{tabularx}
-\fonte{Traço: dado ainda não coletado. Apresentar por projeto e com incerteza.}
-\end{table}
-
-\chapter{Rastreabilidade das escolhas e das referências}
-\begin{longtable}{P{3.6cm}P{5.2cm}P{4.7cm}}
-\caption{Fundamentação e decisões próprias do protocolo}\\
-\toprule Escolha & Base consultada & Limite da atribuição\\ \midrule
 \endfirsthead
-\toprule Escolha & Base consultada & Limite da atribuição\\ \midrule
+\toprule Grupo & Dados a conservar \\\midrule
 \endhead
-Artefato e avaliação DSR & Hevner et al.; Peffers et al.; FEDS. & Implementação e critérios específicos são deste projeto.\\
-Contexto focal e estrutura & TestPilot; ChatUniTest. & Não prescrevem a escala C0--C4.\\
-Não presumir ganho monotônico & Yang et al. & Resultados negativos não invalidam toda recuperação.\\
-Contexto, feedback e instrumentos & CoverUp; MuTAP; CATGen. & Pipelines diferentes; ganhos não atribuíveis somente ao contexto.\\
-Agente como sistema & Galster et al.; VibeCheck. & Não isolam os efeitos da nossa matriz.\\
-Cobertura e mutação & Inozemtseva e Holmes; Jia e Harman; Just et al. & Não garantem correção nem equivalência com todo defeito real.\\
-Repetição e análise & Arcuri e Briand. & Não justificam automaticamente três repetições como suficientes.\\
-16 unidades e 384 trajetórias & Compromisso entre pareamento, diversidade e custo. & Escolha operacional, sujeita ao piloto.\\
-Dois saltos e 60 mil caracteres & Rastreabilidade e limitação de volume. & Heurística do projeto, sem ótimo demonstrado.\\
-Três validações e 40 mutantes & Controle do custo de geração e avaliação. & Parâmetros iniciais, congelados antes da coleta.\\
+Identificação & Projeto, revisão, função, agente, modelo, condição, repetição e ordem da execução. \\
+Contexto & Arquivos permitidos, hashes, trechos entregues, leituras solicitadas, caracteres e dependências não resolvidas. \\
+Entrega & Arquivo gerado, hash, término normal ou motivo de interrupção. \\
+Execução & Contagens coletadas, falhas, erros, aprovação no original e classificação de incidentes. \\
+Qualidade & Cobertura focal com denominadores; defeitos elegíveis, detectados e inconclusivos. \\
+Esforço & Tempo de preparação, geração e avaliação; tokens disponíveis e origem da medição. \\
 \bottomrule
 \end{longtable}
+\fonte{Proposta deste trabalho.}
 
-As referências dos anexos foram conferidas em registros editoriais, manuscritos originais e documentação oficial. TestPilot é citado pela edição de 2024; ChatUniTest, pela versão publicada de 2024; CoverUp, pela publicação de 2025; e ProjectTest foi atualizado para MultiFileTest. CATGen, a extensão de Galster e VibeCheck estão identificados como preprints nas versões consultadas. A bibliografia e o arquivo \path{documentacao/FONTES_VERIFICADAS.md} registram versões, links e limites das evidências.
-
-A revisão direcionada foi atualizada em 13 de setembro de 2026. Resultados de benchmarks distintos não foram combinados em uma comparação comum. As escolhas operacionais serão verificadas no piloto.
+O arquivo \texttt{OBJETIVO\_E\_FONTES.md}, na raiz do repositório, explica o objetivo em linguagem direta e o papel de cada fonte da versão anterior, inclusive as retiradas. Ele distingue evidência científica, documentação de implementação e escolhas do autor. Parâmetros do piloto serão registrados antes da coleta, sem atribuir à literatura valores que ela não recomenda.

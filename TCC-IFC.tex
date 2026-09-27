@@ -6,6 +6,10 @@
 \usepackage{booktabs,longtable,array,tabularx}
 \usepackage{amsmath,amssymb,enumitem,listings,xurl,etoolbox,float,needspace}
 \usepackage[alf]{abntex2cite}
+\floatstyle{plaintop}
+\newfloat{quadro}{htbp}{loq}
+\floatstyle{plain}
+\floatname{quadro}{Quadro}
 \definecolor{institucional}{HTML}{185C40}
 \definecolor{fundocodigo}{HTML}{F4F5F4}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -25,7 +29,7 @@
 \instituicao{Instituto Federal Catarinense -- IFC\par Campus Araquari\par Bacharelado em Sistemas de Informação}
 \tipotrabalho{Projeto de Trabalho de Conclusão de Curso}
 \preambulo{Projeto de Trabalho de Conclusão de Curso apresentado ao Bacharelado em Sistemas de Informação do Instituto Federal Catarinense, Campus Araquari. Proposta de desenvolvimento e avaliação experimental de um artefato, segundo Design Science Research.}
-\hypersetup{pdftitle={Políticas de contexto na geração de testes unitários por agentes de programação},
+\hypersetup{pdftitle={Contexto preparado ou exploração autônoma na geração de testes unitários por agentes de programação},
  pdfauthor={Gabriel Lopes Pereira},pdfsubject={Projeto de TCC e protocolo experimental com DSR},
  hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=institucional,bookmarksdepth=3}
 \setlength{\parindent}{1.3cm}
@@ -50,17 +54,15 @@
  \item[IFC] Instituto Federal Catarinense
  \item[JSONL] JSON Lines
  \item[LLM] Large Language Model
- \item[MS] Escore de mutação
- \item[Q] Efetividade operacional por tarefa
- \item[RAG] Retrieval-Augmented Generation
  \item[TCC] Trabalho de Conclusão de Curso
 \end{siglas}
 \pdfbookmark[0]{\contentsname}{toc}
-\tableofcontents*
+{\SingleSpacing\setlength{\cftbeforechapterskip}{0.6em}\tableofcontents*}
 \cleardoublepage
 \textual
 \input{introducao}
 \input{referencial}
+\input{trabalhos_relacionados}
 \input{metodologia}
 \input{artefato}
 \input{experimentos}
