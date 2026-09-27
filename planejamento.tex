@@ -1,76 +1,37 @@
 \chapter{Viabilidade e ameaças à validade}
-\section{Recursos e planejamento de custo}
-Como a inferência será remota, o experimento não exige GPU local. Uma máquina com quatro núcleos, 16 GB de RAM e espaço livre de 30 a 50 GB constitui ponto de partida para execução serial, sujeito à medição do piloto. O avaliador utilizará Linux, diretamente ou em ambiente virtualizado. CPU, RAM, disco, sistema operacional e concorrência efetivamente utilizados constarão dos registros.
+\section{Piloto como condição de início}
+A meta pessoal de conclusão é \textbf{10 de outubro de 2026}, sem confirmação de prazo institucional. O piloto técnico, separado das 216 trajetórias, deverá demonstrar instalação dos projetos, coleta de testes, restrições dos adaptadores, métricas e avaliação de defeitos. Seu tamanho dependerá dos problemas encontrados; os critérios de saída, e não um número arbitrário de execuções, determinarão sua conclusão.
 
-Esses valores são estimativas de planejamento, não requisitos medidos de Django ou Sphinx. Antes da coleta, o piloto medirá tempo de inicialização, pico de memória, duração de testes e mutação. Aumentar concorrência sem controlar contenção pode distorcer comparações de tempo.
+O piloto medirá duração, recursos e disponibilidade dos agentes. A estimativa multiplicará o tempo observado pela matriz, acrescentando preparo, avaliação, falhas externas e análise. Equipamento, concorrência, limites de conta e orçamento serão registrados; paralelismo não será presumido como redução proporcional de tempo.
 
-A matriz principal de 384 trajetórias, com teto de cinco minutos, corresponde a até 32 horas de geração serial, sem a avaliação posterior. Com quarenta mutantes por trajetória, o máximo seria 15.360 execuções de mutantes. A dez segundos por execução, seriam aproximadamente 42,7 horas; a trinta segundos, 128 horas. Esses cenários são cálculos de capacidade, não medições.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Cenários hipotéticos de custo de geração}
-\begin{tabularx}{\textwidth}{YYY}
-\toprule
-Custo médio por trajetória & 416 trajetórias, incluindo piloto & Com reserva de 25\%\\
-\midrule
-US\$ 0,10 & US\$ 41,60 & US\$ 52,00\\
-US\$ 0,50 & US\$ 208,00 & US\$ 260,00\\
-US\$ 1,00 & US\$ 416,00 & US\$ 520,00\\
-\bottomrule
-\end{tabularx}
-\fonte{Cálculos hipotéticos de planejamento. Não são preços dos provedores.}
-\end{table}
-
-O orçamento definitivo usará o custo completo por célula observado no piloto, com reparos e cobranças adicionais. Não se fixará um valor em reais sem câmbio e condições de pagamento. O piloto também verificará limites de conta e taxa, evitando iniciar uma matriz que não possa ser concluída.
-
-\section{Cronograma proposto}
-O material de contexto estabeleceu uma janela de um mês. Esta versão atualiza o planejamento para \textbf{14 de setembro a 13 de outubro de 2026}, sem tratar essas datas como prazo institucional confirmado. A escrita ocorrerá em paralelo à implementação. Caso o prazo acadêmico permita mais tempo, a folga deverá ser utilizada para estabilização e análise, antes de ampliar o escopo.
+O cronograma não é uma garantia. Se o piloto não demonstrar viabilidade, funções ou repetições poderão ser renegociadas antes da coleta, preservando os mesmos alvos entre agentes e condições. A matriz não será reduzida silenciosamente, e A permanecerá central à pergunta.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Plano de quatro semanas e critérios de saída}
-\begin{tabularx}{\textwidth}{P{2.7cm}YY}
+\caption{Cronograma proposto a partir de 27 de setembro de 2026}
+\begin{tabularx}{\textwidth}{P{2.3cm}YY}
 \toprule
-Período & Trabalho principal & Critério de saída\\
+Período & Trabalho & Critério de saída\\
 \midrule
-14--20 set. & Escopo, inventário, CLI mínima, isolamento, mutação e piloto. & Dois projetos executáveis, acesso controlado e orçamento viável.\\
-21--27 set. & Ajustes finais, congelamento, construção dos pacotes e coleta principal. & Matriz executada ou faltas justificadas, evidências preservadas.\\
-28 set.--4 out. & Mutação final, conferência de dados, análise pareada e revisão qualitativa. & Métricas recalculáveis e tabelas sem correções manuais ocultas.\\
-5--13 out. & Discussão, revisão com orientação, monografia e preparação da apresentação. & Texto coerente com dados, limites e material de reprodução.\\
+27--30 set. & Implementação mínima, seleção das funções e piloto. & Ambientes, restrições, métricas e orçamento verificados; protocolo congelado.\\
+1--4 out. & Coleta e avaliação das 216 trajetórias. & Evidências preservadas e faltas justificadas.\\
+5--7 out. & Conferência, análise e discussão. & Denominadores explícitos e comparações reproduzíveis.\\
+8--9 out. & Redação final e revisão com orientação. & Texto consistente com os resultados efetivamente obtidos.\\
+10 out. & Revisão final e organização da entrega. & Documentos e material de reprodução conferidos.\\
 \bottomrule
 \end{tabularx}
-\fonte{Planejamento proposto, condicionado ao piloto e ao calendário acadêmico.}
+\fonte{Planejamento condicionado ao piloto, à disponibilidade dos serviços e à orientação.}
 \end{table}
 
-A primeira semana é o caminho crítico. Se os adaptadores, o isolamento ou a mutação não funcionarem, o estudo não deverá avançar com aparência de controle. Uma alternativa de 288 trajetórias, com seis unidades por projeto, mantém agentes, políticas e repetições, mas reduz diversidade. Essa decisão deve ocorrer antes da coleta principal.
+\section{Limites de interpretação}
+\begin{itemize}
+ \item \textbf{Políticas compostas:} conteúdo, volume e exploração variam juntos; os contrastes não isolam efeito de tokens ou superioridade geral da recuperação.
+ \item \textbf{Conhecimento e acesso:} ocultar arquivos não apaga o treinamento do modelo. Os ensaios de isolamento sustentam apenas as barreiras testadas.
+ \item \textbf{Amostra e sistemas:} doze funções em dois projetos não representam todo Python nem identificam efeito causal de porte. Diferenças entre agentes incluem modelos e ferramentas.
+ \item \textbf{Qualidade:} cobertura e defeitos inseridos oferecem evidência limitada. Dúvidas na revisão humana das expectativas serão registradas e discutidas com a orientação.
+\end{itemize}
 
-C4, painel visual, análise de bugs históricos e novas linguagens serão as primeiras extensões a retirar. Se um segundo agente permanecer indisponível, a redução para um agente exigirá reformular objetivos e comunicar a mudança ao orientador. Não se excluirá uma condição porque seus resultados foram desfavoráveis.
+\section{Falhas e mudanças do protocolo}
+Falhas externas ficarão separadas de erros dos testes. A regra e o limite de repetição por infraestrutura serão congelados no piloto, preservando o registro original. Baixa cobertura ou reprovação não autorizarão regeneração. Medições ausentes terão causa explícita, sem substituição por zero; comparações pareadas informarão as funções disponíveis.
 
-\section{Ameaças à validade e mitigação}
-\begin{longtable}{P{3.2cm}P{5.3cm}P{5.1cm}}
-\caption{Principais ameaças e limites remanescentes}\\
-\toprule
-Ameaça & Tratamento proposto & Limitação que permanece\\
-\midrule
-\endfirsthead
-\toprule Ameaça & Tratamento proposto & Limitação que permanece\\ \midrule
-\endhead
-Contaminação por treinamento & Reservar testes focais e comparar similaridade como diagnóstico. & Ocultar arquivos não remove conhecimento prévio do modelo.\\
-Vazamento de contexto & Isolamento, feedback enumerado e ensaios com sentinelas. & Testes de barreira não provam ausência de todo canal lateral.\\
-Conteúdo e volume & Registrar tipos e tamanhos dos pacotes. & Contrastes estimam políticas compostas, não efeito isolado de tokens.\\
-Modelo e agente & Congelar configuração e comparar políticas dentro de cada sistema. & Diferenças entre sistemas incluem modelo e ferramentas.\\
-Seleção de unidades & Elegibilidade prévia, estratos e sorteio com semente. & Utilitários não representam todos os subsistemas dos projetos.\\
-Poucos projetos & Resultados separados por caso e limites explícitos. & Dois casos não identificam efeito causal do porte.\\
-Pseudorreplicação & Reamostragem e contrastes por unidade. & Funções do mesmo módulo podem continuar correlacionadas.\\
-Oráculo e mutação & Inventário comum, inspeção e métricas complementares. & Equivalentes desconhecidos e defeitos reais não representados.\\
-Instabilidade de serviços & Intercalar condições e registrar falhas externas. & Provedores remotos podem mudar comportamento.\\
-Revisão humana & Ficha comum, rótulos ocultos e segundo revisor se disponível. & Julgamentos de contrato e qualidade podem divergir.\\
-\bottomrule
-\end{longtable}
-
-\section{Falhas, desvios e integridade dos registros}
-Falhas de provedor, limites de conta e quedas do avaliador serão separadas de falhas dos testes. Poderá haver uma recuperação de falha comprovadamente externa, com a mesma configuração e preservação do registro original. Não se permitirá regenerar respostas ruins até obter sucesso. Mudança de modelo durante a coleta exigirá pausa e reavaliação dos blocos afetados.
-
-O encerramento obedecerá à quantidade de trajetórias ou à contingência previamente definida, sem parada motivada por significância favorável. Resultados ausentes terão causa e quantidade informadas. Se a matriz ficar incompleta, as comparações pareadas usarão os blocos comparáveis e serão acompanhadas da descrição das exclusões e do alcance reduzido.
-
-O material de reprodução excluirá credenciais e dados pessoais. Código e trechos de terceiros manterão atribuição e licenças. Nenhum teste gerado será corrigido manualmente antes da medição. Alterações do protocolo terão data, motivo e indicação de quais execuções foram afetadas.
+Mudanças terão data, motivo e trajetórias afetadas. A coleta não será encerrada por resultado favorável. O material de reprodução reunirá configurações, manifestos, saídas e análise, sem credenciais e com atribuição aos projetos. Resultados empíricos serão acrescentados após a execução: esta versão é planejamento.
