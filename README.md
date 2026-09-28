@@ -35,9 +35,11 @@ Permanecem execução/aprovação, cobertura focal, detecção de poucas altera�
 
 ## Situação e próximos marcos
 
-**O artefato completo e o experimento principal ainda não foram executados.** Este repositório contém a especificação em LaTeX e uma demonstração autoral em `exemplos/loja/`, sem agentes. Os comandos de `experimento.py` no texto ilustram uma interface futura.
+O instrumento está implementado em [contextlab/](contextlab/README.md), com CLI Python, condições L/R/A, adaptadores para os clientes nativos, avaliação separada e exportação de resultados. Essa pasta inclui dois projetos didáticos e instruções para experimentar o fluxo sem chamadas de IA. A interface real é `contextlab`; os comandos de `experimento.py` no texto são ilustrativos.
 
-1. Implementar o fluxo mínimo e demonstrar as restrições dos dois agentes.
+**O experimento principal ainda não foi executado.** A demonstração autoral verifica componentes do instrumento. A operação dos clientes reais e do avaliador Docker precisa ser validada no piloto antes da coleta; os exemplos não constituem evidência de desempenho de agentes. A demonstração anterior em `exemplos/loja/` permanece disponível.
+
+1. Validar o fluxo e demonstrar as restrições dos dois agentes na configuração real do piloto.
 2. Selecionar projetos e funções elegíveis; congelar revisões e configurações após piloto.
 3. Executar a matriz, conservar falhas, analisar e escrever resultados reais.
 
@@ -66,6 +68,7 @@ pdflatex TCC-IFC.tex
 
 | Arquivo | Conteúdo |
 |---|---|
+| `contextlab/` | Artefato executável, exemplos, testes automatizados e guia de uso |
 | `introducao.tex` | Tema, delimitação, problema, justificativa e objetivos |
 | `referencial.tex` | Conceitos de contexto, execução, oráculo e qualidade |
 | `trabalhos_relacionados.tex` | Seis estudos: abordagem, relação com o TCC, diferenças e quadro comparativo |
