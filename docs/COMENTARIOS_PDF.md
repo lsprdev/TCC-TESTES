@@ -1,0 +1,41 @@
+# Anotações do PDF do orientador
+
+Extração das anotações incorporadas ao PDF; páginas físicas do arquivo. Realces sem mensagem foram preservados como tal.
+
+- Página 3 — Highlight — trecho: «preparar o». Comentário: a preparação de
+- Página 3 — Highlight — trecho: «Design Science Research,». Comentário: itálico
+- Página 3 — Highlight — trecho: «segundo». Comentário: por meio das etapas de desenvolvimento de um artefato do tipo (ESPECIFIQUE QUAL SERÁ O ARTEFATO), seguindo a metodologia de...
+- Página 3 — StrikeOut — trecho: «, um artefato q». Comentário: (sem mensagem textual)
+- Página 3 — Highlight — trecho: «feedback». Comentário: (sem mensagem textual)
+- Página 3 — Highlight — trecho: «tokens». Comentário: (sem mensagem textual)
+- Página 4 — Highlight — trecho: «Abstract». Comentário: atualizar com os ajustes acima
+- Página 5 — Highlight — trecho: «JSON». Comentário: não tem que ter uma sigla também para o JSON?
+- Página 6 — Highlight — trecho: «Sumário». Comentário: todos os itens vão em negrito?
+- Página 7 — Highlight — trecho: «feedback». Comentário: (sem mensagem textual)
+- Página 7 — Highlight — trecho: «s: 2». Comentário: ...novas, totalizando 216...
+- Página 7 — Highlight — trecho: «produzir vários casos de teste; esse número não representa a quantidade de asserções nem de testes coletados.». Comentário: não acha melhor colocar dentro de parênteses?
+- Página 7 — Highlight — trecho: «s;». Comentário: ...testes, já a exe...
+- Página 7 — Highlight — trecho: «o. Ela». Comentário: , pois
+- Página 8 — Highlight — trecho: «tokens,». Comentário: (sem mensagem textual)
+- Página 8 — Highlight — trecho: «execute». Comentário: execute,
+- Página 8 — Highlight — trecho: «tokens». Comentário: (sem mensagem textual)
+- Página 8 — Highlight — trecho: «Objetivos específicos». Comentário: - separar os objetivos por ;; - colocar marcadores não numerados nos objetivos; - ao fim do penúltimo objetivo, colocar "; e"
+- Página 8 — Highlight — trecho: «1.5 Situação desta versão». Comentário: ??
+- Página 9 — Highlight — trecho: «e; e». Comentário: , enquanto que a
+- Página 9 — Highlight — trecho: «o; g». Comentário: , pois
+- Página 9 — Highlight — trecho: «A cobertura de linhas e ramificações informa quais partes do código foram exer- citadas. Ela não demonstra, por si só, que as verificações detectariam comportamento incorreto. A investigação de Inozemtseva e Holmes (2014) sustenta combinar cobertura com outras evidências, em vez de tratá-la como medida suficiente de efetividade. Assim, os resultados incluirão tanto a proporção de gerações utilizáveis quanto a cobertura das saídas aprovadas, deixando explícito o denominador de cada medida.». Comentário: não entendi
+- Página 10 — Highlight — trecho: «framework». Comentário: (sem mensagem textual)
+- Página 10 — Highlight — trecho: «tokens.». Comentário: (sem mensagem textual)
+- Página 10 — Highlight — trecho: «framework». Comentário: (sem mensagem textual)
+- Página 10 — Highlight — trecho: «R». Comentário: (sem mensagem textual)
+- Página 10 — Highlight — trecho: «prompt». Comentário: (sem mensagem textual)
+- Página 11 — Highlight — trecho: «feedback.». Comentário: (sem mensagem textual)
+- Página 11 — Highlight — trecho: «feedback.». Comentário: (sem mensagem textual)
+- Página 11 — Highlight — trecho: «benchmark». Comentário: (sem mensagem textual)
+- Página 11 — Highlight — trecho: «benchmark». Comentário: (sem mensagem textual)
+- Página 11 — Highlight — trecho: «prompt». Comentário: (sem mensagem textual)
+- Página 12 — Highlight — trecho: «feedback». Comentário: (sem mensagem textual)
+- Página 13 — Highlight — trecho: «organiza». Comentário: organiza a
+- Página 13 — Highlight — trecho: «Design Science Research». Comentário: Creio que aqui faltam duas coisas:; - mencionar qual é o tipo de artefato pretendido; - mencionar sobre avaliação e validação (e como e com quem serão feitas estas etapas)
+- Página 13 — Highlight — trecho: «Local (L), Recuperado (R), Autônomo (A).». Comentário: Só agora eu fui descobrir o que é o L, R, e A.; Sugiro que, como foram anteriormente mencionados, eles sejam citados logo que mencionados (nem que sejam em notas de rodapé). Uma vez sendo mencionados lá, não há problemas serem aqui colocados dessa forma novamente.
+- Página 13 — Highlight — trecho: «Quantidade». Comentário: sugestão: centralizar o conteúdo das linhas que pertencem a esta coluna (2, 6, 2, 3, 3)

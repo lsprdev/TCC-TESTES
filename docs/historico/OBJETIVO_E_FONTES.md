@@ -1,3 +1,5 @@
+> Registro histórico: matriz e decisões anteriores, superadas pela revisão de outubro de 2026. Consulte ../REVISAO_ORIENTADOR_2026-10-02.md para as decisões vigentes.
+
 # Objetivo do TCC e justificativa das fontes
 
 Revisão de 27 de setembro de 2026. Este documento explica o recorte adotado e registra a revisão das **25 fontes da versão anterior**, mais **duas documentações complementares**: **27 fontes examinadas, 19 mantidas e 8 retiradas do texto principal**. O grau de acesso está indicado em cada entrada. A revisão não equivale à reprodução dos estudos publicados nem à leitura integral de todas as fontes.
@@ -374,3 +376,4 @@ Para artigos, a identificação usa o ano editorial quando confirmado; preprints
 | **Total** | **19** | **8** | **27** |
 
 O conjunto mantido sustenta o problema, a metodologia, as medidas e a implementação proposta. As decisões locais — tamanho da matriz, uma única entrega, dependências diretas e inventário limitado de defeitos — são apresentadas como escolhas do protocolo, com suas razões e limitações. Uma referência não será usada para emprestar autoridade a um número que ela não propôs.
+

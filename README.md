@@ -1,49 +1,35 @@
-# TCC — contexto preparado ou exploração autônoma
+# TCC — seleção de contexto na geração de testes unitários
 
 Gabriel Lopes Pereira · Sistemas de Informação · IFC Araquari
-Projeto e protocolo revisados em **27 de setembro de 2026**.
 
-**Pergunta central:** preparar o contexto melhora os testes ou reduz o esforço, em comparação com deixar o agente procurar as informações no repositório?
+**Pergunta central:** preparar contexto melhora os testes ou reduz o esforço em comparação com permitir que o agente procure as informações no repositório?
 
-Comece por [OBJETIVO_E_FONTES.md](OBJETIVO_E_FONTES.md): ele explica o objetivo, o artefato, as decisões de escopo e o papel de **cada uma das 25 fontes anteriores e das duas novas fontes técnicas**, inclusive as retiradas.
+## Protocolo
 
-## Recorte atual
-
-| Condição | O agente recebe ou pode consultar |
+| Estratégia de obtenção/disponibilização de contexto | Material |
 |---|---|
-| **Local (L)** | Arquivo focal e declarações de tipos diretamente necessários à assinatura. |
-| **Recuperado (R)** | L + definições de dependências diretas identificadas por análise estática. |
-| **Autônomo (A)** | Produção e documentação sanitizadas; o próprio agente escolhe onde ler e buscar. |
+| Local (L) | Arquivo focal e declarações de tipos necessárias à assinatura |
+| Recuperado (R) | L e definições de dependências diretas resolvidas estaticamente |
+| Autônomo (A) | Código e documentação sanitizados, consultados pelo agente |
 
-A condição autônoma é parte central da comparação. “Autônomo” refere-se à escolha do contexto: todos os braços continuam sujeitos ao mesmo controle de ferramentas e avaliação.
+**4 projetos × 3 funções × 2 agentes × 3 estratégias × 2 repetições = 144 gerações.**
 
-**2 projetos × 6 funções por projeto × 2 agentes × 3 condições × 3 repetições = 216 tentativas de geração.**
+Codex e Claude Code recebem as mesmas doze funções. São 12 gerações por função, 36 por projeto, 72 por agente e 48 por estratégia. Cada geração usa uma sessão nova e uma entrega, sem execução ou reparo durante a geração; a avaliação é posterior. O piloto usa alvos externos à matriz.
 
-- Codex e Claude Code recebem **as mesmas 12 funções** em todas as condições; não se dividem as funções entre os agentes.
-- São 18 gerações por função, 108 por projeto e 72 por condição.
-- Uma geração pode produzir muitos casos de teste. As execuções posteriores de pytest e dos defeitos selecionados são trabalho adicional, não outras gerações do agente.
-- Cada tentativa usa sessão nova e uma entrega, sem execução ou reparo durante a geração. O programa recolhe o teste na resposta final e o avalia depois, em outro ambiente.
-- O piloto fica fora das 216 gerações e usa outros alvos. Os números da matriz são escolhas de viabilidade, não uma amostra determinada por poder estatístico.
+A pesquisa mantém DSR e caracteriza o programa como uma instanciação. O experimento controlado avalia estratégias de contexto, com agente como fator secundário. Registra aprovação, cobertura focal, detecção de defeitos selecionados, parâmetros de pré-processamento, tempos, tokens de entrada/saída e custo monetário.
 
-## O que foi retirado
+## Documentação de acompanhamento
 
-Saíram a condição mínima C0, a curadoria manual de exemplos da antiga C2, reparos com feedback, busca transitiva e lexical em C3, integração obrigatória de duas ferramentas de mutação e análises estatísticas extensas. C1/C3/C4 foram reformulados como L/R/A: **R não é a antiga C3 apenas renomeada**.
+- [Situação e próximos marcos](docs/STATUS.md)
+- [Decisões e rastreabilidade da revisão do orientador](docs/REVISAO_ORIENTADOR_2026-10-02.md)
+- [Anotações extraídas do PDF](docs/COMENTARIOS_PDF.md)
+- [Verificação da revisão](docs/VERIFICACAO.md)
+- [Documentação histórica](docs/historico/)
 
-Os tetos anteriores de caracteres e o número fixo de mutantes foram removidos por não terem base empírica suficiente. O piloto definirá orçamento de leitura, tempos e inventário de defeitos; tudo será congelado antes da coleta. Recuperar somente dependências diretas é outra escolha explícita de escopo.
-
-Permanecem execução/aprovação, cobertura focal, detecção de poucas alterações defeituosas previamente validadas e esforço de preparação/geração. As falhas entram nos resultados. Qualidade apenas das saídas aprovadas terá denominadores explícitos para não esconder saídas inutilizáveis.
-
-## Situação e próximos marcos
-
-**O artefato completo e o experimento principal ainda não foram executados.** Este repositório contém a especificação em LaTeX e uma demonstração autoral em `exemplos/loja/`, sem agentes. Os comandos de `experimento.py` no texto ilustram uma interface futura.
-
-1. Implementar o fluxo mínimo e demonstrar as restrições dos dois agentes.
-2. Selecionar projetos e funções elegíveis; congelar revisões e configurações após piloto.
-3. Executar a matriz, conservar falhas, analisar e escrever resultados reais.
-
-Django e Sphinx foram candidatos anteriores, não escolhas confirmadas. Os projetos deverão permitir instalação e avaliação local simples. O planejamento organiza etapas e critérios de conclusão; a duração será estimada a partir do piloto. Título, orientadores preservados do modelo anterior e requisitos institucionais ainda devem ser conferidos pelo autor.
+Status, pendências e histórico ficam em `/docs`, fora da monografia.
 
 ## Editar e compilar
+
 
 No terminal, dentro da pasta:
 
@@ -64,22 +50,4 @@ pdflatex TCC-IFC.tex
 
 ## Organização
 
-| Arquivo | Conteúdo |
-|---|---|
-| `introducao.tex` | Tema, delimitação, problema, justificativa e objetivos |
-| `referencial.tex` | Conceitos de contexto, execução, oráculo e qualidade |
-| `trabalhos_relacionados.tex` | Seis estudos: abordagem, relação com o TCC, diferenças e quadro comparativo |
-| `metodologia.tex` | DSR, matriz, seleção e piloto |
-| `artefato.tex` | O programa, L/R/A, recuperação e isolamento |
-| `experimentos.tex` | Execução, métricas e análise exploratória |
-| `planejamento.tex` | Etapas de execução, critérios de conclusão e limites de interpretação |
-| `conclusao.tex` | Expectativas, sem resultados inventados |
-| `apendices.tex` | Registro mínimo por tentativa |
-| `referencias.bib` | 19 referências ativas, todas citadas |
-| `OBJETIVO_E_FONTES.md` | Objetivo direto, justificativas e revisão das 27 fontes |
-| `documentacao/REVISAO_PROTOCOLO.md` | Decisões operacionais e pontos a congelar |
-| `documentacao/VERIFICACAO_TECNICA.md` | O que foi verificado e o que continua pendente |
-
-O modelo mantém abnTeX2, capítulos separados e citações autor–data do projeto anterior `lsprdev/TCC`. As licenças e dependências de compilação permanecem preservadas em [VENDOR.md](VENDOR.md). A revisão não constitui certificação das normas institucionais.
-
-A bibliografia foi reavaliada por registros editoriais, textos dos autores e documentação oficial. O mapa distingue texto integral, resumo e metadados; **não afirma leitura integral ou reprodução de todos os estudos**. O histórico Git conserva o protocolo anterior; a presente versão o substitui.
+Capítulos separados em arquivos `.tex`, entrada principal `TCC-IFC.tex` e bibliografia em `referencias.bib`. `exemplos/loja/` contém a demonstração didática das métricas. Licenças e dependências preservadas em [VENDOR.md](VENDOR.md).

@@ -1,16 +1,16 @@
 \chapter{Execução e análise dos experimentos}
 \label{cap:experimentos}
 \section{Geração e avaliação separadas}
-A matriz terá 216 trajetórias. Codex e Claude Code gerarão testes para as \textbf{mesmas doze funções}, em L (local), R (recuperado) e A (autônomo), com três repetições. Cada trajetória terá sessão nova e submissão única; a avaliação ocorrerá depois, sem feedback ou reparo.
+A matriz terá 144 trajetórias. Codex e Claude Code gerarão testes para as \textbf{mesmas doze funções}, em L (local), R (recuperado) e A (autônomo), com duas repetições. Cada trajetória terá sessão nova e submissão única; a avaliação ocorrerá depois, sem \textit{feedback} ou reparo.
 
-O gerador terá ferramentas mediadas de listagem, leitura e busca, restritas ao pacote de L/R ou ao repositório sanitizado de A. O teste será entregue na resposta final e gravado pelo orquestrador. Nenhuma condição poderá executar o projeto durante a geração. Um contêiner, sozinho, não garante essa restrição: o piloto verificará ausência de terminal arbitrário, ferramenta de execução e acesso ao avaliador. Se os adaptadores não sustentarem essas regras, a coleta ficará bloqueada.
+O gerador terá ferramentas mediadas de listagem, leitura e busca, restritas ao pacote de L/R ou ao repositório sanitizado de A. O teste será entregue na resposta final e gravado pelo orquestrador. Nenhuma estratégia poderá executar o projeto durante a geração. Um contêiner, sozinho, não garante essa restrição: o piloto verificará ausência de terminal arbitrário, ferramenta de execução e acesso ao avaliador. Se os adaptadores não sustentarem essas regras, a coleta ficará bloqueada.
 
 Testes reservados, histórico Git, saídas anteriores e instruções de outros experimentos ficarão fora da geração. O avaliador receberá produção completa e dependências fixadas. Antes da coleta, os testes de referência deverão passar; eles não serão somados à suíte gerada nas métricas. O executor poderá reutilizar credenciais, mantendo separados histórico e arquivos de cada trajetória.
 
 \section{Procedimento de uma trajetória}
 \begin{enumerate}
  \item Selecionar a trajetória na ordem sorteada e conferir versões e manifestos.
- \item Abrir sessão nova com enunciado comum e contexto permitido; registrar leituras, tempo e tokens disponíveis.
+ \item Abrir sessão nova com enunciado comum e contexto permitido; registrar leituras, tempo e \textit{tokens} disponíveis.
  \item Preservar a submissão, ou registrar ausência de entrega. Não corrigir manualmente nem escolher retrospectivamente outra resposta.
  \item Avaliar em ambiente limpo, classificar falhas e medir cobertura focal e detecção de defeitos das suítes aprovadas.
 \end{enumerate}
@@ -37,20 +37,26 @@ Detecção & Quais defeitos do inventário comum são revelados pela suíte apro
 \fonte{Definições operacionais deste protocolo.}
 \end{table}
 
-As taxas considerarão todas as gerações observáveis, inclusive saídas inválidas; o relatório também informará total planejado e faltas por infraestrutura. Uma inspeção verificará alteração da produção, mock da própria função e ausência de verificações comportamentais. Reprovações contra a referência serão investigadas: podem decorrer de expectativa incorreta ou revelar um defeito real.
+As taxas considerarão todas as gerações observáveis, inclusive saídas inválidas; o relatório também informará total planejado e faltas por infraestrutura. Uma inspeção verificará alteração da produção, \textit{mock} da própria função e ausência de verificações comportamentais. Reprovações contra a referência serão investigadas: podem decorrer de expectativa incorreta ou revelar um defeito real.
 
 A cobertura focal usará mapeamento de linhas e ramificações validado no piloto \cite{coverageBranch}. O mapeamento excluirá definições e corpos de funções aninhadas que não pertençam ao alvo; mera importação do módulo não contará como execução de seu corpo. Funções sem ramificações terão resultado não aplicável nessa dimensão; suítes reprovadas terão cobertura principal não aplicável. A porcentagem do arquivo inteiro e medições parciais de suítes reprovadas não substituirão essa métrica. Cobertura não prova efetividade \cite{inozemtseva2014}.
 
 \section{Detecção de um conjunto limitado de defeitos}
-Antes da geração principal, serão preparadas poucas alterações por função, como trocar um operador de fronteira. A quantidade será calibrada no piloto, sem limiar atribuído à literatura. Cada alteração terá identificador, patch e caso de referência que passa no original e demonstra comportamento defeituoso no alterado. O inventário será congelado e idêntico para agentes, condições e repetições da mesma função.
+Antes da geração principal, serão preparadas poucas alterações por função, como trocar um operador de fronteira. A quantidade será calibrada no piloto, sem limiar atribuído à literatura. Cada alteração terá identificador, \textit{patch} e caso de referência que passa no original e demonstra comportamento defeituoso no alterado. O inventário será congelado e idêntico para agentes, estratégias e repetições da mesma função.
 
 A avaliação executará uma alteração por vez. Uma suíte aprovada detectará o defeito quando produzir falha atribuível ao comportamento modificado. Timeout e falha do avaliador terão categorias próprias, sem contar automaticamente como detecção. Sem alteração elegível, a dimensão será não aplicável.
 
 Serão apresentados defeitos detectados, total elegível e completude da medição, junto da taxa de aprovação. Por defeito, também se registrará quantas gerações observáveis produziram suíte aprovada capaz de detectá-lo, incluindo saídas inválidas no denominador. Falhas de infraestrutura na avaliação desse defeito serão informadas à parte e excluídas dessa proporção. Assim, a análise condicionada à aprovação não esconderá as tentativas inutilizáveis. Essa avaliação limitada não representa todos os defeitos reais \cite{just2014}.
 
 \section{Recursos e comparação dos resultados}
-O registro separará preparo do contexto, geração e avaliação. Informará custo inicial, construção do recuperador e número de reutilizações, permitindo discutir se a preparação compensa. Tokens virão da telemetria efetiva; informação indisponível será ausente. Despesa de assinatura será separada, sem conversão em cobrança fictícia por chamada de API.
+O registro separará o tempo de pré-processamento (sanitização, análise e montagem do contexto), o tempo de geração (início da sessão até entrega ou encerramento) e o tempo de avaliação (preparação do executor e execução das verificações). As durações serão medidas em segundos por relógio monotônico. Preparação compartilhada por projeto será registrada uma vez; construção de pacotes e reaproveitamento serão identificados por alvo e estratégia. Custos de implementação e preparação humana serão registrados em horas, separadamente da latência automatizada.
+
+Serão conservados \textit{tokens} de entrada e de saída de todas as chamadas da trajetória, além de \textit{tokens} em cache e de raciocínio quando expostos, sem dupla contagem de categorias já incluídas nos totais. A origem e a semântica da telemetria serão registradas por provedor. Medição indisponível será ausente, com motivo; caracteres não substituirão \textit{tokens} reais.
+
+O custo monetário terá moeda, modelo, data e fonte da tarifa, modalidade de cobrança e origem do valor. Quando houver cobrança por uso, o custo será obtido do provedor ou estimado pela soma dos \textit{tokens} de cada categoria multiplicados por sua tarifa, com a unidade de cobrança indicada. A estimativa será identificada como tal e incluirá chamadas intermediárias. Despesa de assinatura será registrada separadamente; sem cobrança marginal observável, o custo por trajetória será indisponível, não zero. Um cenário com preços de API poderá ser apresentado somente como estimativa hipotética, sem confundi-lo com a despesa efetiva.
+
+O relatório mostrará custo e tempo totais por estratégia e custo por suíte aprovada (custo das gerações observáveis dividido pelo número de aprovações), quando houver dados completos e ao menos uma aprovação. Com nenhuma aprovação, a razão será indefinida. Custos compartilhados terão regra explícita de rateio e número de reutilizações, permitindo comparar a geração isolada com o esforço total de preparar e usar contexto.
 
 Os contrastes principais serão L--A e R--A, dentro de cada agente e nas mesmas funções; R--L examinará o acréscimo de dependências diretas. A análise descritiva mostrará taxas, diferenças por função e dispersão das repetições. Qualidade condicionada à aprovação informará denominadores e funções comparáveis em ambos os lados. Resultados serão separados por projeto; uma síntese dará peso igual às funções.
 
-As 216 trajetórias não são 216 casos independentes: há doze funções, em dois projetos, avaliadas repetidamente. As repetições mostram variabilidade; seu número reflete viabilidade, não poder estatístico. Esses cuidados acompanham a avaliação de algoritmos aleatorizados \cite{arcuri2014}. Não serão exigidos testes de significância, regressões ou bootstrap. A conclusão poderá apontar resultados mistos ou insuficientes.
+As 144 trajetórias não são 144 casos independentes: há doze funções, em quatro projetos, avaliadas repetidamente. As repetições mostram variabilidade; seu número reflete viabilidade, não poder estatístico. Esses cuidados acompanham a avaliação de algoritmos aleatorizados \cite{arcuri2014}. Não serão exigidos testes de significância, regressões ou \textit{bootstrap}. A conclusão poderá apontar resultados mistos ou insuficientes.

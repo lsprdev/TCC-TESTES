@@ -1,16 +1,16 @@
 \chapter{Artefato proposto}
 \label{cap:artefato}
 \section{O que será construído}
-O artefato será um programa Python de linha de comando que prepara o material permitido, inicia uma sessão do agente, recolhe o teste, executa a avaliação separada e registra os resultados. Ele não escolherá automaticamente a melhor condição: essa conclusão dependerá da análise.
+A instanciação será um programa Python de linha de comando que prepara o material permitido, inicia uma sessão do agente, recolhe o teste, executa a avaliação separada e registra os resultados. Ele não escolherá automaticamente a melhor condição: essa conclusão dependerá da análise.
 
-Uma interface ilustrativa seria \texttt{python experimento.py --alvo frete --condicao R}. Esse comando é uma especificação, não uma ferramenta já implementada neste repositório. A implementação mínima terá preparação do contexto, integração com os agentes e avaliação. Não incluirá interface gráfica, serviço público ou suporte a outras linguagens.
+Uma interface ilustrativa seria \texttt{python experimento.py --alvo frete --condicao R}. A implementação mínima terá preparação do contexto, integração com os agentes e avaliação. Não incluirá interface gráfica, serviço público ou suporte a outras linguagens.
 
-\section{Três condições de contexto}
+\section{Estratégias de obtenção/disponibilização de contexto}
 Todos os braços receberão o mesmo enunciado operacional: função-alvo, caminho de importação, versões da linguagem e do executor de testes, formato da entrega e restrições de ferramentas. Isso evita transformar informações de configuração em diferenças artificiais de contexto. O enunciado não fornecerá respostas esperadas para os casos.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Condições da comparação revisada}
+\caption{Estratégias de obtenção/disponibilização de contexto}
 \begin{tabularx}{\textwidth}{P{2.8cm}Y}
 \toprule
 Condição & Informação e decisão de seleção \\
@@ -27,8 +27,20 @@ Os pacotes L e R serão inseridos integralmente no contexto inicial; as ferramen
 
 Em A, ``autônomo'' significa sem seleção externa dos trechos que deverão ser lidos, mantendo os controles experimentais comuns. Testes existentes, histórico Git, resultados anteriores e instruções locais para agentes serão excluídos dos três braços. Documentos que reproduzam testes reservados também serão excluídos. Disponibilizar o repositório não significa que todo o conteúdo será lido.
 
+\section{Repositório sanitizado}
+\label{sec:sanitizacao}
+Repositório sanitizado será uma cópia de uma revisão fixada, preparada por regras versionadas antes da geração. Permanecerão o código de produção, a documentação permitida e os metadados de configuração necessários, sem alterar a semântica da implementação. Serão removidos todos os testes existentes, suas massas e \textit{fixtures} exclusivas de teste, o histórico e metadados Git, relatórios de cobertura, defeitos inseridos, resultados anteriores, registros de agentes e instruções específicas para agentes, como arquivos \texttt{AGENTS.md} e \texttt{CLAUDE.md}. Segredos e credenciais não integrarão a cópia.
+
+Exemplos executáveis de teste em documentação e \textit{docstrings}, incluindo \textit{doctests}, serão omitidos da visão de geração por uma transformação registrada; a documentação descritiva do comportamento será mantida. Recursos necessários à produção não serão excluídos apenas por compartilharem um diretório com testes: o manifesto distinguirá sua função. Links simbólicos que escapem da área autorizada e cópias de materiais excluídos serão bloqueados. Regras automáticas serão complementadas por inspeção do autor antes do congelamento.
+
+O manifesto de sanitização registrará revisão de origem, versão das regras, caminhos preservados, removidos ou transformados, motivos e hashes dos materiais disponibilizados. L e R serão derivados dessa mesma visão sanitizada, impedindo que trechos removidos reapareçam nos pacotes. O avaliador conservará separadamente a implementação completa e os testes de referência. Sanitização controla acesso durante o experimento, sem garantir ausência desses conteúdos no treinamento prévio do modelo.
+
 \section{Recuperação por dependências diretas}
 R usará a árvore de sintaxe abstrata (AST) de Python para identificar nomes, chamadas e imports \cite{pythonAST}. Um resolvedor adicional relacionará aliases e nomes a definições em módulos locais. A AST, sozinha, não oferece um grafo completo de chamadas nem resolve o comportamento dinâmico do programa.
+
+Neste protocolo, dependência direta é uma definição do próprio projeto, externa ao arquivo focal, cujo símbolo é referenciado no corpo da função-alvo e pode ser ligado estaticamente a uma única declaração. Incluem-se funções chamadas, classes instanciadas e declarações de constantes ou variáveis globais lidas pelo alvo. Definições já presentes em L não serão duplicadas. Anotações da assinatura pertencem a L; atributos de objetos só serão incluídos quando sua origem puder ser resolvida sem inferência dinâmica. Uma chamada \texttt{modulo.funcao()} com importação explícita pode ser resolvida; \texttt{obj.metodo()} sem tipo estaticamente determinado será marcada como não resolvida.
+
+Bibliotecas externas e a biblioteca padrão não serão copiadas para R: suas versões serão registradas como configuração. Importações com curingas, reflexão, importações dinâmicas e despacho ambíguo não serão resolvidos por suposição. O resolvedor respeitará escopo léxico e sombreamento de nomes. Corpos de funções ou classes aninhadas não serão percorridos como se fossem o corpo do alvo. Esses critérios delimitam uma relação estática de profundidade um; não equivalem a todas as dependências necessárias à execução.
 
 O procedimento será:
 \begin{enumerate}
@@ -41,21 +53,26 @@ O procedimento será:
 
 Se \texttt{calcular\_frete} chama \texttt{tarifa}, definida em outro módulo, R poderá incluir essa definição. Se \texttt{tarifa} depende de uma constante externa não contida no trecho, o recuperador não a seguirá automaticamente. Essa limitação deliberada reduz a implementação e deverá aparecer nos registros.
 
-A relação com teoria dos grafos é simples: definições podem ser vértices, e ``usa diretamente'' pode ser uma aresta orientada. O recorte consulta somente os vizinhos diretos do alvo; não exige busca em largura, banco de grafos, embeddings ou ranqueamento por outro modelo. Uma expansão é uma decisão de escopo, não uma profundidade ótima demonstrada. Imports dinâmicos e referências ambíguas serão registrados como não resolvidos, sem completar definições por suposição.
+A relação com teoria dos grafos é simples: definições podem ser vértices, e ``usa diretamente'' pode ser uma aresta orientada. O recorte consulta somente os vizinhos diretos do alvo; não exige busca em largura, banco de grafos, \textit{embeddings} ou ranqueamento por outro modelo. Uma expansão é uma decisão de escopo, não uma profundidade ótima demonstrada. Imports dinâmicos e referências ambíguas serão registrados como não resolvidos, sem completar definições por suposição.
+
+\section{Parâmetros de pré-processamento}
+O manifesto conservará versão de Python e do analisador AST, codificação UTF-8, normalização de quebras de linha, raízes de módulos, regras de sanitização, critérios de resolução de nomes, profundidade um, ordem por caminho relativo e posição, remoção de duplicatas e orçamento de caracteres. Serão registrados tamanhos antes e depois da sanitização, quantidade de candidatos, trechos incluídos, exclusões por limite e referências não resolvidas.
+
+A seleção acrescentará declarações completas na ordem fixada; quando um trecho não couber no saldo, registrará a exclusão e examinará o seguinte. O pacote L não será truncado. Cache, política de reutilização e hashes identificarão se houve construção ou reaproveitamento. Esses parâmetros e os limites numéricos calibrados no piloto serão congelados antes da coleta.
 
 \section{Definição dos limites}
-Os antigos tetos de 12 mil, 30 mil, 15 mil adicionais e 60 mil caracteres foram retirados: não derivavam de medição prévia nem de prescrição das fontes. Um orçamento comum de conteúdo entregue será definido e documentado antes da coleta principal.
+Um orçamento comum de conteúdo entregue será definido e documentado antes da coleta principal.
 
 Serão medidos os tamanhos dos arquivos focais e dos candidatos à recuperação. O piloto verificará um teto que preserve L integralmente, reserve espaço para instruções e saída e caiba nas configurações dos dois agentes. Se os candidatos não couberem em um teto viável, a seleção ou a configuração será revista antes da coleta. Não se cortará silenciosamente o corpo da função.
 
-A mesma regra poderá contar caracteres de conteúdo entregue, incluindo todas as respostas de listagem, busca e leitura, em qualquer braço. Consultas repetidas contarão novamente; o enunciado comum será registrado separadamente. Tokens reais serão registrados separadamente, pois caracteres iguais não correspondem ao mesmo consumo em tokenizadores diferentes. Limites de tempo e ferramentas também serão congelados no piloto. A escolha não poderá ser alterada depois de observar resultados principais para favorecer uma condição.
+A mesma regra poderá contar caracteres de conteúdo entregue, incluindo todas as respostas de listagem, busca e leitura, em qualquer braço. Consultas repetidas contarão novamente; o enunciado comum será registrado separadamente. Tokens reais serão registrados separadamente, pois caracteres iguais não correspondem ao mesmo consumo em tokenizadores diferentes. Limites de tempo e ferramentas também serão congelados no piloto. A escolha não poderá ser alterada depois de observar resultados principais para favorecer uma estratégia.
 
 \section{Separação entre geração e avaliação}
 O preparador acessará o projeto completo e produzirá uma área permitida: pacotes em L e R, repositório sanitizado em A. Os agentes terão ferramentas mediadas de listagem, leitura e busca nessa área. O teste será devolvido como resposta final e gravado pelo orquestrador, reduzindo a necessidade de expor comandos e escrita genérica. O avaliador receberá esse arquivo e o projeto completo somente após o encerramento da geração.
 
-O modelo permanece no serviço do provedor; é o cliente ou executor de suas ferramentas que pode funcionar em contêiner. O cliente também pode ficar fora dele se todo acesso passar pelo executor restrito. Uma pasta separada ou uma instrução no prompt não impõe isolamento. Um contêiner com shell arbitrário e código legível tampouco impede sua execução.
+O modelo permanece no serviço do provedor; é o cliente ou executor de suas ferramentas que pode funcionar em contêiner. O cliente também pode ficar fora dele se todo acesso passar pelo executor restrito. Uma pasta separada ou uma instrução no \textit{prompt} não impõe isolamento. Um contêiner com \textit{shell} arbitrário e código legível tampouco impede sua execução.
 
-O modo não interativo permite automatizar chamadas e recolher saídas, mas não comprova sozinho esse isolamento \cite{codexdocs2026,claudedocs2026}. A configuração deverá remover shell, execução de código, navegação externa e integrações não previstas, fornecendo capacidades equivalentes aos dois agentes. As opções documentadas são um ponto de partida; o piloto deverá verificar as ferramentas efetivamente expostas e tentativas de acesso proibido \cite{codexConfig,claudeCLI}. Se não for possível impor a restrição, o instrumento ainda não estará apto à coleta.
+O modo não interativo permite automatizar chamadas e recolher saídas, mas não comprova sozinho esse isolamento \cite{codexdocs2026,claudedocs2026}. A configuração deverá remover \textit{shell}, execução de código, navegação externa e integrações não previstas, fornecendo capacidades equivalentes aos dois agentes. As opções documentadas são um ponto de partida; o piloto deverá verificar as ferramentas efetivamente expostas e tentativas de acesso proibido \cite{codexConfig,claudeCLI}. Se não for possível impor a restrição, o instrumento ainda não estará apto à coleta.
 
 \section{Exemplo didático}
 Na regra autoral de frete, um cliente VIP recebe desconto até 5 kg. Um teste que apenas verifica \texttt{resultado >= 0} pode passar mesmo com o desconto errado. Verificar o valor esperado em exatamente 5 kg pode revelar a troca de \texttt{peso <= 5} por \texttt{peso < 5}. Ambos os testes podem passar no original, mas suas verificações diferem.

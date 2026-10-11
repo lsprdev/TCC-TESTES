@@ -28,7 +28,7 @@
 \input{definicoes}
 \instituicao{Instituto Federal Catarinense -- IFC\par Campus Araquari\par Bacharelado em Sistemas de Informação}
 \tipotrabalho{Projeto de Trabalho de Conclusão de Curso}
-\preambulo{Projeto de Trabalho de Conclusão de Curso apresentado ao Bacharelado em Sistemas de Informação do Instituto Federal Catarinense, Campus Araquari. Proposta de desenvolvimento e avaliação experimental de um artefato, segundo Design Science Research.}
+\preambulo{Projeto de Trabalho de Conclusão de Curso apresentado ao Bacharelado em Sistemas de Informação do Instituto Federal Catarinense, Campus Araquari. Proposta de desenvolvimento e avaliação experimental de um artefato, segundo \textit{Design Science Research}.}
 \hypersetup{pdftitle={Seleção de contexto na geração de testes unitários por agentes de programação: uma avaliação experimental},
  pdfauthor={Gabriel Lopes Pereira},pdfsubject={Projeto de TCC e protocolo experimental com DSR},
  hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=institucional,bookmarksdepth=3}
@@ -36,6 +36,8 @@
 \setlength{\parskip}{0.08cm}
 \settocdepth{section}
 \maxtocdepth{section}
+\renewcommand{\cftsectionfont}{\normalfont}
+\renewcommand{\cftsectionpagefont}{\normalfont}
 \AtBeginEnvironment{longtable}{\small\SingleSpacing}
 \renewcommand{\arraystretch}{1.12}
 \setlength{\emergencystretch}{3em}
@@ -50,14 +52,15 @@
  \item[API] Interface de Programação de Aplicações
  \item[AST] Árvore de Sintaxe Abstrata
  \item[CLI] Interface de Linha de Comando
- \item[DSR] Design Science Research
+ \item[DSR] \textit{Design Science Research}
  \item[IFC] Instituto Federal Catarinense
+ \item[JSON] JavaScript Object Notation
  \item[JSONL] JSON Lines
  \item[LLM] Large Language Model
  \item[TCC] Trabalho de Conclusão de Curso
 \end{siglas}
 \pdfbookmark[0]{\contentsname}{toc}
-{\SingleSpacing\setlength{\cftbeforechapterskip}{0.6em}\tableofcontents*}
+{\SingleSpacing\setlength{\cftbeforechapterskip}{0.25em}\tableofcontents*}
 \cleardoublepage
 \textual
 \input{introducao}
@@ -69,7 +72,7 @@
 \input{planejamento}
 \input{conclusao}
 \postextual
-\bibliography{referencias}
+{\small\bibliography{referencias}}
 \begin{apendicesenv}
 \input{apendices}
 \end{apendicesenv}

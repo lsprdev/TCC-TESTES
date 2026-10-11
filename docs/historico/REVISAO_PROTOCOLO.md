@@ -1,3 +1,5 @@
+> Registro histórico de setembro de 2026. Para o protocolo vigente, consulte ../REVISAO_ORIENTADOR_2026-10-02.md e os capítulos LaTeX.
+
 # Protocolo reduzido — decisões e pendências
 
 Versão de 27/09/2026. Substitui a matriz e o fluxo anteriores. É uma especificação: o executor completo ainda será implementado.
@@ -59,3 +61,4 @@ Registrar tempos de preparação, geração e avaliação separadamente, inclusi
 O piloto deve demonstrar o fluxo nos dois agentes e nas três condições, inclusive recusas de acesso proibido e registro de falhas. Fixar versões, configurações, manifesto, limites, extração da resposta e inventário antes da coleta. Sem controle equivalente das ferramentas ou métricas confiáveis, a coleta não está pronta.
 
 O planejamento é organizado por etapas e critérios de conclusão. A duração deverá ser estimada com medidas reais do piloto. Se houver bloqueio, renegociar o recorte antes da coleta, preservando comparação pareada e a condição autônoma. Não há redução automática da matriz.
+

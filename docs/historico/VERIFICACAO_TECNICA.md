@@ -1,3 +1,5 @@
+> Registro histórico de setembro de 2026. Para o protocolo vigente, consulte ../REVISAO_ORIENTADOR_2026-10-02.md e os capítulos LaTeX.
+
 # Estado da verificação técnica
 
 Revisão: 27/09/2026.
@@ -30,3 +32,4 @@ Não confundir um PDF compilável ou uma opção documentada de CLI com uma infr
 O capítulo `trabalhos_relacionados.tex` apresenta individualmente TestPilot, ChatUniTest, o estudo de Yang et al., CoverUp, MultiFileTest e CATGen: o que fazem, por que se relacionam ao TCC e diferenças de recorte. Inclui quadro comparativo e posicionamento da contribuição. A fundamentação teórica permanece em capítulo separado. Foram reconhecidas as ablações de CoverUp/CATGen sem confundi-las com a comparação L/R/A. A matriz e os controles experimentais permanecem os mesmos.
 
 O planejamento foi organizado por etapas e critérios de conclusão, retirando a data pessoal de entrega e os intervalos de calendário do texto e da documentação de apoio.
+

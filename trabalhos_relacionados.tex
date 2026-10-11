@@ -8,44 +8,44 @@ Este capítulo compara seis trabalhos próximos da proposta. Eles foram selecion
 \subsection{TestPilot}
 \textbf{O que faz.} \citeonline{schaefer2024} apresentam o TestPilot, que gera testes JavaScript a partir de assinatura, implementação, documentação e exemplos de uso. O sistema executa os testes e pode usar mensagens de erro em novas gerações.
 
-\textbf{Relação com este TCC.} É um antecedente da preparação de informações sobre a função; a avaliação também investiga o efeito dos componentes do prompt.
+\textbf{Relação com este TCC.} É um antecedente da preparação de informações sobre a função; a avaliação também investiga o efeito dos componentes do \textit{prompt}.
 
 \textbf{Diferença de recorte.} O presente estudo usa Python e compara pacotes preparados com seleção pelo agente, na primeira entrega e sem retorno de erros. Não reproduz o fluxo adaptativo do TestPilot.
 
 \subsection{ChatUniTest}
-\textbf{O que faz.} \citeonline{chen2024chatunitest} propõem um framework para testes Java que seleciona contexto focal e informações de dependências dentro de um orçamento de tokens. O processo inclui validação e reparo.
+\textbf{O que faz.} \citeonline{chen2024chatunitest} propõem um \textit{framework} para testes Java que seleciona contexto focal e informações de dependências dentro de um orçamento de \textit{tokens}. O processo inclui validação e reparo.
 
 \textbf{Relação com este TCC.} Sustenta a escolha de dependências como critério de recuperação: R acrescentará definições diretamente relacionadas ao alvo.
 
-\textbf{Diferença de recorte.} R é uma adaptação restrita em Python, comparada a L e A. Não reproduz o framework completo nem seus reparos. O artigo não determina os limites numéricos deste experimento.
+\textbf{Diferença de recorte.} R é uma adaptação restrita em Python, comparada a L e A. Não reproduz o \textit{framework} completo nem seus reparos. O artigo não determina os limites numéricos deste experimento.
 
 \subsection{Estudo de Yang et al.}
-\textbf{O que faz.} \citeonline{yang2024} investigam geração de testes em Java, variando modelos, informações do prompt e exemplos fornecidos. Avaliam validade, cobertura e capacidade de detectar defeitos.
+\textbf{O que faz.} \citeonline{yang2024} investigam geração de testes em Java, variando modelos, informações do \textit{prompt} e exemplos fornecidos. Avaliam validade, cobertura e capacidade de detectar defeitos.
 
 \textbf{Relação com este TCC.} Oferece um antecedente experimental para tratar o contexto como fator de comparação e observar diferentes dimensões da qualidade, sem presumir que acrescentar informação sempre ajude.
 
-\textbf{Diferença de recorte.} Este TCC compara formas de disponibilizar e obter contexto com dois agentes em Python. A seleção autônoma por ferramentas é distinta da escolha de conteúdo de prompts examinada naquele estudo.
+\textbf{Diferença de recorte.} Este TCC compara formas de disponibilizar e obter contexto com dois agentes em Python. A seleção autônoma por ferramentas é distinta da escolha de conteúdo de \textit{prompts} examinada naquele estudo.
 
 \subsection{CoverUp}
-\textbf{O que faz.} \citeonline{pizzorno2025} apresentam o CoverUp, que gera testes Python usando contexto, cobertura e feedback. O modelo pode solicitar definições pela ferramenta \texttt{get\_info}. O trabalho também realiza ablações de componentes, incluindo contexto.
+\textbf{O que faz.} \citeonline{pizzorno2025} apresentam o CoverUp, que gera testes Python usando contexto, cobertura e \textit{feedback}. O modelo pode solicitar definições pela ferramenta \texttt{get\_info}. O trabalho também realiza ablações de componentes, incluindo contexto.
 
 \textbf{Relação com este TCC.} É um antecedente direto da consulta de informações sob demanda, próxima da autonomia de seleção investigada em A.
 
-\textbf{Diferença de recorte.} O CoverUp usa execução e diálogos iterativos para melhorar os testes. Aqui, L, R e A serão comparadas sem esse feedback. O estudo não reivindica ter inventado a obtenção de contexto pelo modelo.
+\textbf{Diferença de recorte.} O CoverUp usa execução e diálogos iterativos para melhorar os testes. Aqui, L, R e A serão comparadas sem esse \textit{feedback}. O estudo não reivindica ter inventado a obtenção de contexto pelo modelo.
 
 \subsection{MultiFileTest}
-\textbf{O que faz.} \citeonline{wang2026multifiletest} apresentam um benchmark de projetos com múltiplos arquivos em Python, Java e JavaScript, analisando geração de testes, erros e mecanismos de correção.
+\textbf{O que faz.} \citeonline{wang2026multifiletest} apresentam um \textit{benchmark} de projetos com múltiplos arquivos em Python, Java e JavaScript, analisando geração de testes, erros e mecanismos de correção.
 
 \textbf{Relação com este TCC.} Evidencia dificuldades de lidar com dependências entre arquivos e sustenta contabilizar falhas que impedem executar os testes, além da qualidade das saídas aprovadas.
 
-\textbf{Diferença de recorte.} O benchmark fornece código no prompt e evita estratégias de recuperação em seu protocolo. Este estudo torna a seleção e o acesso ao contexto a variável de comparação. Receber vários arquivos não equivale a escolher consultas ao repositório.
+\textbf{Diferença de recorte.} O \textit{benchmark} fornece código no \textit{prompt} e evita estratégias de recuperação em seu protocolo. Este estudo torna a seleção e o acesso ao contexto a variável de comparação. Receber vários arquivos não equivale a escolher consultas ao repositório.
 
 \subsection{CATGen}
 \textbf{O que faz.} No \textit{preprint} de \citeonline{chen2026catgen}, o CATGen combina recuperação de contexto, construção de esqueleto de teste e reparos e melhorias por análise de programas em Java. O trabalho apresenta ablações e explicita não fazer uma comparação direta com Codex e Claude Code.
 
 \textbf{Relação com este TCC.} É um antecedente próximo da preparação de dependências para obter testes utilizáveis.
 
-\textbf{Diferença de recorte.} O artefato proposto não constrói esqueletos nem repara saídas. Compara L/R/A em Python; as ablações do CATGen não equivalem a essa comparação. Mantém-se a identificação da versão consultada como preprint.
+\textbf{Diferença de recorte.} O artefato proposto não constrói esqueletos nem repara saídas. Compara L/R/A em Python; as ablações do CATGen não equivalem a essa comparação. Mantém-se a identificação da versão consultada como \textit{preprint}.
 
 \section{Síntese comparativa}
 O Quadro~\ref{qua:relacionados} resume as relações. As diferenças indicam delimitações de protocolo; não são uma classificação de superioridade das ferramentas.
@@ -58,11 +58,11 @@ O Quadro~\ref{qua:relacionados} resume as relações. As diferenças indicam del
 \toprule
 Trabalho & Ponto de aproximação & Delimitação deste TCC \\
 \midrule
-TestPilot & Informação focal e componentes do prompt. & Python, L/R/A e uma entrega sem reparo. \\
+TestPilot & Informação focal e componentes do \textit{prompt}. & Python, L/R/A e uma entrega sem reparo. \\
 ChatUniTest & Contexto selecionado por dependências. & Recuperação direta e comparação com autonomia. \\
 Yang et al. & Variação de contexto e diferentes métricas. & Agentes com acesso controlado a ferramentas. \\
-CoverUp & Consulta de definições pelo modelo em Python. & Avaliação posterior, sem feedback na geração. \\
-MultiFileTest & Dependências entre arquivos e falhas de execução. & Política de contexto como fator experimental. \\
+CoverUp & Consulta de definições pelo modelo em Python. & Avaliação posterior, sem \textit{feedback} na geração. \\
+MultiFileTest & Dependências entre arquivos e falhas de execução. & Estratégia de contexto como fator experimental. \\
 CATGen & Preparação estruturada para testes utilizáveis. & Sem esqueletos ou reparos; comparação L/R/A. \\
 \bottomrule
 \end{tabularx}
@@ -70,6 +70,6 @@ CATGen & Preparação estruturada para testes utilizáveis. & Sem esqueletos ou 
 \end{quadro}
 
 \section{Posicionamento da contribuição}
-Os trabalhos examinados mostram que preparar contexto e permitir consultas pelo modelo já são estratégias estudadas. O TCC não propõe essas ideias como inéditas. Sua contribuição pretendida é construir um instrumento auditável e comparar três condições operacionais nos mesmos alvos: contexto local, contexto ampliado por dependências diretas e seleção autônoma em repositório sanitizado.
+Os trabalhos examinados mostram que preparar contexto e permitir consultas pelo modelo já são estratégias estudadas. O TCC não propõe essas ideias como inéditas. Sua contribuição pretendida é construir um instrumento auditável e comparar três estratégias de contexto operacionais nos mesmos alvos: contexto local, contexto ampliado por dependências diretas e seleção autônoma em repositório sanitizado.
 
 A comparação manterá geração e avaliação separadas, considerando executabilidade, aprovação, cobertura, detecção de defeitos selecionados e esforço. Isso permite investigar a pergunta específica sobre o benefício da preparação no recorte adotado. Não permite concluir que nenhum trabalho anterior fez comparações semelhantes nem estabelecer uma política universalmente superior. Essa delimitação evita ampliar o escopo para reproduzir integralmente os seis sistemas e estudos.

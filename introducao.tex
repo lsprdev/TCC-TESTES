@@ -1,41 +1,38 @@
 \chapter{Introdução}
 \label{cap:introducao}
 \section{Tema e delimitação}
-O tema deste trabalho é a seleção de contexto para a geração de testes unitários por agentes de programação. Para testar uma função, o agente precisa compreender como chamá-la, preparar suas entradas e verificar seu resultado. Parte dessas informações pode estar em outros arquivos. Trabalhos de geração de testes empregam dependências, exemplos e feedback de execução, mas combinam esses componentes de maneiras diferentes \cite{chen2024chatunitest,pizzorno2025}. Seus resultados não estabelecem qual seleção convém ao cenário deste projeto.
+O tema deste trabalho é a seleção de contexto para a geração de testes unitários por agentes de programação. Para testar uma função, o agente precisa compreender como chamá-la, preparar suas entradas e verificar seu resultado. Parte dessas informações pode estar em outros arquivos. Trabalhos de geração de testes empregam dependências, exemplos e \textit{feedback} de execução, mas combinam esses componentes de maneiras diferentes \cite{chen2024chatunitest,pizzorno2025}. Seus resultados não estabelecem qual seleção convém ao cenário deste projeto.
 
-O recorte compara três condições: contexto local preparado, contexto ampliado automaticamente com dependências diretas e exploração autônoma de um repositório sanitizado. Serão usados dois projetos Python, seis funções por projeto e dois agentes, Codex e Claude Code. Cada agente receberá as mesmas doze funções, nas três condições, com três repetições em sessões novas: 216 tentativas de geração. Cada tentativa pode produzir vários casos de teste; esse número não representa a quantidade de asserções nem de testes coletados.
+O recorte compara três estratégias de obtenção/disponibilização de contexto: Local (L), com arquivo focal e tipos necessários à assinatura; Recuperado (R), que amplia L com dependências diretas; e Autônomo (A), em que o agente seleciona leituras em um repositório sanitizado (cópia com materiais experimentais e testes reservados removidos, conforme a Seção~\ref{sec:sanitizacao}). Serão usados quatro projetos Python, três funções por projeto e dois agentes, Codex e Claude Code. Cada agente receberá as mesmas doze funções, nas três estratégias de contexto, com duas repetições em sessões novas, totalizando 144 tentativas de geração (cada tentativa pode produzir vários casos de teste; esse número não representa a quantidade de asserções nem de testes coletados).
 
-A pesquisa se restringe à primeira entrega, sem retorno de erros para reparo. O agente poderá ler e pesquisar o material permitido e devolver os testes; a execução ocorrerá posteriormente em ambiente separado. A condição autônoma oferece liberdade de seleção do contexto sob os mesmos controles de geração. Ela não reproduz todas as funcionalidades de uma sessão cotidiana de desenvolvimento.
+A pesquisa se restringe à primeira entrega, sem retorno de erros para reparo. O agente poderá ler e pesquisar o material permitido e devolver os testes, já a execução ocorrerá posteriormente em ambiente separado. A estratégia autônoma oferece liberdade de seleção do contexto sob os mesmos controles de geração, pois não reproduz todas as funcionalidades de uma sessão cotidiana de desenvolvimento.
 
 \section{Problema de pesquisa}
 Preparar contexto exige regras, implementação e processamento. Deixar o agente procurar informações também tem custo e pode produzir escolhas inadequadas. O problema não é pressupor que mais contexto sempre melhora o resultado, mas verificar se a preparação oferece vantagem mensurável frente à seleção pelo próprio agente.
 
 \begin{quote}
-\textbf{Em duas bases Python, como o contexto preparado, local ou ampliado por dependências diretas, se compara à exploração autônoma do repositório na geração de testes executáveis, na detecção de defeitos selecionados e no esforço de geração?}
+\textbf{Em quatro bases Python, como o contexto preparado, local ou ampliado por dependências diretas, se compara à exploração autônoma do repositório na geração de testes executáveis, na detecção de defeitos selecionados e no esforço de geração?}
 \end{quote}
 
 Serão respondidas duas perguntas operacionais:
 \begin{enumerate}[label=\textbf{QP\arabic*.}]
-\item Como as condições diferem quanto à execução e aprovação dos testes, à cobertura da função e à detecção de defeitos previamente definidos?
-\item Como diferem quanto ao tempo de preparação e geração e ao consumo de tokens, quando este estiver disponível?
+\item Como as estratégias diferem quanto à execução e aprovação dos testes, à cobertura da função e à detecção de defeitos previamente definidos?
+\item Como diferem quanto aos tempos de preparação e geração, aos \textit{tokens} de entrada e saída e ao custo monetário, distinguindo medição, estimativa e indisponibilidade?
 \end{enumerate}
 
 \section{Justificativa}
 Gerar um arquivo de teste não assegura que ele importe o projeto, execute nem verifique o comportamento pretendido. Estabelecer resultados esperados envolve o problema do oráculo \cite{barr2015}. Além disso, cobertura não equivale à capacidade de revelar defeitos \cite{inozemtseva2014}. Por isso, o estudo separa a viabilidade de execução da utilidade dos testes que passam na implementação de referência.
 
-A comparação usará os mesmos alvos em todas as condições. Se cada agente recebesse funções diferentes, a dificuldade dos alvos poderia ser confundida com diferenças entre agentes ou contextos. A contribuição pretendida é um instrumento auditável de preparação e avaliação, acompanhado de evidências exploratórias. Não se reivindica um novo algoritmo geral de recuperação nem a escolha universal do melhor agente.
+A comparação usará os mesmos alvos em todas as estratégias. Se cada agente recebesse funções diferentes, a dificuldade dos alvos poderia ser confundida com diferenças entre agentes ou contextos. A contribuição pretendida é um instrumento auditável de preparação e avaliação, acompanhado de evidências exploratórias. Não se reivindica um novo algoritmo geral de recuperação nem a escolha universal do melhor agente.
 
 \section{Objetivos}
 \subsection{Objetivo geral}
-Desenvolver e avaliar um artefato que compare contexto preparado e exploração autônoma na geração de testes unitários para funções Python, registrando execução, qualidade observável e esforço.
+Desenvolver e avaliar um artefato do tipo instanciação que compare contexto preparado e exploração autônoma na geração de testes unitários para funções Python, registrando execução, qualidade observável e esforço.
 
 \subsection{Objetivos específicos}
-\begin{enumerate}
-\item Implementar as três condições com materiais permitidos e critérios de seleção explícitos.
-\item Automatizar sessões independentes dos agentes e a avaliação posterior dos testes.
-\item Registrar falhas, aprovação, cobertura focal, detecção de defeitos selecionados, tempo e tokens disponíveis.
+\begin{itemize}
+\item Implementar as três estratégias de contexto com materiais permitidos e critérios de seleção explícitos;
+\item Automatizar sessões independentes dos agentes e a avaliação posterior dos testes;
+\item Registrar falhas, aprovação, cobertura focal, detecção de defeitos selecionados, parâmetros de pré-processamento, tempos, \textit{tokens} de entrada/saída e custo monetário; e
 \item Comparar os resultados por função e documentar os limites de aplicação do artefato.
-\end{enumerate}
-
-\section{Situação desta versão}
-Esta versão, de 27 de setembro de 2026, especifica o artefato e a pesquisa. Implementação completa, piloto e coleta ainda serão realizados. O exemplo didático não constitui resultado dos agentes.
+\end{itemize}

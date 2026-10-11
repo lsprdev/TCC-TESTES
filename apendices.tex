@@ -1,6 +1,6 @@
 \chapter{Registro mínimo e rastreabilidade}
 \label{ap:registro}
-O manifesto principal deverá conter projetos e revisões, funções e caminhos, justificativas de seleção, versões do ambiente, agentes e modelos, condições, repetições, prompt e limites congelados. Dados indisponíveis serão marcados como tais. O manifesto não deverá conter credenciais.
+O manifesto principal deverá conter projetos e revisões, funções e caminhos, justificativas de seleção, versões do ambiente, agentes e modelos, estratégias, repetições, \textit{prompt} e limites congelados. Dados indisponíveis serão marcados como tais. O manifesto não deverá conter credenciais.
 
 \begin{longtable}{P{3.1cm}P{10.8cm}}
 \caption{Campos mínimos por tentativa}\label{tab:registro}\\
@@ -15,9 +15,11 @@ Contexto & Arquivos permitidos, hashes, trechos entregues, leituras solicitadas,
 Entrega & Arquivo gerado, hash, término normal ou motivo de interrupção. \\
 Execução & Contagens coletadas, falhas, erros, aprovação no original e classificação de incidentes. \\
 Qualidade & Cobertura focal com denominadores; defeitos elegíveis, detectados e inconclusivos. \\
-Esforço & Tempo de preparação, geração e avaliação; tokens disponíveis e origem da medição. \\
+Pré-processamento & Versões de Python/AST, sanitização, resolução de nomes, profundidade, ordenação, orçamento, candidatos, exclusões, cache e reutilização. \\
+Esforço & Tempos de sanitização, análise, montagem, geração e avaliação; horas de preparação humana; \textit{tokens} de entrada/saída, cache e raciocínio, origem e ausência da medição. \\
+Custo & Moeda, modalidade, modelo, data e fonte da tarifa; custo observado ou estimado, assinaturas separadas e regra de rateio. \\
 \bottomrule
 \end{longtable}
 \fonte{Proposta deste trabalho.}
 
-O arquivo \texttt{OBJETIVO\_E\_FONTES.md}, na raiz do repositório, explica o objetivo em linguagem direta e o papel de cada fonte da versão anterior, inclusive as retiradas. Ele distingue evidência científica, documentação de implementação e escolhas do autor. Parâmetros do piloto serão registrados antes da coleta, sem atribuir à literatura valores que ela não recomenda.
+Parâmetros do piloto serão registrados antes da coleta, sem atribuir à literatura valores que ela não recomenda.
