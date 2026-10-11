@@ -1,9 +1,9 @@
 \chapter{Artefato proposto}
 \label{cap:artefato}
-\section{O que será construído}
-A instanciação será um programa Python de linha de comando que prepara o material permitido, inicia uma sessão do agente, recolhe o teste, executa a avaliação separada e registra os resultados. Ele não escolherá automaticamente a melhor condição: essa conclusão dependerá da análise.
+\section{Protótipo implementado e validação pendente}
+A instanciação é o ContextLab, programa Python de linha de comando implementado neste repositório. Ele prepara o material permitido, inicia uma sessão do agente, recolhe o teste, executa a avaliação separada e registra os resultados. Ele não escolhe automaticamente a melhor condição: essa conclusão dependerá da análise experimental.
 
-Uma interface ilustrativa seria \texttt{python experimento.py --alvo frete --condicao R}. A implementação mínima terá preparação do contexto, integração com os agentes e avaliação. Não incluirá interface gráfica, serviço público ou suporte a outras linguagens.
+A interface implementada é \texttt{contextlab}, também acessível por \texttt{python -m contextlab}. Ela oferece planejamento, preparação, validação, congelamento, execução, revisão e exportação de resultados. O diretório \texttt{contextlab/} contém o código, testes automatizados e projetos didáticos. Os comandos de \texttt{experimento.py} ilustram a mesma operação. Os adaptadores nativos ainda dependem de validação com as versões, modelos e credenciais do ambiente de coleta; a demonstração com saídas autorais fixas verifica o instrumento e não constitui resultado dos agentes. O escopo não inclui interface gráfica, serviço público ou suporte a outras linguagens.
 
 \section{Estratégias de obtenção/disponibilização de contexto}
 Todos os braços receberão o mesmo enunciado operacional: função-alvo, caminho de importação, versões da linguagem e do executor de testes, formato da entrega e restrições de ferramentas. Isso evita transformar informações de configuração em diferenças artificiais de contexto. O enunciado não fornecerá respostas esperadas para os casos.

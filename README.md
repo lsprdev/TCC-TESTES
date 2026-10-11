@@ -28,6 +28,8 @@ A pesquisa mantém DSR e caracteriza o programa como uma instanciação. O exper
 
 Status, pendências e histórico ficam em `/docs`, fora da monografia.
 
+O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores, avaliação separada e dois projetos didáticos. A interface real é `contextlab`; os comandos de `experimento.py` no texto são ilustrativos. A monografia usa a matriz de 144 gerações. A validação interna do ContextLab ainda descreve a matriz anterior de 216. O experimento principal não foi executado, e as demonstrações locais não são resultado dos agentes.
+
 ## Editar e compilar
 
 
@@ -50,4 +52,4 @@ pdflatex TCC-IFC.tex
 
 ## Organização
 
-Capítulos separados em arquivos `.tex`, entrada principal `TCC-IFC.tex` e bibliografia em `referencias.bib`. `exemplos/loja/` contém a demonstração didática das métricas. Licenças e dependências preservadas em [VENDOR.md](VENDOR.md).
+Capítulos separados em arquivos `.tex`, entrada principal `TCC-IFC.tex` e bibliografia em `referencias.bib`. `contextlab/` contém o instrumento, os testes automatizados e os exemplos didáticos. `exemplos/loja/` contém a demonstração das métricas sem agentes. Licenças e dependências preservadas em [VENDOR.md](VENDOR.md).

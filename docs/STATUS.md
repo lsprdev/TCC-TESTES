@@ -1,15 +1,15 @@
 # Situação e próximos marcos
 
-A revisão documental de 11/10/2026 incorpora as observações do orientador de 02/10/2026. A main consultada contém a especificação LaTeX e uma demonstração autoral sem agentes; não contém a implementação completa do artefato nem resultados da matriz principal.
+A revisão documental de 11/10/2026 incorpora as observações do orientador de 02/10/2026. A main reúne essa revisão e o ContextLab vindo de `feat/contextlab`. O experimento das 144 gerações ainda não foi executado. Execuções locais em `contextlab/runs/` ficam fora do Git e não são resultado da matriz.
 
 ## Próximos marcos
 
-1. Implementar a instanciação e comprovar as restrições de ferramentas dos agentes.
+1. Comprovar as restrições de ferramentas dos dois agentes na configuração real do piloto.
 2. Selecionar quatro projetos e três funções por projeto, com outros alvos para o piloto.
 3. Medir viabilidade, revisar o protocolo com o orientador e congelar versões, limites e inventário de defeitos.
 4. Executar as 144 gerações, avaliar e analisar os dados reais.
 
-O comando `experimento.py` apresentado no texto especifica uma interface futura. A demonstração em `exemplos/loja/` não é resultado dos agentes. Candidatos anteriores, como Django e Sphinx, não são seleções confirmadas.
+A interface implementada é `python -m contextlab`. Os comandos de `experimento.py` no texto são ilustrativos. A validação do manifesto no ContextLab ainda exige a matriz anterior de 2 × 6 × 2 × 3 × 3 = 216. A demonstração em `exemplos/loja/` não é resultado dos agentes. Candidatos anteriores, como Django e Sphinx, não são seleções confirmadas.
 
 ## Status removido do texto acadêmico
 
