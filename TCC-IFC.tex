@@ -1,4 +1,5 @@
-% Adaptado do modelo pessoal lsprdev/TCC. Compilar com pdfLaTeX e BibTeX.
+% Arquivo principal. Compile com `make pdf`; edite o conteúdo em texto/.
+% Adaptado do modelo pessoal lsprdev/TCC. Compilação: pdfLaTeX e BibTeX.
 \documentclass[12pt,oneside,a4paper,brazil]{abntex2}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -25,7 +26,7 @@
  {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1
  {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1 {Á}{{\'A}}1 {É}{{\'E}}1
  {Ç}{{\c C}}1 {Ã}{{\~A}}1}
-\input{definicoes}
+\input{texto/definicoes}
 \instituicao{Instituto Federal Catarinense -- IFC\par Campus Araquari\par Bacharelado em Sistemas de Informação}
 \tipotrabalho{Projeto de Trabalho de Conclusão de Curso}
 \preambulo{Projeto de Trabalho de Conclusão de Curso apresentado ao Bacharelado em Sistemas de Informação do Instituto Federal Catarinense, Campus Araquari. Proposta de desenvolvimento e avaliação experimental de um artefato, segundo \textit{Design Science Research}.}
@@ -47,7 +48,7 @@
 \pretextual
 \imprimircapa
 \imprimirfolhaderosto{}
-\input{resumo}
+\input{texto/resumo}
 \begin{siglas}
  \item[A] Estratégia de contexto autônomo
  \item[API] Interface de Programação de Aplicações
@@ -66,17 +67,17 @@
 {\SingleSpacing\setlength{\cftbeforechapterskip}{0.25em}\tableofcontents*}
 \cleardoublepage
 \textual
-\input{introducao}
-\input{referencial}
-\input{trabalhos_relacionados}
-\input{metodologia}
-\input{artefato}
-\input{experimentos}
-\input{planejamento}
-\input{conclusao}
+\input{texto/capitulos/introducao}
+\input{texto/capitulos/referencial}
+\input{texto/capitulos/trabalhos_relacionados}
+\input{texto/capitulos/metodologia}
+\input{texto/capitulos/artefato}
+\input{texto/capitulos/experimentos}
+\input{texto/capitulos/planejamento}
+\input{texto/capitulos/conclusao}
 \postextual
-{\small\bibliography{referencias}}
+{\small\bibliography{bibliografia/referencias}}
 \begin{apendicesenv}
-\input{apendices}
+\input{texto/apendices}
 \end{apendicesenv}
 \end{document}

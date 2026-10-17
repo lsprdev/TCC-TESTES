@@ -2,7 +2,7 @@
 
 # Revisão das fontes
 
-A revisão de 27/09/2026 está consolidada em [OBJETIVO_E_FONTES.md](../OBJETIVO_E_FONTES.md).
+A revisão de 27/09/2026 está consolidada em [OBJETIVO_E_FONTES.md](OBJETIVO_E_FONTES.md).
 
 Esse arquivo substitui a antiga nota: explica o objetivo do estudo e a função de cada uma das 25 referências anteriores e de duas novas documentações técnicas. Há 19 referências ativas no LaTeX e oito retiradas do núcleo, com justificativas preservadas. O grau de acesso (texto, resumo ou metadados) está explícito. Verificar metadados ou consultar um artigo não equivale a reproduzir seu experimento.
 

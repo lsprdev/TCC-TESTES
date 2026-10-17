@@ -24,7 +24,7 @@ O enunciado identifica alvo/import, linguagem, executor, formato e restrições.
 
 Os dois agentes recebem ferramentas equivalentes de listagem, leitura e busca, confinadas à área permitida. Não há execução do projeto, testes, shell geral, busca externa ou consulta ao avaliador. O agente devolve o teste na resposta final; o orquestrador o grava. A extração deve seguir uma regra sintática congelada, sem alterar o conteúdo do teste, consertar imports ou escolher entre várias respostas após avaliá-las.
 
-O cliente pode estar dentro ou fora do contêiner, desde que todos os acessos sejam mediados. Um contêiner somente leitura não impede a execução de código legível. Configurações documentadas de CLI são candidatas e dependem de validação prática; ver [mapa de fontes](../OBJETIVO_E_FONTES.md). O estudo é de autonomia de seleção de contexto, não de uma CLI irrestrita de uso cotidiano.
+O cliente pode estar dentro ou fora do contêiner, desde que todos os acessos sejam mediados. Um contêiner somente leitura não impede a execução de código legível. Configurações documentadas de CLI são candidatas e dependem de validação prática; ver [mapa de fontes](OBJETIVO_E_FONTES.md). O estudo é de autonomia de seleção de contexto, não de uma CLI irrestrita de uso cotidiano.
 
 Sessão nova é histórico novo, não conta nova. Credenciais ficam fora dos materiais de contexto; sua persistência é separada do estado de conversa. Os modos de autenticação, limites de uso e telemetria serão registrados no piloto.
 

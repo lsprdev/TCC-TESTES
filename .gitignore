@@ -1,5 +1,6 @@
 # Saídas de compilação e arquivos temporários do projeto
 /.build/
+/pdf/
 /TCC-IFC.pdf
 
 # Arquivos auxiliares do LaTeX, BibTeX e latexmk
@@ -27,10 +28,10 @@
 *.vrb
 
 # Metadados e caches da instalação local do TeX Live.
-# Os scripts e pacotes em .texmf/scripts/ e .texmf/tex/ são versionados.
-/.texmf/tlpkg/
-/.texmf/web2c/
-/.texmf/ls-R
+# Os scripts e pacotes em vendor/texmf/scripts/ e vendor/texmf/tex/ são versionados.
+/vendor/texmf/tlpkg/
+/vendor/texmf/web2c/
+/vendor/texmf/ls-R
 
 # Ambientes virtuais, bytecode e caches de testes Python
 .venv/
@@ -51,6 +52,7 @@ htmlcov/
 *.swo
 *~
 /codex.txt
+/docs/notas-locais/
 .env
 .env.*
 !.env.example

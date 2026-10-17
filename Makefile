@@ -1,13 +1,16 @@
 LATEXMK := $(shell command -v latexmk 2>/dev/null)
 ifeq ($(LATEXMK),)
-LATEXMK = perl .texmf/scripts/latexmk/latexmk.pl
+LATEXMK = perl vendor/texmf/scripts/latexmk/latexmk.pl
 endif
 
-export TEXINPUTS := $(CURDIR)/.texmf/tex//:$(TEXINPUTS)
+BUILD_DIR := .build/latex
+PDF_DIR := pdf
 
 .PHONY: pdf clean
 pdf:
-	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error TCC-IFC.tex
+	mkdir -p "$(BUILD_DIR)" "$(PDF_DIR)"
+	$(LATEXMK) -pdf -synctex=1 -interaction=nonstopmode -halt-on-error -outdir="$(BUILD_DIR)" TCC-IFC.tex
+	cp "$(BUILD_DIR)/TCC-IFC.pdf" "$(PDF_DIR)/TCC-IFC.pdf"
 
 clean:
-	$(LATEXMK) -c TCC-IFC.tex
+	$(LATEXMK) -c -outdir="$(BUILD_DIR)" TCC-IFC.tex

@@ -1,0 +1,23 @@
+{
+  "files.exclude": {
+    "**/.DS_Store": true,
+    ".build": true,
+    "vendor/texmf/tlpkg": true,
+    "vendor/texmf/web2c": true,
+    "vendor/texmf/ls-R": true
+  },
+  "latex-workshop.latex.outDir": "%DIR%/.build/latex",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "TCC: make pdf",
+      "tools": ["make-tcc"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "make-tcc",
+      "command": "make",
+      "args": ["-C", "%DIR%", "pdf"]
+    }
+  ]
+}

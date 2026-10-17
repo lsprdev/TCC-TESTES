@@ -2,6 +2,41 @@
 
 Gabriel Lopes Pereira · Sistemas de Informação · IFC Araquari
 
+## Onde encontrar cada coisa
+
+Para escrever, comece por **[texto/capitulos/](texto/capitulos/)**. As referências ficam em **[bibliografia/referencias.bib](bibliografia/referencias.bib)** e o PDF gerado em **`pdf/TCC-IFC.pdf`**.
+
+```text
+TCC-IFC.tex              Arquivo principal: reúne as partes e define a formatação
+texto/
+  capitulos/            Introdução, fundamentação, metodologia e demais capítulos
+  resumo.tex            Resumo e abstract
+  apendices.tex         Apêndices
+  definicoes.tex        Título, autor, orientador, local e data
+bibliografia/           Referências em BibTeX
+pdf/                    PDF gerado por make pdf (fora do Git)
+docs/                   Orientações, status e histórico do trabalho
+contextlab/             Instrumento experimental e seus testes
+exemplos/               Demonstração didática das métricas
+vendor/                 Dependências LaTeX, licenças e ferramentas incluídas
+.build/                 Arquivos temporários e verificações locais (fora do Git)
+```
+
+Os capítulos, na ordem em que aparecem no trabalho:
+
+| Parte | Arquivo para editar |
+|---|---|
+| Introdução | [introducao.tex](texto/capitulos/introducao.tex) |
+| Fundamentação teórica | [referencial.tex](texto/capitulos/referencial.tex) |
+| Trabalhos relacionados | [trabalhos_relacionados.tex](texto/capitulos/trabalhos_relacionados.tex) |
+| Metodologia | [metodologia.tex](texto/capitulos/metodologia.tex) |
+| Artefato | [artefato.tex](texto/capitulos/artefato.tex) |
+| Execução e análise dos experimentos | [experimentos.tex](texto/capitulos/experimentos.tex) |
+| Viabilidade e ameaças à validade | [planejamento.tex](texto/capitulos/planejamento.tex) |
+| Expectativas e contribuição | [conclusao.tex](texto/capitulos/conclusao.tex) |
+
+`vendor/` reúne arquivos de terceiros; a escrita do TCC fica em `texto/`. A configuração de compilação está em `Makefile` e `latexmkrc`.
+
 **Pergunta central:** preparar contexto melhora os testes ou reduz o esforço em comparação com permitir que o agente procure as informações no repositório?
 
 ## Protocolo
@@ -32,24 +67,18 @@ O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estraté
 
 ## Editar e compilar
 
-
-No terminal, dentro da pasta:
+No terminal, na raiz do projeto:
 
 ```bash
 make pdf
 ```
 
-A saída é `TCC-IFC.pdf`; `make clean` remove auxiliares. O Makefile usa `latexmk` do sistema ou a cópia versionada. As dependências locais de compilação foram preservadas. É necessário ter os pacotes do preâmbulo e hifenização em português instalados.
+A saída para abrir ou compartilhar é **`pdf/TCC-IFC.pdf`**. Os auxiliares (`.aux`, `.log`, `.bbl` etc.) ficam em `.build/latex/`; `make clean` remove esses auxiliares e conserva o PDF. O Makefile usa `latexmk` do sistema ou a cópia incluída em `vendor/texmf/`. É necessário ter pdfLaTeX, BibTeX, os pacotes do preâmbulo e hifenização em português instalados.
 
-No Overleaf, envie o ZIP da **branch revisada**, selecione `TCC-IFC.tex` como principal e use pdfLaTeX. Sem `latexmk`:
+No VS Code com [LaTeX Workshop](https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile), a receita **TCC: make pdf** usa o mesmo comando. Os arquivos em `texto/` indicam o arquivo principal para permitir compilar enquanto você edita um capítulo. O explorador oculta `.build/` e os metadados locais de TeX; o PDF continua visível em `pdf/`.
 
-```bash
-pdflatex TCC-IFC.tex
-bibtex TCC-IFC
-pdflatex TCC-IFC.tex
-pdflatex TCC-IFC.tex
-```
+No Overleaf, envie `TCC-IFC.tex`, `latexmkrc` e as pastas `texto/`, `bibliografia/` e `vendor/`, mantendo a estrutura. Selecione `TCC-IFC.tex` como principal e use pdfLaTeX. O `latexmkrc` configura a busca das dependências nas subpastas, conforme a [documentação do Overleaf](https://docs.overleaf.com/managing-projects-and-files/the-latexmkrc-file). O PDF do Overleaf é baixado pela interface do serviço; `pdf/` é o destino da compilação local.
 
-## Organização
+Para compilar localmente, use `make pdf`: executar `pdflatex` sozinho não carrega os caminhos configurados no `latexmkrc`.
 
-Capítulos separados em arquivos `.tex`, entrada principal `TCC-IFC.tex` e bibliografia em `referencias.bib`. `contextlab/` contém o instrumento, os testes automatizados e os exemplos didáticos. `exemplos/loja/` contém a demonstração das métricas sem agentes. Licenças e dependências preservadas em [VENDOR.md](VENDOR.md).
+As dependências e suas licenças estão documentadas em [vendor/README.md](vendor/README.md). A reorganização preservou as saídas antigas da raiz em `.build/antes-da-organizacao/` e a anotação local `codex.txt`, quando presente, em `docs/notas-locais/`; ambos ficam fora do Git.

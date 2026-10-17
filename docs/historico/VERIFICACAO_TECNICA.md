@@ -6,7 +6,7 @@ Revisão: 27/09/2026.
 
 ## Verificado nesta revisão
 
-- Metadados e conteúdo pertinente das fontes conforme os graus de acesso descritos em [OBJETIVO_E_FONTES.md](../OBJETIVO_E_FONTES.md).
+- Metadados e conteúdo pertinente das fontes conforme os graus de acesso descritos em [OBJETIVO_E_FONTES.md](OBJETIVO_E_FONTES.md).
 - Existência das opções documentadas de integração das CLIs; isso é verificação documental.
 - Consistência da matriz: 2 × 6 × 2 × 3 × 3 = 216 gerações, com as mesmas funções em todos os braços.
 - PDF compilado com pdfLaTeX/BibTeX/latexmk e hifenização em português: 26 páginas. Log final sem avisos de referências indefinidas, caixas excedidas ou erros de compilação.
