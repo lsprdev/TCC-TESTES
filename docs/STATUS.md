@@ -8,6 +8,7 @@ A comparação é entre L, R e A com modelo, versão e configuração do Codex f
 
 - Texto acadêmico, resumo/abstract e documentação seguem a matriz de 108.
 - A redação usa “preparação do repositório” e explica os materiais permitidos e excluídos. Essa preparação é comum a L/R/A; em A, o Codex escolhe o que consultar na cópia preparada.
+- A lista de dados por tentativa está em [REGISTRO_EXPERIMENTAL.md](REGISTRO_EXPERIMENTAL.md), como documentação operacional. O antigo Apêndice A foi retirado do PDF; os procedimentos e as métricas permanecem nos capítulos.
 - A interface implementada é `python -m contextlab`; os comandos de `experimento.py` no texto são ilustrativos.
 - A fase `main` valida quatro projetos, três alvos por projeto, somente Codex, L/R/A, três repetições e avaliação Docker. Sorteia os blocos de função/repetição e as estratégias dentro deles.
 - O congelamento exige evidências de piloto do Codex nas três estratégias, com o mesmo modelo, limites, versão, ambiente e implementação, além de validação das referências e revisão nominal.

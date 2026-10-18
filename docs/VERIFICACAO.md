@@ -27,6 +27,17 @@ instrumento; não executa a coleta principal nem chama agentes reais.
 - A revisão de redação mantém o protocolo de 108 gerações e não altera o código
   Python. A exigência de pedidos explícitos para commit e push está em `AGENTS.md`.
 
+## Organização dos registros do experimento
+
+- O conteúdo do antigo Apêndice A foi transferido para
+  [REGISTRO_EXPERIMENTAL.md](REGISTRO_EXPERIMENTAL.md), como documentação operacional.
+  Os oito grupos da tabela foram preservados integralmente.
+- A inclusão do apêndice e seu arquivo LaTeX foram removidos. README, guia de
+  contribuição e status refletem a organização atual; os capítulos mantêm os
+  procedimentos e as métricas do estudo.
+- O sumário e a última página foram conferidos após a compilação. O PDF termina
+  nas referências, sem entrada de apêndice no sumário.
+
 ## Verificação técnica
 
 - **119 testes Python aprovados** pelo comando `python -m pytest -q -p no:cacheprovider`,
@@ -36,7 +47,8 @@ instrumento; não executa a coleta principal nem chama agentes reais.
   rejeição dos desenhos anteriores e evidências de piloto apenas Codex em L/R/A.
 - As restrições de Docker, revisão nominal, referências e integridade dos locks
   continuam vigentes. Registros simulados nos testes não substituem evidência experimental.
-- Após a revisão de redação, `make pdf` concluiu e gerou `pdf/TCC-IFC.pdf` com 33 páginas. O log final não
+- Após a transferência do apêndice para `docs/`, `make pdf` concluiu e gerou
+  `pdf/TCC-IFC.pdf` com 32 páginas. O log final não
   apresenta citações/referências indefinidas nem caixas excedendo as margens.
 - Revisão visual do resumo, abstract, sumário, tabela da matriz e trabalhos futuros.
   A transição para as referências encerra o último parágrafo antes da mudança de fonte.

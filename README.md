@@ -11,7 +11,6 @@ TCC-IFC.tex              Arquivo principal: reúne as partes e define a formata�
 texto/
   capitulos/            Introdução, fundamentação, metodologia e demais capítulos
   resumo.tex            Resumo e abstract
-  apendices.tex         Apêndices
   definicoes.tex        Título, autor, orientador, local e data
 bibliografia/           Referências em BibTeX
 pdf/                    PDF gerado por make pdf (fora do Git)
@@ -57,6 +56,7 @@ A pesquisa mantém DSR e caracteriza o programa como uma instanciação. O exper
 
 - [Situação e próximos marcos](docs/STATUS.md)
 - [Protocolo de 108 gerações, vigente desde 18/10/2026](docs/REVISAO_PROTOCOLO_2026-10-18.md)
+- [Dados registrados no experimento](docs/REGISTRO_EXPERIMENTAL.md)
 - [Histórico da revisão do orientador](docs/REVISAO_ORIENTADOR_2026-10-02.md)
 - [Anotações extraídas do PDF](docs/COMENTARIOS_PDF.md)
 - [Verificação da revisão](docs/VERIFICACAO.md)

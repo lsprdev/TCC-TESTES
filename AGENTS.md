@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-- `TCC-IFC.tex` assembles the thesis; edit chapters in `texto/capitulos/`, with front matter and appendices elsewhere in `texto/`.
+- `TCC-IFC.tex` assembles the thesis; edit chapters in `texto/capitulos/`, with the abstract and thesis metadata elsewhere in `texto/`.
 - `bibliografia/referencias.bib` holds citations. `docs/` tracks decisions, status, and historical reviews.
 - `contextlab/src/contextlab/` contains the Python experiment CLI, context preparation, adapters, and evaluation. Tests live in `contextlab/tests/`; fixture projects and manifests live in `contextlab/examples/`.
 - `exemplos/loja/` provides a separate teaching demonstration. `vendor/` contains bundled LaTeX dependencies and licenses.
