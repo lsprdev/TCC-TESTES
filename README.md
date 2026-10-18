@@ -45,7 +45,7 @@ Os capítulos, na ordem em que aparecem no trabalho:
 |---|---|
 | Local (L) | Arquivo focal e declarações de tipos necessárias à assinatura |
 | Recuperado (R) | L e definições de dependências diretas resolvidas estaticamente |
-| Autônomo (A) | Código e documentação sanitizados, consultados pelo agente |
+| Autônomo (A) | Cópia do repositório com código de produção e documentação permitidos no experimento, consultados pelo agente |
 
 **4 projetos × 3 funções × 1 agente (Codex) × 3 estratégias × 3 repetições = 108 gerações.**
 

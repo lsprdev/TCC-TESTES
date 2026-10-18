@@ -41,7 +41,7 @@ ContextLab uses pytest 8.4.2 and coverage 7.10.7; no minimum coverage threshold 
 
 ## Commit & Pull Request Guidelines
 
-Use Portuguese action-oriented subjects, following history: `Organiza texto, bibliografia e dependências LaTeX em pastas`. Keep commits focused. PR descriptions should explain the change, relevant validation, and related issues when applicable; attach page comparisons for layout changes.
+Use Portuguese action-oriented subjects, e.g. `Ajusta protocolo do TCC para 108 gerações com Codex`. PRs should describe changes and validation. Commit and push require explicit user requests for each action; past requests do not authorize later commits or pushes.
 
 ## Research Integrity & Configuration
 

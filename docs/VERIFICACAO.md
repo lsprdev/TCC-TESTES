@@ -15,18 +15,33 @@ instrumento; não executa a coleta principal nem chama agentes reais.
 - Registros anteriores e comentários do orientador preservados com aviso histórico;
   suas contagens originais não descrevem o protocolo vigente.
 
+## Clareza da terminologia
+
+- “Sanitizado” e “sanitização” foram substituídos no texto acadêmico por descrições
+  dos materiais permitidos e por “preparação do repositório”. Resumo, abstract,
+  capítulos, apêndices e guias atuais foram alinhados.
+- A metodologia resume as exclusões; a seção “Preparação do repositório” detalha
+  as regras, comuns às três estratégias. Em A, o Codex escolhe o que consultar.
+- O identificador técnico `docs_sanitized` foi preservado e explicado no guia do
+  ContextLab. Os registros históricos mantêm sua redação original.
+- A revisão de redação mantém o protocolo de 108 gerações e não altera o código
+  Python. A exigência de pedidos explícitos para commit e push está em `AGENTS.md`.
+
 ## Verificação técnica
 
 - **119 testes Python aprovados** pelo comando `python -m pytest -q -p no:cacheprovider`,
-  executado em `contextlab/` com o ambiente virtual de verificação.
+  executado em `contextlab/` com o ambiente virtual de verificação na atualização
+  do protocolo. A suíte não foi repetida nesta revisão de redação, sem mudanças Python.
 - Testes conferem a matriz, pareamento, sorteio dos blocos, sementes, congelamento,
   rejeição dos desenhos anteriores e evidências de piloto apenas Codex em L/R/A.
 - As restrições de Docker, revisão nominal, referências e integridade dos locks
   continuam vigentes. Registros simulados nos testes não substituem evidência experimental.
-- `make pdf` concluiu e gerou `pdf/TCC-IFC.pdf` com 32 páginas. O log final não
+- Após a revisão de redação, `make pdf` concluiu e gerou `pdf/TCC-IFC.pdf` com 33 páginas. O log final não
   apresenta citações/referências indefinidas nem caixas excedendo as margens.
 - Revisão visual do resumo, abstract, sumário, tabela da matriz e trabalhos futuros.
   A transição para as referências encerra o último parágrafo antes da mudança de fonte.
+  Nesta revisão de redação, também foram conferidas as páginas da metodologia e
+  da seção de preparação do repositório.
 - Links locais conferidos e 20 chaves de citação resolvidas na bibliografia;
   nenhuma referência às matrizes antigas permanece nos arquivos LaTeX.
 - `git diff --check` sem erros de whitespace.

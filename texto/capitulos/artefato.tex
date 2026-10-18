@@ -18,7 +18,7 @@ Condição & Informação e decisão de seleção \\
 \midrule
 Local (L) & Arquivo focal completo e declarações externas de tipos diretamente necessários à assinatura. \\
 Recuperado (R) & Mesmo pacote L, acrescido das definições de dependências diretas reconhecidas estaticamente na função-alvo. \\
-Autônomo (A) & Código de produção e documentação sanitizados disponíveis para leitura e pesquisa. O agente escolhe quais trechos consultar. \\
+Autônomo (A) & Cópia do repositório com código de produção e documentação permitidos no experimento, disponíveis para leitura e pesquisa. O agente escolhe quais trechos consultar. \\
 \bottomrule
 \end{tabularx}
 \fonte{Proposta deste trabalho; não é uma classificação padronizada da literatura.}
@@ -28,13 +28,13 @@ Os pacotes L e R serão inseridos integralmente no contexto inicial; as ferramen
 
 Em A, ``autônomo'' significa sem seleção externa dos trechos que deverão ser lidos, mantendo os controles experimentais comuns. Testes existentes, histórico Git, resultados anteriores e instruções locais para agentes serão excluídos dos três braços. Documentos que reproduzam testes reservados também serão excluídos. Disponibilizar o repositório não significa que todo o conteúdo será lido.
 
-\section{Repositório sanitizado}
-\label{sec:sanitizacao}
-Repositório sanitizado será uma cópia de uma revisão fixada, preparada por regras versionadas antes da geração. Permanecerão o código de produção, a documentação permitida e os metadados de configuração necessários, sem alterar a semântica da implementação. Serão removidos todos os testes existentes, suas massas e \textit{fixtures} exclusivas de teste, o histórico e metadados Git, relatórios de cobertura, defeitos inseridos, resultados anteriores, registros de agentes e instruções específicas para agentes, como arquivos \texttt{AGENTS.md} e \texttt{CLAUDE.md}. Segredos e credenciais não integrarão a cópia.
+\section{Preparação do repositório}
+\label{sec:preparacao-repositorio}
+A preparação do repositório consiste em criar uma cópia de uma revisão fixada e excluir dela os materiais que o agente não poderá consultar durante o experimento. As regras de inclusão e exclusão serão versionadas e aplicadas antes da geração. Permanecerão o código de produção, a documentação permitida e os metadados de configuração necessários, sem alterar a semântica da implementação. Serão removidos todos os testes existentes, suas massas e \textit{fixtures} exclusivas de teste, o histórico e metadados Git, relatórios de cobertura, defeitos inseridos, resultados anteriores, registros de agentes e instruções específicas para agentes, como arquivos \texttt{AGENTS.md} e \texttt{CLAUDE.md}. Segredos e credenciais não integrarão a cópia.
 
 Exemplos executáveis de teste em documentação e \textit{docstrings}, incluindo \textit{doctests}, serão omitidos da visão de geração por uma transformação registrada; a documentação descritiva do comportamento será mantida. Recursos necessários à produção não serão excluídos apenas por compartilharem um diretório com testes: o manifesto distinguirá sua função. Links simbólicos que escapem da área autorizada e cópias de materiais excluídos serão bloqueados. Regras automáticas serão complementadas por inspeção do autor antes do congelamento.
 
-O manifesto de sanitização registrará revisão de origem, versão das regras, caminhos preservados, removidos ou transformados, motivos e hashes dos materiais disponibilizados. L e R serão derivados dessa mesma visão sanitizada, impedindo que trechos removidos reapareçam nos pacotes. O avaliador conservará separadamente a implementação completa e os testes de referência. Sanitização controla acesso durante o experimento, sem garantir ausência desses conteúdos no treinamento prévio do modelo.
+O manifesto de preparação do repositório registrará revisão de origem, versão das regras, caminhos preservados, removidos ou transformados, motivos e hashes dos materiais disponibilizados. L e R serão derivados dessa mesma cópia preparada, impedindo que trechos removidos reapareçam nos pacotes. O avaliador conservará separadamente a implementação completa e os testes de referência. Essa preparação controla o acesso aos materiais durante o experimento, sem garantir ausência desses conteúdos no treinamento prévio do modelo.
 
 \section{Recuperação por dependências diretas}
 R usará a árvore de sintaxe abstrata (AST) de Python para identificar nomes, chamadas e imports \cite{pythonAST}. Um resolvedor adicional relacionará aliases e nomes a definições em módulos locais. A AST, sozinha, não oferece um grafo completo de chamadas nem resolve o comportamento dinâmico do programa.
@@ -57,7 +57,7 @@ Se \texttt{calcular\_frete} chama \texttt{tarifa}, definida em outro módulo, R 
 A relação com teoria dos grafos é simples: definições podem ser vértices, e ``usa diretamente'' pode ser uma aresta orientada. O recorte consulta somente os vizinhos diretos do alvo; não exige busca em largura, banco de grafos, \textit{embeddings} ou ranqueamento por outro modelo. Uma expansão é uma decisão de escopo, não uma profundidade ótima demonstrada. Imports dinâmicos e referências ambíguas serão registrados como não resolvidos, sem completar definições por suposição.
 
 \section{Parâmetros de pré-processamento}
-O manifesto conservará versão de Python e do analisador AST, codificação UTF-8, normalização de quebras de linha, raízes de módulos, regras de sanitização, critérios de resolução de nomes, profundidade um, ordem por caminho relativo e posição, remoção de duplicatas e orçamento de caracteres. Serão registrados tamanhos antes e depois da sanitização, quantidade de candidatos, trechos incluídos, exclusões por limite e referências não resolvidas.
+O manifesto conservará versão de Python e do analisador AST, codificação UTF-8, normalização de quebras de linha, raízes de módulos, regras de preparação do repositório, critérios de resolução de nomes, profundidade um, ordem por caminho relativo e posição, remoção de duplicatas e orçamento de caracteres. Serão registrados tamanhos antes e depois da preparação do repositório, quantidade de candidatos, trechos incluídos, exclusões por limite e referências não resolvidas.
 
 A seleção acrescentará declarações completas na ordem fixada; quando um trecho não couber no saldo, registrará a exclusão e examinará o seguinte. O pacote L não será truncado. Cache, política de reutilização e hashes identificarão se houve construção ou reaproveitamento. Esses parâmetros e os limites numéricos calibrados no piloto serão congelados antes da coleta.
 
@@ -69,7 +69,7 @@ Serão medidos os tamanhos dos arquivos focais e dos candidatos à recuperação
 A mesma regra poderá contar caracteres de conteúdo entregue, incluindo todas as respostas de listagem, busca e leitura, em qualquer braço. Consultas repetidas contarão novamente; o enunciado comum será registrado separadamente. Tokens reais serão registrados separadamente, pois a contagem de caracteres não substitui a medição do consumo pelo modelo. Limites de tempo e ferramentas também serão congelados no piloto. A escolha não poderá ser alterada depois de observar resultados principais para favorecer uma estratégia.
 
 \section{Separação entre geração e avaliação}
-O preparador acessará o projeto completo e produzirá uma área permitida: pacotes em L e R, repositório sanitizado em A. O Codex terá ferramentas mediadas de listagem, leitura e busca nessa área. O teste será devolvido como resposta final e gravado pelo orquestrador, reduzindo a necessidade de expor comandos e escrita genérica. O avaliador receberá esse arquivo e o projeto completo somente após o encerramento da geração.
+O preparador acessará o projeto completo e produzirá uma área permitida: pacotes em L e R, cópia preparada do repositório em A. O Codex terá ferramentas mediadas de listagem, leitura e busca nessa área. O teste será devolvido como resposta final e gravado pelo orquestrador, reduzindo a necessidade de expor comandos e escrita genérica. O avaliador receberá esse arquivo e o projeto completo somente após o encerramento da geração.
 
 O modelo permanece no serviço do provedor; é o cliente ou executor de suas ferramentas que pode funcionar em contêiner. O cliente também pode ficar fora dele se todo acesso passar pelo executor restrito. Uma pasta separada ou uma instrução no \textit{prompt} não impõe isolamento. Um contêiner com \textit{shell} arbitrário e código legível tampouco impede sua execução.
 
