@@ -1,14 +1,16 @@
 # Revisão das observações do orientador
 
+> Registro da revisão anterior. A decisão de 18/10/2026 substitui a matriz abaixo por **108 gerações, somente Codex e três repetições**. Consulte o [protocolo vigente](REVISAO_PROTOCOLO_2026-10-18.md) e o [status](STATUS.md). A rastreabilidade histórica foi preservada.
+
 Base: main d5d519e7e4559c38bc83f7acc48990a1cb316e3c. Fontes: PDF comentado de 01/10/2026, imagem com tipologia de artefatos DSR e ponderações de 02/10/2026 enviadas pelo autor. Os anexos DOCX e relatório de pesquisa foram lidos como contexto histórico; a main foi a base da revisão.
 
-## Decisão sobre os agentes e contagem
+## Decisão anterior sobre os agentes e contagem
 
 Mantidos Codex e Claude Code como fator secundário. A estratégia de obtenção/disponibilização de contexto é o fator principal; os contrastes são feitos dentro de cada agente. Não se pretende isolar diferenças de modelos nem ranquear fornecedores.
 
 | Desenho | Cálculo | Total |
 |---|---|---:|
-| Adotado | 4 projetos × 3 funções × 2 agentes × 3 estratégias × 2 repetições | 144 |
+| Adotado naquela revisão (superado) | 4 projetos × 3 funções × 2 agentes × 3 estratégias × 2 repetições | 144 |
 | Alternativa com um agente e duas repetições | 4 × 3 × 1 × 3 × 2 | 72 |
 | Alternativa com um agente e três repetições | 4 × 3 × 1 × 3 × 3 | 108 |
 

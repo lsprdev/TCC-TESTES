@@ -2,7 +2,7 @@
 \chapter{Trabalhos relacionados}
 \label{cap:relacionados}
 
-Este capítulo compara seis trabalhos próximos da proposta. Eles foram selecionados por investigarem contexto para geração de testes, consulta de informações do projeto ou avaliação em código com dependências. A revisão é direcionada, não sistemática. Para cada estudo, apresentam-se sua abordagem, a relação com este TCC e a diferença de recorte. Os resultados publicados não são tratados como resultados esperados dos agentes deste experimento.
+Este capítulo compara seis trabalhos próximos da proposta. Eles foram selecionados por investigarem contexto para geração de testes, consulta de informações do projeto ou avaliação em código com dependências. A revisão é direcionada, não sistemática. Para cada estudo, apresentam-se sua abordagem, a relação com este TCC e a diferença de recorte. Os resultados publicados não são tratados como resultados esperados do Codex neste experimento.
 
 \section{Estudos selecionados}
 
@@ -25,7 +25,7 @@ Este capítulo compara seis trabalhos próximos da proposta. Eles foram selecion
 
 \textbf{Relação com este TCC.} Oferece um antecedente experimental para tratar o contexto como fator de comparação e observar diferentes dimensões da qualidade, sem presumir que acrescentar informação sempre ajude.
 
-\textbf{Diferença de recorte.} Este TCC compara formas de disponibilizar e obter contexto com dois agentes em Python. A seleção autônoma por ferramentas é distinta da escolha de conteúdo de \textit{prompts} examinada naquele estudo.
+\textbf{Diferença de recorte.} Este TCC compara formas de disponibilizar e obter contexto com o Codex em projetos Python, mantendo seu modelo e sua configuração fixos. A seleção autônoma por ferramentas é distinta da escolha de conteúdo de \textit{prompts} examinada naquele estudo.
 
 \subsection{CoverUp}
 \textbf{O que faz.} \citeonline{pizzorno2025} apresentam o CoverUp, que gera testes Python usando contexto, cobertura e \textit{feedback}. O modelo pode solicitar definições pela ferramenta \texttt{get\_info}. O trabalho também realiza ablações de componentes, incluindo contexto.
@@ -61,7 +61,7 @@ Trabalho & Ponto de aproximação & Delimitação deste TCC \\
 \midrule
 TestPilot & Informação focal e componentes do \textit{prompt}. & Python, L/R/A e uma entrega sem reparo. \\
 ChatUniTest & Contexto selecionado por dependências. & Recuperação direta e comparação com autonomia. \\
-Yang et al. & Variação de contexto e diferentes métricas. & Agentes com acesso controlado a ferramentas. \\
+Yang et al. & Variação de contexto e diferentes métricas. & Codex com acesso controlado a ferramentas. \\
 CoverUp & Consulta de definições pelo modelo em Python. & Avaliação posterior, sem \textit{feedback} na geração. \\
 MultiFileTest & Dependências entre arquivos e falhas de execução. & Estratégia de contexto como fator experimental. \\
 CATGen & Preparação estruturada para testes utilizáveis. & Sem esqueletos ou reparos; comparação L/R/A. \\

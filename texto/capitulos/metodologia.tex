@@ -15,15 +15,15 @@ O artefato deste trabalho será uma \textbf{instanciação}: o programa executá
 
 O autor realizará a validação técnica no piloto: reconstrução dos pacotes e conferência de hashes, tentativas de acesso a arquivos proibidos, separação do avaliador, integridade da produção e recálculo das métricas a partir dos registros. Os critérios, evidências e divergências serão apresentados ao orientador para revisão metodológica antes da coleta. Trata-se de verificação planejada, sem presumir aprovação prévia ou concordância entre avaliadores independentes.
 
-A avaliação experimental será executada pelo autor nos projetos selecionados, com revisão da interpretação e dos casos duvidosos junto ao orientador. Os agentes são sistemas avaliados, não participantes humanos. A utilidade será examinada pela capacidade de produzir comparações auditáveis de qualidade e esforço; não depende de uma estratégia vencer as demais. Piloto formativo e avaliação final em laboratório complementam as etapas de DSR.
+A avaliação experimental será executada pelo autor nos projetos selecionados, com revisão da interpretação e dos casos duvidosos junto ao orientador. O Codex é o sistema avaliado, não um participante humano. A utilidade será examinada pela capacidade de produzir comparações auditáveis de qualidade e esforço; não depende de uma estratégia vencer as demais. Piloto formativo e avaliação final em laboratório complementam as etapas de DSR.
 
 \subsection{Experimento em Engenharia de Software}
 A avaliação da instanciação adotará um experimento controlado, complementando a DSR com as orientações de \citeonline{kitchenham2002} para planejamento, coleta e análise de estudos empíricos. O relato explicitará objetivos, contexto experimental, tratamentos, execução, desvios, resultados e ameaças à validade, em consonância com \citeonline{jedlitschka2005}. As regras operacionais e os tamanhos da matriz são escolhas deste estudo, não prescrições numéricas dessas referências.
 
 \section{Desenho e unidade de comparação}
-Como antecipado na Introdução, comparam-se as estratégias local (L), recuperado (R) e autônomo (A). O Capítulo~\ref{cap:artefato} especifica a composição de cada uma. O fator principal é essa estratégia de obtenção/disponibilização de contexto. Codex e Claude Code serão mantidos como fator secundário para observar se os contrastes se repetem em dois sistemas agentivos. Isso amplia o escopo de observação, mas não isola o efeito do modelo: cliente, ferramentas e modelo compõem cada sistema. Os contrastes serão calculados dentro de cada agente, evitando atribuir suas diferenças somente ao contexto. Versão do cliente, identificador do modelo e parâmetros disponíveis serão fixados e registrados.
+Como antecipado na Introdução, comparam-se as estratégias local (L), recuperado (R) e autônomo (A). O Capítulo~\ref{cap:artefato} especifica a composição de cada uma. O fator principal é essa estratégia de obtenção/disponibilização de contexto. Será usado apenas o Codex, com versão do cliente, identificador do modelo, ferramentas e parâmetros disponíveis fixados e registrados. O agente será uma configuração controlada, e não um fator de comparação. Os contrastes entre estratégias serão calculados nas mesmas funções e permitirão conclusões sobre essa configuração; sua extensão a outros agentes ficará para trabalhos futuros.
 
-Uma tentativa é identificada por projeto, função, agente, estratégia e repetição. A mesma função, na mesma revisão, será usada pelos dois agentes em todas as estratégias. As repetições serão novas sessões, sem acesso aos testes anteriormente gerados. A ordem das seis combinações de agente e estratégia será sorteada dentro de cada função e repetição, com semente e ordem persistidas, para distribuir efeitos de ordem e variações do serviço. Configuração de avaliação, revisão do projeto, enunciado e limites externos serão comuns.
+Uma tentativa é identificada por projeto, função, agente, estratégia e repetição. A mesma função, na mesma revisão, será usada pelo Codex em todas as estratégias. As repetições serão novas sessões, sem acesso aos testes anteriormente gerados. Cada combinação de função e repetição formará um bloco com as três estratégias. A ordem dos blocos e a ordem das estratégias dentro de cada bloco serão sorteadas, com semente e ordem persistidas, para distribuir efeitos de ordem e variações do serviço. Configuração de avaliação, revisão do projeto, enunciado e limites externos serão comuns.
 
 \begin{table}[htbp]
 \centering\small
@@ -34,27 +34,27 @@ Dimensão & Quantidade & Interpretação \\
 \midrule
 Projetos & 4 & Bases Python elegíveis. \\
 Funções por projeto & 3 & Doze alvos distintos ao todo. \\
-Agentes & 2 & Codex e Claude Code nos mesmos alvos. \\
+Agente & 1 & Codex com modelo e configuração fixados. \\
 Estratégias & 3 & Local (L), Recuperado (R), Autônomo (A). \\
-Repetições & 2 & Sessões novas por combinação. \\
+Repetições & 3 & Sessões novas por combinação. \\
 \bottomrule
 \end{tabularx}
 \fonte{Planejamento deste estudo.}
 \end{table}
 
-O total é $4\times3\times2\times3\times2=144$ gerações: 12 por função, 36 por projeto e 48 por estratégia. Três funções por projeto e duas repetições são escolhas de viabilidade, sem cálculo de poder estatístico. A amostra limita a generalização.
+O total é $4\times3\times1\times3\times3=108$ gerações: 9 por função, 27 por projeto e 36 por estratégia. Cada geração corresponde a uma tentativa com entrega única, que pode conter vários casos de teste. Três funções por projeto e três repetições são escolhas de viabilidade, sem cálculo de poder estatístico. A amostra limita a generalização.
 
 \section{Seleção dos projetos e funções}
 A seleção intencional incluirá projetos Python públicos, com licença compatível, revisão fixada e instalação reproduzível. As funções deverão permitir execução local sem serviços externos obrigatórios, ter comportamento verificável e admitir testes unitários no executor escolhido. A instalação e os testes de referência relevantes precisarão funcionar antes de incluir o alvo.
 
-A lista deverá incluir funções com dependências locais que acrescentem informação ao arquivo focal, além de funções mais autocontidas. O manifesto registrará tamanho do arquivo, dependências reconhecidas e justificativa de inclusão. Não se escolherão funções pelo desempenho observado dos agentes. A seleção buscará diversidade de domínios e organização modular entre os quatro projetos, sem confundir essa diversidade com uma amostra representativa de todo o ecossistema.
+A lista deverá incluir funções com dependências locais que acrescentem informação ao arquivo focal, além de funções mais autocontidas. O manifesto registrará tamanho do arquivo, dependências reconhecidas e justificativa de inclusão. Não se escolherão funções pelo desempenho observado do Codex. A seleção buscará diversidade de domínios e organização modular entre os quatro projetos, sem confundir essa diversidade com uma amostra representativa de todo o ecossistema.
 
 Casos usados para ajustar o protocolo no piloto ficarão fora das doze funções principais. A seleção intencional não permite estimar o comportamento médio de todos os projetos Python. Substituições e seus motivos serão registradas antes da matriz principal.
 
 \section{Piloto e congelamento do protocolo}
-O piloto verificará o fluxo completo com ambos os agentes e as três estratégias de contexto, usando casos externos à matriz principal. Seu tamanho será definido para cobrir essas combinações técnicas e resolver bloqueios, sem ser agregado às 144 tentativas. Deverá demonstrar restrição de acesso e ferramentas, geração do arquivo, avaliação no código completo, extração das métricas e registro de uma execução malsucedida.
+O piloto verificará o fluxo completo com o Codex e as três estratégias de contexto, usando casos externos à matriz principal. Seu tamanho será definido para cobrir essas combinações técnicas e resolver bloqueios, sem ser agregado às 108 tentativas. Deverá demonstrar restrição de acesso e ferramentas, geração do arquivo, avaliação no código completo, extração das métricas e registro de uma execução malsucedida.
 
-Antes da coleta serão congelados projetos e revisões, funções, versões dos agentes e modelos, \textit{prompt}, ferramentas, limites de contexto e tempo, inventário de defeitos e tratamento de incidentes. O tempo medido no piloto fundamentará a estimativa de duração das 144 gerações e suas avaliações.
+Antes da coleta serão congelados projetos e revisões, funções, versão do Codex e identificador do modelo, \textit{prompt}, ferramentas, limites de contexto e tempo, inventário de defeitos e tratamento de incidentes. O tempo medido no piloto fundamentará a estimativa de duração das 108 gerações e suas avaliações.
 
 \section{Critérios de aceitação do artefato}
 O artefato deverá reproduzir L e R a partir do mesmo manifesto, registrar a seleção, impedir leitura de materiais excluídos, separar geração de avaliação e conservar falhas como resultados. Também deverá identificar versões e produzir registros relacionáveis por tentativa.

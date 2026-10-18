@@ -47,23 +47,24 @@ Os capítulos, na ordem em que aparecem no trabalho:
 | Recuperado (R) | L e definições de dependências diretas resolvidas estaticamente |
 | Autônomo (A) | Código e documentação sanitizados, consultados pelo agente |
 
-**4 projetos × 3 funções × 2 agentes × 3 estratégias × 2 repetições = 144 gerações.**
+**4 projetos × 3 funções × 1 agente (Codex) × 3 estratégias × 3 repetições = 108 gerações.**
 
-Codex e Claude Code recebem as mesmas doze funções. São 12 gerações por função, 36 por projeto, 72 por agente e 48 por estratégia. Cada geração usa uma sessão nova e uma entrega, sem execução ou reparo durante a geração; a avaliação é posterior. O piloto usa alvos externos à matriz.
+O Codex recebe as mesmas doze funções em L/R/A, com modelo e configuração fixados. São 9 gerações por função, 27 por projeto e 36 por estratégia. Uma geração pode conter vários casos de teste; 108 é o número de tentativas, não de testes coletados. Cada geração usa uma sessão nova e uma entrega, sem execução ou reparo durante a geração; a avaliação é posterior. O piloto usa alvos externos à matriz.
 
-A pesquisa mantém DSR e caracteriza o programa como uma instanciação. O experimento controlado avalia estratégias de contexto, com agente como fator secundário. Registra aprovação, cobertura focal, detecção de defeitos selecionados, parâmetros de pré-processamento, tempos, tokens de entrada/saída e custo monetário.
+A pesquisa mantém DSR e caracteriza o programa como uma instanciação. O experimento controlado avalia estratégias de contexto, mantendo o agente como configuração controlada. Registra aprovação, cobertura focal, detecção de defeitos selecionados, parâmetros de pré-processamento, tempos, tokens de entrada/saída e custo monetário.
 
 ## Documentação de acompanhamento
 
 - [Situação e próximos marcos](docs/STATUS.md)
-- [Decisões e rastreabilidade da revisão do orientador](docs/REVISAO_ORIENTADOR_2026-10-02.md)
+- [Protocolo de 108 gerações, vigente desde 18/10/2026](docs/REVISAO_PROTOCOLO_2026-10-18.md)
+- [Histórico da revisão do orientador](docs/REVISAO_ORIENTADOR_2026-10-02.md)
 - [Anotações extraídas do PDF](docs/COMENTARIOS_PDF.md)
 - [Verificação da revisão](docs/VERIFICACAO.md)
 - [Documentação histórica](docs/historico/)
 
 Status, pendências e histórico ficam em `/docs`, fora da monografia.
 
-O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores, avaliação separada e dois projetos didáticos. A interface real é `contextlab`; os comandos de `experimento.py` no texto são ilustrativos. A monografia usa a matriz de 144 gerações. A validação interna do ContextLab ainda descreve a matriz anterior de 216. O experimento principal não foi executado, e as demonstrações locais não são resultado dos agentes.
+O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores, avaliação separada e dois projetos didáticos. A interface real é `contextlab`; os comandos de `experimento.py` no texto são ilustrativos. A monografia e a validação do ContextLab usam a matriz de 108 gerações. Na coleta principal, os blocos de função e repetição e as três estratégias dentro deles são sorteados com semente registrada. A avaliação de outros agentes fica para trabalhos futuros; o adaptador Claude permanece disponível para extensões do instrumento, fora da matriz atual. O experimento principal não foi executado, e as demonstrações locais não são resultado dos agentes.
 
 ## Editar e compilar
 

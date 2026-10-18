@@ -1,4 +1,4 @@
-> Registro histórico de setembro de 2026. Para o protocolo vigente, consulte ../REVISAO_ORIENTADOR_2026-10-02.md e os capítulos LaTeX.
+> Registro histórico de setembro de 2026. O protocolo vigente desde 18/10/2026 prevê **108 gerações, somente Codex e três repetições**; consulte [a revisão atual](../REVISAO_PROTOCOLO_2026-10-18.md) e [STATUS.md](../STATUS.md).
 
 # Estado da verificação técnica
 

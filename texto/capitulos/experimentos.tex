@@ -2,7 +2,7 @@
 \chapter{Execução e análise dos experimentos}
 \label{cap:experimentos}
 \section{Geração e avaliação separadas}
-A matriz terá 144 trajetórias. Codex e Claude Code gerarão testes para as \textbf{mesmas doze funções}, em L (local), R (recuperado) e A (autônomo), com duas repetições. Cada trajetória terá sessão nova e submissão única; a avaliação ocorrerá depois, sem \textit{feedback} ou reparo.
+A matriz terá 108 trajetórias. O Codex gerará testes para as \textbf{mesmas doze funções}, em L (local), R (recuperado) e A (autônomo), com três repetições e modelo e configuração fixados. Cada trajetória terá sessão nova e submissão única; a avaliação ocorrerá depois, sem \textit{feedback} ou reparo.
 
 O gerador terá ferramentas mediadas de listagem, leitura e busca, restritas ao pacote de L/R ou ao repositório sanitizado de A. O teste será entregue na resposta final e gravado pelo orquestrador. Nenhuma estratégia poderá executar o projeto durante a geração. Um contêiner, sozinho, não garante essa restrição: o piloto verificará ausência de terminal arbitrário, ferramenta de execução e acesso ao avaliador. Se os adaptadores não sustentarem essas regras, a coleta ficará bloqueada.
 
@@ -43,7 +43,7 @@ As taxas considerarão todas as gerações observáveis, inclusive saídas invá
 A cobertura focal usará mapeamento de linhas e ramificações validado no piloto \cite{coverageBranch}. O mapeamento excluirá definições e corpos de funções aninhadas que não pertençam ao alvo; mera importação do módulo não contará como execução de seu corpo. Funções sem ramificações terão resultado não aplicável nessa dimensão; suítes reprovadas terão cobertura principal não aplicável. A porcentagem do arquivo inteiro e medições parciais de suítes reprovadas não substituirão essa métrica. Cobertura não prova efetividade \cite{inozemtseva2014}.
 
 \section{Detecção de um conjunto limitado de defeitos}
-Antes da geração principal, serão preparadas poucas alterações por função, como trocar um operador de fronteira. A quantidade será calibrada no piloto, sem limiar atribuído à literatura. Cada alteração terá identificador, \textit{patch} e caso de referência que passa no original e demonstra comportamento defeituoso no alterado. O inventário será congelado e idêntico para agentes, estratégias e repetições da mesma função.
+Antes da geração principal, serão preparadas poucas alterações por função, como trocar um operador de fronteira. A quantidade será calibrada no piloto, sem limiar atribuído à literatura. Cada alteração terá identificador, \textit{patch} e caso de referência que passa no original e demonstra comportamento defeituoso no alterado. O inventário será congelado e idêntico para estratégias e repetições da mesma função.
 
 A avaliação executará uma alteração por vez. Uma suíte aprovada detectará o defeito quando produzir falha atribuível ao comportamento modificado. Timeout e falha do avaliador terão categorias próprias, sem contar automaticamente como detecção. Sem alteração elegível, a dimensão será não aplicável.
 
@@ -58,6 +58,6 @@ O custo monetário terá moeda, modelo, data e fonte da tarifa, modalidade de co
 
 O relatório mostrará custo e tempo totais por estratégia e custo por suíte aprovada (custo das gerações observáveis dividido pelo número de aprovações), quando houver dados completos e ao menos uma aprovação. Com nenhuma aprovação, a razão será indefinida. Custos compartilhados terão regra explícita de rateio e número de reutilizações, permitindo comparar a geração isolada com o esforço total de preparar e usar contexto.
 
-Os contrastes principais serão L--A e R--A, dentro de cada agente e nas mesmas funções; R--L examinará o acréscimo de dependências diretas. A análise descritiva mostrará taxas, diferenças por função e dispersão das repetições. Qualidade condicionada à aprovação informará denominadores e funções comparáveis em ambos os lados. Resultados serão separados por projeto; uma síntese dará peso igual às funções.
+Os contrastes principais serão L--A e R--A, com o Codex nas mesmas funções; R--L examinará o acréscimo de dependências diretas. A análise descritiva mostrará taxas, diferenças por função e dispersão das repetições. Qualidade condicionada à aprovação informará denominadores e funções comparáveis em ambos os lados. Resultados serão separados por projeto; uma síntese dará peso igual às funções.
 
-As 144 trajetórias não são 144 casos independentes: há doze funções, em quatro projetos, avaliadas repetidamente. As repetições mostram variabilidade; seu número reflete viabilidade, não poder estatístico. Esses cuidados acompanham a avaliação de algoritmos aleatorizados \cite{arcuri2014}. Não serão exigidos testes de significância, regressões ou \textit{bootstrap}. A conclusão poderá apontar resultados mistos ou insuficientes.
+As 108 trajetórias não são 108 casos independentes: há doze funções, em quatro projetos, avaliadas repetidamente. As repetições mostram variabilidade; seu número reflete viabilidade, não poder estatístico. Esses cuidados acompanham a avaliação de algoritmos aleatorizados \cite{arcuri2014}. Não serão exigidos testes de significância, regressões ou \textit{bootstrap}. A conclusão poderá apontar resultados mistos ou insuficientes.

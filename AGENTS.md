@@ -41,8 +41,8 @@ ContextLab uses pytest 8.4.2 and coverage 7.10.7; no minimum coverage threshold 
 
 ## Commit & Pull Request Guidelines
 
-Use concise Portuguese action-oriented subjects, following history: `Organiza texto, bibliografia e dependências LaTeX em pastas`. Keep commits focused. PR descriptions should explain the change, relevant validation, and related issues when applicable; attach page comparisons for layout changes.
+Use Portuguese action-oriented subjects, following history: `Organiza texto, bibliografia e dependências LaTeX em pastas`. Keep commits focused. PR descriptions should explain the change, relevant validation, and related issues when applicable; attach page comparisons for layout changes.
 
 ## Research Integrity & Configuration
 
-Consult `docs/STATUS.md` before changing methodology. The thesis specifies 144 generations; ContextLab still validates the older 216-run matrix. Reconcile deliberately. Verify cited sources, distinguish fixture demonstrations from experimental evidence, and preserve frozen manifests and collected results. Keep credentials and generated outputs out of Git.
+Consult `docs/STATUS.md` before changing methodology. The thesis and ContextLab require 4 projects × 3 functions × Codex only × L/R/A × 3 repetitions = 108 generations. Keep the model/configuration fixed; other agents belong to future work. Main runs randomize function/repetition blocks and strategies within blocks. Verify cited sources, distinguish fixture demonstrations from experimental evidence, and preserve frozen manifests and collected results. Keep credentials and generated outputs out of Git.

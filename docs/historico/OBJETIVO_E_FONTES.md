@@ -1,4 +1,4 @@
-> Registro histórico: matriz e decisões anteriores, superadas pela revisão de outubro de 2026. Consulte ../REVISAO_ORIENTADOR_2026-10-02.md para as decisões vigentes.
+> Registro histórico, com decisões e verificações da época. O protocolo vigente desde 18/10/2026 prevê **108 gerações, somente Codex e três repetições**; consulte [a revisão atual](../REVISAO_PROTOCOLO_2026-10-18.md) e [STATUS.md](../STATUS.md).
 
 # Objetivo do TCC e justificativa das fontes
 

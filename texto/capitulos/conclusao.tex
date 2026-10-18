@@ -4,4 +4,7 @@ Espera-se entregar um instrumento reproduzível para comparar três formas de ob
 
 Não se pressupõe a superioridade de R ou A. Um pacote preparado pode reduzir buscas, mas omitir informação importante; a exploração autônoma pode encontrar essa informação ou consumir esforço sem benefício. A comparação deverá indicar em quais funções houve diferenças, se ocorreram na execução ou na utilidade dos testes aprovados e qual esforço foi observado.
 
-O escopo compreende três estratégias de contexto, dependências diretas e uma entrega por tentativa. Ficam fora reparos, curadoria manual de exemplos, comparação de algoritmos de recuperação e campanhas extensas de mutação.
+O escopo compreende três estratégias de contexto, um agente (Codex) com modelo e configuração fixados, dependências diretas e uma entrega por tentativa. A matriz de 108 gerações abrange doze funções em quatro projetos, com três repetições por estratégia; as conclusões serão restritas aos alvos e à configuração avaliados. Ficam fora reparos, curadoria manual de exemplos, comparação de algoritmos de recuperação e campanhas extensas de mutação.
+
+\section{Trabalhos futuros}
+Como trabalho futuro, propõe-se replicar o experimento com outros agentes de programação, como Claude Code, mantendo os mesmos alvos, estratégias de contexto e critérios de avaliação. Essa ampliação permitirá investigar se os contrastes entre L, R e A se mantêm em diferentes sistemas. Versões dos clientes, modelos, ferramentas e configurações deverão ser explicitados, pois diferenças entre sistemas não podem ser atribuídas apenas ao modelo ou ao contexto. A inclusão de outros agentes exigirá novo piloto e congelamento do protocolo, sem alterar os registros desta coleta.
