@@ -52,9 +52,13 @@ O Codex recebe as mesmas doze funções em L/R/A, com modelo e configuração fi
 
 A pesquisa mantém DSR e caracteriza o programa como uma instanciação. O experimento controlado avalia estratégias de contexto, mantendo o agente como configuração controlada. Registra aprovação, cobertura focal, detecção de defeitos selecionados, parâmetros de pré-processamento, tempos, tokens de entrada/saída e custo monetário.
 
+A amostra descrita no TCC reúne as aplicações **Fava e wger** e as bibliotecas **python-dotenv e python-stdnum**, com três alvos por projeto. O estado da validação técnica e as pendências estão em [docs/STATUS.md](docs/STATUS.md).
+
 ## Documentação de acompanhamento
 
 - [Situação e próximos marcos](docs/STATUS.md)
+- [Catálogo de 26 projetos candidatos](docs/PROJETOS_CANDIDATOS.md)
+- [Complemento: dez aplicações com regras de negócio](docs/APLICACOES_CANDIDATAS.md)
 - [Protocolo de 108 gerações, vigente desde 18/10/2026](docs/REVISAO_PROTOCOLO_2026-10-18.md)
 - [Dados registrados no experimento](docs/REGISTRO_EXPERIMENTAL.md)
 - [Histórico da revisão do orientador](docs/REVISAO_ORIENTADOR_2026-10-02.md)
@@ -62,9 +66,9 @@ A pesquisa mantém DSR e caracteriza o programa como uma instanciação. O exper
 - [Verificação da revisão](docs/VERIFICACAO.md)
 - [Documentação histórica](docs/historico/)
 
-Status, pendências e histórico ficam em `/docs`, fora da monografia.
+Status, pendências e histórico ficam em `/docs`, fora da monografia. O texto acadêmico apresenta o estudo e seus procedimentos em redação pronta para o orientador, sem comentários sobre o andamento do trabalho. Essa [regra de redação](docs/STATUS.md#regra-de-redação-do-tcc) orienta as próximas revisões.
 
-O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores, avaliação separada e dois projetos didáticos. A interface real é `contextlab`; os comandos de `experimento.py` no texto são ilustrativos. A monografia e a validação do ContextLab usam a matriz de 108 gerações. Na coleta principal, os blocos de função e repetição e as três estratégias dentro deles são sorteados com semente registrada. A avaliação de outros agentes fica para trabalhos futuros; o adaptador Claude permanece disponível para extensões do instrumento, fora da matriz atual. O experimento principal não foi executado, e as demonstrações locais não são resultado dos agentes.
+O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores, avaliação separada e dois projetos didáticos. A interface é `contextlab`. A monografia e a validação do ContextLab usam a matriz de 108 gerações. Na coleta principal, os blocos de função e repetição e as três estratégias dentro deles são sorteados com semente registrada. A avaliação de outros agentes fica para trabalhos futuros; o adaptador Claude permanece disponível para extensões do instrumento, fora da matriz atual. O experimento principal não foi executado, e as demonstrações locais não são resultado dos agentes.
 
 ## Editar e compilar
 

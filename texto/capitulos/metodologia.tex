@@ -13,7 +13,7 @@ March e Smith distinguem quatro produtos da pesquisa em \textit{Design Science}:
 
 O artefato deste trabalho será uma \textbf{instanciação}: o programa executável que operacionaliza as estratégias de contexto, o controle de acesso e o protocolo de avaliação em Python. As definições usadas no texto e o protocolo escrito documentam esse programa. Eles não são apresentados como vocabulário geral da área, como modelo conceitual de seleção de contexto nem como método reutilizável fora deste experimento. A implementação permite examinar a viabilidade dos mecanismos propostos; sua existência não dispensa a avaliação de funcionamento e utilidade.
 
-O autor realizará a validação técnica no piloto: reconstrução dos pacotes e conferência de hashes, tentativas de acesso a arquivos proibidos, separação do avaliador, integridade da produção e recálculo das métricas a partir dos registros. Os critérios, evidências e divergências serão apresentados ao orientador para revisão metodológica antes da coleta. Trata-se de verificação planejada, sem presumir aprovação prévia ou concordância entre avaliadores independentes.
+O autor realizará a validação técnica no piloto: reconstrução dos pacotes e conferência de hashes, tentativas de acesso a arquivos proibidos, separação do avaliador, integridade da produção e recálculo das métricas a partir dos registros. Os critérios, evidências e divergências serão apresentados ao orientador para revisão metodológica antes da coleta.
 
 A avaliação experimental será executada pelo autor nos projetos selecionados, com revisão da interpretação e dos casos duvidosos junto ao orientador. O Codex é o sistema avaliado, não um participante humano. A utilidade será examinada pela capacidade de produzir comparações auditáveis de qualidade e esforço; não depende de uma estratégia vencer as demais. Piloto formativo e avaliação final em laboratório complementam as etapas de DSR.
 
@@ -34,7 +34,7 @@ Uma tentativa é identificada por projeto, função, agente, estratégia e repet
 \toprule
 Dimensão & Quantidade & Interpretação \\
 \midrule
-Projetos & 4 & Bases Python elegíveis. \\
+Projetos & 4 & Duas aplicações e duas bibliotecas Python. \\
 Funções por projeto & 3 & Doze alvos distintos ao todo. \\
 Agente & 1 & Codex com modelo e configuração fixados. \\
 Estratégias & 3 & Local (L), Recuperado (R), Autônomo (A). \\
@@ -47,9 +47,99 @@ Repetições & 3 & Sessões novas por combinação. \\
 O total é $4\times3\times1\times3\times3=108$ gerações: 9 por função, 27 por projeto e 36 por estratégia. Cada geração corresponde a uma tentativa com entrega única, que pode conter vários casos de teste. Três funções por projeto e três repetições são escolhas de viabilidade, sem cálculo de poder estatístico. A amostra limita a generalização.
 
 \section{Seleção dos projetos e funções}
-A seleção intencional incluirá projetos Python públicos, com licença compatível, revisão fixada e instalação reproduzível. As funções deverão permitir execução local sem serviços externos obrigatórios, ter comportamento verificável e admitir testes unitários no executor escolhido. A instalação e os testes de referência relevantes precisarão funcionar antes de incluir o alvo.
+\label{sec:selecao-projetos}
+A seleção intencional adota como critérios projetos Python públicos, licença compatível, revisão fixada e instalação reproduzível. Para as funções, os critérios são execução local sem serviços externos obrigatórios, comportamento verificável e possibilidade de avaliação por testes unitários. A preparação experimental inclui a verificação da instalação e a execução dos testes de referência no avaliador.
 
-A lista deverá incluir funções com dependências locais que acrescentem informação ao arquivo focal, além de funções mais autocontidas. O manifesto registrará tamanho do arquivo, dependências reconhecidas e justificativa de inclusão. Não se escolherão funções pelo desempenho observado do Codex. A seleção buscará diversidade de domínios e organização modular entre os quatro projetos, sem confundir essa diversidade com uma amostra representativa de todo o ecossistema.
+A amostra é composta pelas aplicações Fava e wger e pelas bibliotecas python-dotenv e python-stdnum, apresentadas na Tabela~\ref{tab:projetos-previstos}. A composição inclui regras de domínio de aplicações, como orçamento e composição de refeições, além de leitura de configuração e validação de identificadores. Essa decisão amplia a variedade dos casos examinados, sem constituir amostragem representativa ou comparação causal entre aplicações e bibliotecas. O fator experimental é a estratégia de contexto L/R/A.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Projetos e versões que compõem a amostra}
+\label{tab:projetos-previstos}
+\begin{tabularx}{\textwidth}{P{2.8cm}P{1.6cm}P{2.2cm}Y}
+\toprule
+Projeto & Versão & Categoria & Domínio e justificativa \\
+\midrule
+Fava & 1.30.16 & Aplicação & Interface web para registros contábeis do Beancount; regras de orçamento e agregação monetária \cite{fava2026}. \\
+wger & 2.7 & Aplicação & Gestão de treinos e alimentação; consistência de ingredientes e cálculo de refeições \cite{wger2026}. \\
+python-dotenv & 1.2.4 & Biblioteca & Leitura de configuração e resolução de variáveis, com precedência entre valores \cite{pythonDotenv2026}. \\
+python-stdnum & 2.2 & Biblioteca & Validação de identificadores e composição de regras de formato e dígitos verificadores \cite{pythonStdnum2026}. \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaboração própria a partir dos repositórios e das versões consultadas.}
+\end{table}
+
+A Tabela~\ref{tab:funcoes-previstas} apresenta as doze funções selecionadas, seus arquivos de origem e os comportamentos de interesse para a avaliação. Cada projeto contribui com três alvos, utilizados nas três estratégias de contexto. O termo função abrange também os métodos de classe identificados na tabela.
+
+\begingroup
+\def\UrlLeft{}\def\UrlRight{}\urlstyle{tt}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{P{\dimexpr.54\textwidth-2\tabcolsep\relax}P{\dimexpr.46\textwidth-2\tabcolsep\relax}}
+\caption{Funções selecionadas para a matriz principal}
+\label{tab:funcoes-previstas}\\
+\toprule
+Arquivo e alvo & Comportamento de interesse \\
+\midrule
+\endfirsthead
+\multicolumn{2}{l}{\tablename~\thetable{} -- continuação}\\
+\toprule
+Arquivo e alvo & Comportamento de interesse \\
+\midrule
+\endhead
+\multicolumn{2}{r}{\footnotesize Continua na próxima página.}\\
+\endfoot
+\bottomrule
+\multicolumn{2}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\footnotesize Fonte: Elaboração própria a partir do código das versões da Tabela~\ref{tab:projetos-previstos}.}\\
+\endlastfoot
+\multicolumn{2}{l}{\textbf{Fava}}\\*
+\nolinkurl{src/fava/core/budgets.py}\newline
+\nolinkurl{calculate_budget}
+& Calcula o orçamento de uma conta em um intervalo de datas, separando os valores por moeda. \\*
+\nolinkurl{src/fava/core/budgets.py}\newline
+\nolinkurl{calculate_budget_children}
+& Agrega orçamentos da conta e das contas selecionadas pelo prefixo do nome, delegando o cálculo individual. \\*
+\nolinkurl{src/fava/core/inventory.py}\newline
+\nolinkurl{CounterInventory.reduce}
+& Aplica um redutor às posições contábeis e agrega os valores resultantes por moeda. \\
+\midrule
+\multicolumn{2}{l}{\textbf{wger}}\\*
+\nolinkurl{wger/nutrition/dataclasses.py}\newline
+\nolinkurl{IngredientData.sanity_checks}
+& Verifica atributos de ingredientes, incluindo tipos, limites e relações entre os valores declarados. \\*
+\nolinkurl{wger/nutrition/helpers.py}\newline
+\nolinkurl{BaseMealItem.get_nutritional_values}
+& Calcula os valores nutricionais de uma porção conforme a quantidade, a unidade e os dados do ingrediente. \\*
+\nolinkurl{wger/nutrition/helpers.py}\newline
+\nolinkurl{NutritionalValues.__add__}
+& Combina valores nutricionais, com tratamento de campos opcionais. \\
+\midrule
+\multicolumn{2}{l}{\textbf{python-dotenv}}\\*
+\nolinkurl{src/dotenv/parser.py}\newline
+\nolinkurl{parse_value}
+& Interpreta um valor de configuração conforme aspas, escapes e ausência de conteúdo. \\*
+\nolinkurl{src/dotenv/variables.py}\newline
+\nolinkurl{parse_variables}
+& Decompõe uma cadeia em trechos literais e referências a variáveis, com valores padrão opcionais. \\*
+\nolinkurl{src/dotenv/main.py}\newline
+\nolinkurl{resolve_variables}
+& Resolve referências considerando a precedência entre o ambiente do processo e os valores já lidos. \\
+\midrule
+\multicolumn{2}{l}{\textbf{python-stdnum}}\\*
+\nolinkurl{stdnum/br/cpf.py}\newline
+\nolinkurl{validate}
+& Normaliza e verifica formato, comprimento e dígitos verificadores de CPF. \\*
+\nolinkurl{stdnum/isbn.py}\newline
+\nolinkurl{validate}
+& Verifica ISBN de dez ou treze caracteres, recorrendo ao validador EAN no segundo caso. \\*
+\nolinkurl{stdnum/es/nif.py}\newline
+\nolinkurl{validate}
+& Verifica identificadores fiscais espanhóis, selecionando regras e validadores conforme o prefixo. \\
+\end{longtable}
+\endgroup
+
+A lista combina lógica concentrada no arquivo focal e chamadas a outros módulos locais. Entre as conexões identificadas estão o tratamento de datas no Fava, as constantes de consistência no wger, a chamada de \texttt{resolve\_variables} a \texttt{parse\_variables} no python-dotenv e a delegação para outros validadores no python-stdnum. A presença de uma chamada não garante acréscimo de informação em R: definições já incluídas em L não serão duplicadas, e chamadas sem resolução estática não serão presumidas como resolvidas. O manifesto registrará tamanho do arquivo, dependências reconhecidas, diferenças efetivas entre L e R e justificativa de inclusão. Não se escolherão funções pelo desempenho observado do Codex.
+
+A preparação experimental abrange importações, construção dos objetos e execução no avaliador, preservando as regras originais. Para Fava e wger, o recorte contempla cálculos e verificações sobre objetos em memória, com as dependências de execução registradas no ambiente. No python-dotenv, o protocolo exige controlar e restaurar o ambiente do processo; no python-stdnum, separar os exemplos executáveis das \textit{docstrings} e medir a cobertura do corpo focal nas funções que delegam parte da validação. O recorte do wger avalia o comportamento implementado pelo software, sem validar cientificamente suas regras nutricionais.
 
 Casos usados para ajustar o protocolo no piloto ficarão fora das doze funções principais. A seleção intencional não permite estimar o comportamento médio de todos os projetos Python. Substituições e seus motivos serão registradas antes da matriz principal.
 

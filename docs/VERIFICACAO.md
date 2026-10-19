@@ -63,3 +63,52 @@ instrumento; não executa a coleta principal nem chama agentes reais.
 A revisão anterior está em [historico/VERIFICACAO_2026-10-11.md](historico/VERIFICACAO_2026-10-11.md).
 Os registros do piloto e os limites operacionais estão em
 [contextlab/docs/VERIFICACAO.md](../contextlab/docs/VERIFICACAO.md).
+
+## Redação da seleção planejada — 18/10/2026
+
+Registro da primeira redação dessa seleção. As expressões de acompanhamento no
+texto acadêmico foram substituídas na revisão editorial registrada a seguir.
+
+- A metodologia passou a apresentar Fava 1.30.16, wger 2.7, python-dotenv 1.2.4
+  e python-stdnum 2.2, com três funções ou métodos por projeto. Os doze nomes e
+  caminhos foram conferidos nas fontes já consultadas; não houve execução desses alvos.
+- As tabelas descrevem uma seleção planejada, sujeita à validação técnica.
+  Instalação, importações, referências, métricas e integração com o ContextLab
+  permanecem pendentes. Nenhum dos projetos foi clonado ou instalado nesta revisão.
+- A composição de duas aplicações e duas bibliotecas e seus limites de validade
+  externa foram incorporados ao texto. Runeson e Höst (2009), seção 5.2.3,
+  fundamentam o conceito; a composição da amostra é uma decisão deste estudo.
+- Foram acrescentadas cinco referências: quatro fontes de código com revisão
+  identificada e o artigo sobre validade. As **25 chaves citadas** resolvem na
+  bibliografia, sem chaves duplicadas.
+- README, status e catálogos foram alinhados à redação. A matriz continua com
+  **108 tentativas**; nenhum resultado experimental foi acrescentado.
+- `make pdf` gerou o PDF atual com **35 páginas**. Foram conferidos visualmente
+  o sumário, a matriz, as tabelas de projetos e alvos, as pendências de validação,
+  as ameaças e as novas referências. O log final não apresenta citações ou
+  referências indefinidas nem caixas excedendo as margens.
+- A suíte Python não foi repetida, pois não houve alteração no instrumento.
+  `git diff --check` passou; permanecem apenas os avisos de depreciação do Babel
+  e da classe memoir já registrados acima.
+
+## Separação entre redação acadêmica e acompanhamento — 18/10/2026
+
+- A metodologia apresenta diretamente a amostra, as versões e as doze funções
+  selecionadas. Foram retirados os avisos de seleção provisória, validação
+  pendente e verificações ainda não realizadas, inclusive das legendas.
+- A seção inicial do artefato passou a se chamar “Arquitetura e funcionamento”.
+  A descrição trata da interface e da separação entre geração e avaliação;
+  o estado da validação do adaptador está em [STATUS.md](STATUS.md).
+- As referências bibliográficas mantêm fontes, revisões e datas de acesso;
+  as notas sobre pendências de congelamento foram transferidas para o acompanhamento.
+- A regra editorial do autor foi registrada em [STATUS.md](STATUS.md#regra-de-redação-do-tcc)
+  e indicada no README. Os catálogos foram alinhados à nova redação.
+- Critérios de validação, piloto, limites de interpretação e tratamento de
+  falhas permanecem no TCC como conteúdo metodológico. Não foram acrescentadas
+  afirmações de experimentos concluídos ou resultados obtidos.
+- `make pdf` concluiu com **35 páginas**, sem citações/referências indefinidas
+  nem caixas excedendo as margens. Foram conferidos visualmente sumário,
+  seleção e tabelas, arquitetura, critérios de isolamento e referências.
+  As **25 chaves citadas** continuam resolvidas, sem duplicações.
+- `git diff --check` passou. O instrumento não foi alterado e a suíte Python
+  não foi repetida; permanecem somente os avisos de depreciação já documentados.

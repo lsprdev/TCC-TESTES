@@ -4,19 +4,47 @@ Atualizado em 18/10/2026. O protocolo vigente é **4 projetos × 3 funções × 
 
 A comparação é entre L, R e A com modelo, versão e configuração do Codex fixados. Outros agentes, como Claude Code, ficam para trabalhos futuros. As conclusões serão exploratórias, pareadas por função e limitadas à configuração avaliada. Consulte a [decisão de 18/10](REVISAO_PROTOCOLO_2026-10-18.md).
 
+## Regra de redação do TCC
+
+Por orientação do autor, o texto acadêmico deve estar pronto para leitura pelo orientador: apresentar o estudo, sua amostra, escolhas e procedimentos, sem comentários sobre o andamento da escrita ou da implementação. Pendências, verificações ainda não realizadas e decisões provisórias ficam em `docs/`. Evitar no PDF expressões de acompanhamento como “ainda não verificado”, “validação pendente” e “referências de partida”.
+
+As escolhas são descritas diretamente, e os procedimentos mantêm a sequência metodológica do estudo. Essa redação não transforma uma pendência em execução concluída ou resultado obtido. Se a preparação ou o experimento exigirem mudanças, atualizar o TCC conforme os procedimentos e os dados efetivos, registrando os motivos aqui.
+
 ## Estado do texto e do instrumento
 
 - Texto acadêmico, resumo/abstract e documentação seguem a matriz de 108.
 - A redação usa “preparação do repositório” e explica os materiais permitidos e excluídos. Essa preparação é comum a L/R/A; em A, o Codex escolhe o que consultar na cópia preparada.
 - A lista de dados por tentativa está em [REGISTRO_EXPERIMENTAL.md](REGISTRO_EXPERIMENTAL.md), como documentação operacional. O antigo Apêndice A foi retirado do PDF; os procedimentos e as métricas permanecem nos capítulos.
-- A interface implementada é `python -m contextlab`; os comandos de `experimento.py` no texto são ilustrativos.
+- A interface implementada é `python -m contextlab`. O diretório `contextlab/` contém o código, os testes automatizados e os projetos didáticos; o capítulo do artefato descreve sua arquitetura e seu funcionamento.
+- O adaptador Codex ainda precisa ser validado com a versão, o modelo, as ferramentas e as credenciais do ambiente da coleta principal. A demonstração com saídas autorais fixas verifica o instrumento e não constitui resultado do agente.
 - A fase `main` valida quatro projetos, três alvos por projeto, somente Codex, L/R/A, três repetições e avaliação Docker. Sorteia os blocos de função/repetição e as estratégias dentro deles.
 - O congelamento exige evidências de piloto do Codex nas três estratégias, com o mesmo modelo, limites, versão, ambiente e implementação, além de validação das referências e revisão nominal.
-- A coleta principal ainda não foi executada. Os exemplos didáticos e o piloto anterior não são resultados das 108 gerações. Projetos, funções e modelo da coleta principal ainda precisam ser selecionados e congelados; Django e Sphinx não são seleções confirmadas.
+- A coleta principal ainda não foi executada. Os exemplos didáticos e o piloto anterior não são resultados das 108 gerações. Os quatro projetos escolhidos para preparação estão na tabela abaixo; elegibilidade técnica, funções, revisões e configuração do modelo ainda precisam ser validadas e congeladas.
+- A pesquisa de candidatos reúne [26 projetos, versões consultadas e funções para inspeção](PROJETOS_CANDIDATOS.md). O catálogo apoia a escolha do autor; instalação, testes e integração desses candidatos com o ContextLab ainda não foram validados.
+- O levantamento foi ampliado com [dez aplicações com regras de negócio](APLICACOES_CANDIDATAS.md), incluindo revisões fixadas para consulta e limitações de preparação. O autor escolheu Fava e wger e delegou a escolha das duas bibliotecas; foram escolhidas python-dotenv e python-stdnum. Permanecem quatro projetos e 108 gerações, com alvos ainda provisórios.
+- A [metodologia](../texto/capitulos/metodologia.tex) apresenta diretamente os quatro projetos, suas versões e as doze funções selecionadas. O estado da validação fica neste documento: a inspeção confirmou a presença e permitiu descrever o comportamento dos alvos, mas instalação, testes de referência e integração com o ContextLab ainda não foram verificados para eles.
+- Nos alvos de Fava e wger, a ausência de consultas diretas a banco ou rede nos corpos inspecionados não comprova independência das dependências de execução. Conferir imports, inicialização e construção dos objetos na preparação.
+- As versões de Python, do analisador AST e do coverage usadas no experimento ainda precisam ser definidas e congeladas; a bibliografia identifica as fontes consultadas, sem carregar essa pendência no PDF.
+- O capítulo de [viabilidade e ameaças à validade](../texto/capitulos/planejamento.tex) explicita os limites da composição 2+2 e do recorte de funções isoláveis. Runeson e Höst (2009) foram incluídos na bibliografia para fundamentar o conceito de validade externa; a escolha 2+2 é uma decisão deste estudo, não uma prescrição do artigo.
+
+## Projetos escolhidos para preparação
+
+| Categoria | Projeto | Versão de partida consultada | Contribuição para a amostra |
+|---|---|---|---|
+| Aplicação | Fava | 1.30.16 | Orçamentos, contas e agregação de valores |
+| Aplicação | wger | 2.7 | Consistência de ingredientes e composição de refeições |
+| Biblioteca | python-dotenv | 1.2.4 | Leitura de configuração, interpolação e precedência de variáveis |
+| Biblioteca | python-stdnum | 2.2 | Validação de identificadores, dígitos verificadores e composição de validadores |
+
+As bibliotecas foram escolhidas pela combinação de domínios distintos, ausência de dependências obrigatórias de execução nas versões consultadas e módulos focais relativamente pequenos. A inspeção encontrou tanto lógica concentrada no arquivo quanto chamadas a outros módulos locais, como `resolve_variables` no python-dotenv e a validação de ISBN/NIF no python-stdnum. O acréscimo efetivo de R precisa ser medido; não se pressupõe que uma estratégia produzirá testes melhores.
+
+Esta é uma escolha de projetos para a próxima etapa, não aprovação no piloto nem congelamento. Os três alvos de cada projeto constam na monografia como funções selecionadas; a confirmação técnica permanece pendente neste acompanhamento. No python-dotenv, será necessário controlar o ambiente; no python-stdnum, separar também os doctests e revisar o quanto das funções apenas delega a outros validadores. Eventuais substituições terão justificativa técnica registrada, sem selecionar pelo desempenho do Codex.
+
+A escrita pode avançar com essa seleção provisória antes de clonar ou instalar os projetos. A validação posterior deverá comprovar instalação reproduzível, imports, preparação dos objetos, execução das referências no avaliador e diferenças efetivas entre os contextos. A leitura das fontes não substitui essas verificações.
 
 ## Próximos marcos
 
-1. Selecionar quatro projetos e três funções por projeto, usando outros alvos no piloto.
+1. Quando iniciada a preparação experimental, validar a elegibilidade dos quatro projetos e dos doze alvos já descritos no texto. Confirmar ou substituir os alvos por critérios técnicos, registrando os motivos; usar outros alvos no piloto de geração.
 2. Definir modelo e configuração do Codex; validar restrições de ferramentas, referências, defeitos e métricas no ambiente final.
 3. Medir viabilidade, revisar o protocolo com o orientador e congelar versões, limites e inventário de defeitos.
 4. Executar as 108 gerações, avaliar, revisar as suítes e analisar os dados reais.
