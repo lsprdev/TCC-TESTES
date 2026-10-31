@@ -32,6 +32,28 @@ e mantenha credenciais fora do manifesto.
 Fonte: proposta deste trabalho. Registre os parâmetros do piloto antes da coleta,
 sem atribuir à literatura valores que ela não recomenda.
 
+## Referências e defeitos por alvo
+
+O [plano de avaliação das doze funções](PLANO_AVALIACAO_FUNCOES.md) reúne as fichas
+para preparar esses registros. Ele descreve casos e alterações candidatas; não
+substitui a validação por execução.
+
+Para cada caso de referência, conserve identificador, alvo e revisão, entradas,
+preparação dos objetos e do ambiente, resultado esperado e justificativa. Indique
+a fonte consultada ou o cálculo independente e registre dúvidas, decisões e
+evidências da execução no original. Defina tolerâncias antes da coleta.
+
+Para cada defeito, conserve identificador, alteração no corpo do alvo, revisão de
+origem, teste testemunha e sua expectativa. Registre a aprovação da testemunha no
+original, a falha na cópia alterada e a justificativa de que essa falha decorre do
+comportamento modificado. Falhas de sintaxe, importação ou infraestrutura não
+substituem essa evidência. Registre também alterações descartadas e seus motivos.
+
+Congele o inventário elegível antes das gerações principais e mantenha-o igual
+entre estratégias e repetições do mesmo alvo. Esses materiais ficam reservados ao
+avaliador, fora dos contextos fornecidos ao Codex. Os testes de referência não
+entram nas métricas da suíte gerada e não precisam ser reproduzidos por ela.
+
 ## Documentos relacionados
 
 - [Situação e próximos marcos](STATUS.md)

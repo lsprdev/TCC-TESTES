@@ -2,11 +2,59 @@
 \chapter{Execução e análise dos experimentos}
 \label{cap:experimentos}
 \section{Geração e avaliação separadas}
-A matriz terá 108 trajetórias. O Codex gerará testes para as \textbf{mesmas doze funções}, em L (local), R (recuperado) e A (autônomo), com três repetições e modelo e configuração fixados. Cada trajetória terá sessão nova e submissão única; a avaliação ocorrerá depois, sem \textit{feedback} ou reparo.
+A avaliação relaciona três elementos: o comportamento esperado da função, as verificações presentes nos testes gerados e os defeitos que esses testes conseguem revelar. Para manter essa relação comparável, as três estratégias usam os mesmos alvos e critérios de avaliação.
+
+A matriz terá 108 trajetórias, entendidas como uma tentativa de geração e sua avaliação posterior. O Codex gerará testes para as \textbf{mesmas doze funções}, em L (local), R (recuperado) e A (autônomo), com três repetições e modelo e configuração fixados. Cada trajetória terá sessão nova e submissão única; a avaliação ocorrerá depois, sem \textit{feedback} ou reparo.
 
 O gerador terá ferramentas mediadas de listagem, leitura e busca, restritas ao pacote de L/R ou à cópia preparada do repositório em A. O teste será entregue na resposta final e gravado pelo orquestrador. Nenhuma estratégia poderá executar o projeto durante a geração. Um contêiner, sozinho, não garante essa restrição: o piloto verificará ausência de terminal arbitrário, ferramenta de execução e acesso ao avaliador. Se os adaptadores não sustentarem essas regras, a coleta ficará bloqueada.
 
 Testes reservados, histórico Git, saídas anteriores e instruções de outros experimentos ficarão fora da geração. O avaliador receberá produção completa e dependências fixadas. Antes da coleta, os testes de referência deverão passar; eles não serão somados à suíte gerada nas métricas. O executor poderá reutilizar credenciais, mantendo separados histórico e arquivos de cada trajetória.
+
+\section{Definição dos resultados esperados}
+\label{sec:referencias-teste}
+Um teste precisa estabelecer o que deve acontecer para uma entrada. Esse critério é denominado \textit{oráculo de teste}: ele permite distinguir o comportamento esperado de um comportamento incorreto \cite{barr2015}. Neste estudo, o resultado esperado pode ser um valor retornado, uma alteração nos atributos de um objeto ou uma exceção específica. Assim, a avaliação considera a responsabilidade de cada função, e não apenas a ausência de erros de execução.
+
+Os testes de referência são casos revisados pelo pesquisador para verificar essas expectativas. Sua construção utiliza a documentação da revisão escolhida, testes existentes revisados e cálculos que possam ser conferidos independentemente. A leitura do código auxilia na identificação de entradas e dependências, mas o retorno da própria função não será usado como única justificativa para considerá-lo correto. Cada caso registrará a entrada, as condições de execução, o resultado esperado e sua justificativa. Divergências entre essas fontes serão examinadas antes de usar o caso na avaliação de defeitos.
+
+A seleção de casos contempla situações usuais, limites relevantes e entradas inválidas quando a função prevê sua rejeição. Uma função que recebe objetos já preparados não será cobrada por validações atribuídas a outra parte do sistema. Da mesma forma, um analisador que preserva um trecho como texto não será considerado incorreto apenas por não lançar uma exceção. Essa distinção evita confundir uma expectativa inadequada do teste com um defeito do programa.
+
+Os cálculos usarão valores que facilitem a conferência. Quando a função trabalhar com \texttt{Decimal}, as entradas serão construídas de forma a preservar sua representação decimal; quando houver comparação aproximada, a tolerância será justificada e definida antes da coleta. Variáveis de ambiente, datas, unidades e estado dos objetos serão controlados para que diferenças entre execuções não sejam confundidas com efeitos da estratégia.
+
+Os testes gerados podem usar entradas diferentes das referências e não precisam reproduzir sua estrutura. As referências verificam o ambiente e fundamentam os defeitos controlados; a suíte gerada é avaliada separadamente. Referências, resultados esperados e alterações reservadas à avaliação não serão fornecidos ao Codex.
+
+\section{Comportamentos avaliados por projeto}
+\label{sec:comportamentos-avaliados}
+As funções da Tabela~\ref{tab:funcoes-previstas} representam regras distintas. Por isso, os casos de referência são definidos por alvo, enquanto os critérios de aprovação, cobertura e detecção de defeitos permanecem comuns às três estratégias. Os parágrafos seguintes relacionam cada função às situações que permitem verificar seu comportamento.
+
+\subsection{Fava: orçamento e agregação de valores}
+Em \texttt{calculate\_budget}, a avaliação considera a conta, a moeda e o intervalo de datas. Os casos incluem ausência de orçamento, períodos de um ou mais dias, mudanças de vigência e durações diferentes de meses. A conferência calcula a parcela diária de cada orçamento e sua soma no período, respeitando a exclusão da data final indicada pela função \cite{fava2026}.
+
+Em \texttt{calculate\_budget\_children}, o interesse é a agregação dos orçamentos da conta e de suas descendentes. Os casos combinam conta principal, subcontas e contas sem relação com o grupo, inclusive em moedas diferentes. O valor esperado é uma soma calculada a partir dos dados de entrada, sem chamar novamente a função avaliada para produzir a resposta.
+
+Em \texttt{CounterInventory.reduce}, uma função recebida como argumento transforma cada posição contábil em um valor monetário. A avaliação usa uma transformação conhecida e confere a agregação por moeda, o inventário vazio e o cancelamento entre valores opostos. Também verifica o repasse de argumentos à transformação. Ela integra a entrada do teste; o método avaliado e sua lógica de agregação permanecem os originais.
+
+\subsection{wger: consistência de ingredientes e cálculo de porções}
+Em \texttt{IngredientData.sanity\_checks}, os casos verificam ingredientes aceitos, nomes vazios, campos numéricos inadequados e limites das relações entre nutrientes. Ao testar uma restrição, os demais atributos serão mantidos coerentes para que a falha possa ser atribuída à condição examinada. A verificação contempla tanto a exceção \texttt{ValueError} quanto as alterações em campos de texto realizadas pelo método \cite{wger2026}.
+
+Em \texttt{BaseMealItem.get\_nutritional\_values}, a avaliação compara quantidades expressas em gramas e quantidades convertidas por uma unidade de peso. O resultado esperado é calculado pela proporção entre a massa da porção e a base de 100 gramas. Por exemplo, um ingrediente com 10 gramas de proteína por 100 gramas fornece 5 gramas de proteína em uma porção de 50 gramas, pois $10\times50/100=5$. Os casos também distinguem quantidade zero e informação opcional ausente.
+
+Em \texttt{NutritionalValues.\_\_add\_\_}, os casos verificam a soma dos campos correspondentes e a combinação de campos opcionais. A conferência distingue dois valores presentes, um valor informado e outro ausente, e ausência nos dois objetos. O valor \texttt{None}, usado para representar ausência, não será equiparado automaticamente ao número zero. O objeto resultante e os objetos de entrada serão examinados para verificar tanto os valores quanto a preservação dos operandos.
+
+\subsection{python-dotenv: interpretação e resolução de variáveis}
+Em \texttt{parse\_value}, a entrada é um objeto de leitura posicionado no início do valor. Os casos abrangem valores sem aspas, com aspas simples ou duplas, conteúdo vazio e sequências de escape, como a representação de uma quebra de linha. A conferência considera o texto produzido e o avanço da leitura. Aspas não encerradas são tratadas como erro de análise, distinguindo esse comportamento do tratamento de erros feito pelas funções que leem o arquivo completo \cite{pythonDotenv2026}.
+
+Em \texttt{parse\_variables}, o resultado é uma sequência de trechos literais e referências a variáveis. O teste percorre essa sequência e verifica a ordem, o conteúdo e os valores padrão. Casos com variáveis consecutivas, texto antes e depois de uma referência e referências incompletas permitem distinguir reconhecimento de variáveis de preservação de texto literal. Essa função identifica as partes da expressão; a substituição por valores ocorre em outra etapa.
+
+Em \texttt{resolve\_variables}, os casos verificam a substituição das referências e a precedência entre o ambiente do processo e os valores já lidos. O mesmo conjunto de entradas será examinado com as duas opções de \texttt{override}. A avaliação inclui variáveis ausentes, valores padrão, definições anteriores e valores \texttt{None}. O ambiente será controlado e restaurado em cada caso, e os resultados esperados serão definidos para a função selecionada, sem confundi-la com a operação de carregar um arquivo no ambiente.
+
+\subsection{python-stdnum: normalização e validação de identificadores}
+Nas três funções \texttt{validate}, a avaliação distingue o retorno de um identificador normalizado da rejeição por uma exceção. Elas não retornam simplesmente um valor booleano. Os exemplos publicados pelos projetos e os cálculos dos dígitos verificadores fundamentam as expectativas, mantendo a verificação restrita às regras do software \cite{pythonStdnum2026}.
+
+Em \texttt{stdnum.br.cpf.validate}, os casos incluem representações com separadores permitidos, comprimento inadequado e alteração de um dígito verificador. A conferência considera o identificador normalizado e o tipo de exceção correspondente. As entradas serão escolhidas para isolar a regra examinada, pois uma mesma cadeia pode violar mais de uma condição.
+
+Em \texttt{stdnum.isbn.validate}, os casos abrangem ISBN de dez e treze caracteres após a normalização, prefixos aceitos, dígitos verificadores e conversão opcional para treze caracteres. O ISBN identifica publicações; sua versão de treze caracteres compartilha a regra de dígito verificador do EAN, usado na identificação de produtos. Um número válido segundo essa regra, mas com prefixo não aceito para ISBN, permite verificar se o teste distingue a regra compartilhada da restrição própria do alvo.
+
+Em \texttt{stdnum.es.nif.validate}, os casos percorrem as regras selecionadas pelos diferentes prefixos. Para cada grupo, a avaliação combina um identificador aceito e uma alteração que viole sua regra de verificação. Os testes chamam o alvo mantendo seus validadores auxiliares originais, para verificar o encaminhamento e a rejeição efetivos. A aceitação por esses validadores não será interpretada como comprovação de existência ou registro do identificador.
 
 \section{Procedimento de uma trajetória}
 \begin{enumerate}
@@ -19,7 +67,9 @@ Testes reservados, histórico Git, saídas anteriores e instruções de outros e
 Limites de geração e avaliação serão calibrados no piloto segundo duração, serviços e orçamento, e congelados antes da coleta. O registro distinguirá limite atingido pela tarefa e interrupção externa. Respostas inadequadas não serão regeneradas até obter sucesso.
 
 \section{Executabilidade, aprovação e qualidade}
-A pergunta ``o teste roda?'' será separada de ``o teste passa na referência?'' e de ``o teste detecta defeitos?''. Uma asserção falsa pode ser executada normalmente e reprovar; um teste aprovado pode verificar pouco. A escolha das expectativas constitui o problema do oráculo de teste \cite{barr2015}.
+Executar um teste, obter sua aprovação e revelar um defeito são resultados distintos. Uma asserção, isto é, uma verificação escrita no teste, pode ser executada normalmente e falhar por esperar um valor incorreto. Por outro lado, um teste aprovado pode verificar apenas uma propriedade pouco informativa. Os resultados esperados da Seção~\ref{sec:referencias-teste} orientam a revisão dessas verificações.
+
+A coleta de testes mencionada na tabela corresponde à identificação dos testes pelo executor, antes de executá-los. Ela difere da coleta dos dados do experimento. A cobertura focal mede o código exercitado na função selecionada, em vez de considerar o arquivo inteiro.
 
 \begin{table}[htbp]
 \centering\small
@@ -43,7 +93,14 @@ As taxas considerarão todas as gerações observáveis, inclusive saídas invá
 A cobertura focal usará mapeamento de linhas e ramificações validado no piloto \cite{coverageBranch}. O mapeamento excluirá definições e corpos de funções aninhadas que não pertençam ao alvo; mera importação do módulo não contará como execução de seu corpo. Funções sem ramificações terão resultado não aplicável nessa dimensão; suítes reprovadas terão cobertura principal não aplicável. A porcentagem do arquivo inteiro e medições parciais de suítes reprovadas não substituirão essa métrica. Cobertura não prova efetividade \cite{inozemtseva2014}.
 
 \section{Detecção de um conjunto limitado de defeitos}
-Antes da geração principal, serão preparadas poucas alterações por função, como trocar um operador de fronteira. A quantidade será calibrada no piloto, sem limiar atribuído à literatura. Cada alteração terá identificador, \textit{patch} e caso de referência que passa no original e demonstra comportamento defeituoso no alterado. O inventário será congelado e idêntico para estratégias e repetições da mesma função.
+\label{sec:defeitos-controlados}
+Um defeito controlado é uma alteração intencional que torna incorreto um comportamento da função. Seu propósito é verificar se os testes gerados percebem essa mudança. Antes da geração principal, serão preparadas poucas alterações por função, relacionadas aos comportamentos da Seção~\ref{sec:comportamentos-avaliados}. A quantidade será calibrada no piloto, sem limiar atribuído à literatura.
+
+Cada alteração terá um identificador, o trecho de código modificado e um teste de referência que a evidencie. Esse teste, denominado \textit{testemunha}, deverá passar no original e falhar na versão alterada por causa da mudança de comportamento. Erros de sintaxe, importação ou preparação provocados pela alteração não demonstram essa diferença e não tornam o defeito elegível. As alterações propostas incidem no corpo do alvo, preservando suas dependências.
+
+No exemplo da porção de alimento, retirar a divisão por 100 do cálculo da proteína produz 500 em vez do resultado esperado de 5. Uma verificação que exija 5 distingue os dois comportamentos; outra que exija apenas um valor não negativo aceita ambos. O exemplo ilustra por que executar a linha e aprovar o teste no original não bastam para demonstrar detecção de defeitos.
+
+O conjunto de alterações elegíveis constitui o inventário de defeitos. Ele será congelado antes da geração principal e permanecerá idêntico entre estratégias e repetições da mesma função. A ausência de detecção não permitirá acrescentar ou modificar defeitos depois de observar os testes do Codex.
 
 A avaliação executará uma alteração por vez. Uma suíte aprovada detectará o defeito quando produzir falha atribuível ao comportamento modificado. Timeout e falha do avaliador terão categorias próprias, sem contar automaticamente como detecção. Sem alteração elegível, a dimensão será não aplicável.
 

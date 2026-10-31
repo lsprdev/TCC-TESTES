@@ -112,3 +112,33 @@ texto acadêmico foram substituídas na revisão editorial registrada a seguir.
   As **25 chaves citadas** continuam resolvidas, sem duplicações.
 - `git diff --check` passou. O instrumento não foi alterado e a suíte Python
   não foi repetida; permanecem somente os avisos de depreciação já documentados.
+
+## Critérios de avaliação das doze funções — 22/10/2026
+
+- O capítulo de experimentos passou a explicar o oráculo de teste, a construção
+  das referências e os comportamentos examinados em cada alvo. As seções ligam
+  resultados esperados, asserções e defeitos controlados, com um exemplo numérico
+  do cálculo de porções. A definição de oráculo usa Barr et al. (2015), já citado.
+- A [ficha de cada função](PLANO_AVALIACAO_FUNCOES.md) registra casos, expectativas,
+  fontes por revisão e uma alteração candidata. Foram consultados arquivos públicos
+  de código e testes, incluindo exemplos executáveis. Não houve clonagem,
+  instalação ou execução dos quatro projetos, nem implementação dos defeitos.
+- As questões de prefixo de conta no Fava e de zero/ausência no wger estão nas
+  fichas como pontos a resolver. Não foram apresentadas como defeitos confirmados.
+  Os candidatos não constituem inventário aceito ou quantidade final de defeitos.
+- A matriz continua com 108 gerações. Referências e testemunhas ficam fora da
+  geração e das métricas da suíte gerada. As alterações propostas se restringem
+  ao corpo focal e precisam de evidência de falha comportamental antes de serem
+  aceitas; as dependências originais são preservadas.
+- README, status e guia de registros apontam para o novo plano. A preferência
+  por escrita formal, direta e conectada foi registrada na regra de redação.
+  As pendências operacionais permanecem em `docs/`.
+- `make pdf` gerou **38 páginas**. Foram conferidos visualmente o sumário, todo o
+  capítulo de experimentos e a transição para as ameaças à validade. O log final
+  não apresenta citações/referências indefinidas nem caixas excedendo as margens;
+  permanecem apenas os avisos de depreciação do Babel e da classe memoir.
+- As **25 chaves citadas** resolvem na bibliografia, sem duplicações. As doze
+  fichas têm identificadores distintos, e os links locais dos documentos
+  atualizados foram conferidos. `git diff --check` passou.
+- O código do ContextLab não foi alterado; a suíte Python não foi repetida.
+  Esta revisão não produz resultados das 108 gerações.

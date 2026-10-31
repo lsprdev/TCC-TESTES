@@ -1,6 +1,6 @@
 # Situação e próximos marcos
 
-Atualizado em 18/10/2026. O protocolo vigente é **4 projetos × 3 funções × 1 agente (Codex) × 3 estratégias × 3 repetições = 108 tentativas de geração**. São doze funções distintas, 9 gerações por função, 27 por projeto e 36 por estratégia. Cada entrega pode conter vários casos de teste; piloto e avaliação posterior não entram nesse total.
+Atualizado em 22/10/2026. O protocolo vigente é **4 projetos × 3 funções × 1 agente (Codex) × 3 estratégias × 3 repetições = 108 tentativas de geração**. São doze funções distintas, 9 gerações por função, 27 por projeto e 36 por estratégia. Cada entrega pode conter vários casos de teste; piloto e avaliação posterior não entram nesse total.
 
 A comparação é entre L, R e A com modelo, versão e configuração do Codex fixados. Outros agentes, como Claude Code, ficam para trabalhos futuros. As conclusões serão exploratórias, pareadas por função e limitadas à configuração avaliada. Consulte a [decisão de 18/10](REVISAO_PROTOCOLO_2026-10-18.md).
 
@@ -9,6 +9,8 @@ A comparação é entre L, R e A com modelo, versão e configuração do Codex f
 Por orientação do autor, o texto acadêmico deve estar pronto para leitura pelo orientador: apresentar o estudo, sua amostra, escolhas e procedimentos, sem comentários sobre o andamento da escrita ou da implementação. Pendências, verificações ainda não realizadas e decisões provisórias ficam em `docs/`. Evitar no PDF expressões de acompanhamento como “ainda não verificado”, “validação pendente” e “referências de partida”.
 
 As escolhas são descritas diretamente, e os procedimentos mantêm a sequência metodológica do estudo. Essa redação não transforma uma pendência em execução concluída ou resultado obtido. Se a preparação ou o experimento exigirem mudanças, atualizar o TCC conforme os procedimentos e os dados efetivos, registrando os motivos aqui.
+
+A escrita deve ser acadêmica e compreensível: preferir frases diretas, explicar termos técnicos quando introduzidos e ligar cada decisão ao objetivo do experimento. Usar exemplos quando ajudarem a entender um critério. A formalidade não deve acrescentar palavras difíceis, repetições ou etapas de raciocínio que o leitor precise deduzir sozinho.
 
 ## Estado do texto e do instrumento
 
@@ -23,6 +25,8 @@ As escolhas são descritas diretamente, e os procedimentos mantêm a sequência 
 - A pesquisa de candidatos reúne [26 projetos, versões consultadas e funções para inspeção](PROJETOS_CANDIDATOS.md). O catálogo apoia a escolha do autor; instalação, testes e integração desses candidatos com o ContextLab ainda não foram validados.
 - O levantamento foi ampliado com [dez aplicações com regras de negócio](APLICACOES_CANDIDATAS.md), incluindo revisões fixadas para consulta e limitações de preparação. O autor escolheu Fava e wger e delegou a escolha das duas bibliotecas; foram escolhidas python-dotenv e python-stdnum. Permanecem quatro projetos e 108 gerações, com alvos ainda provisórios.
 - A [metodologia](../texto/capitulos/metodologia.tex) apresenta diretamente os quatro projetos, suas versões e as doze funções selecionadas. O estado da validação fica neste documento: a inspeção confirmou a presença e permitiu descrever o comportamento dos alvos, mas instalação, testes de referência e integração com o ContextLab ainda não foram verificados para eles.
+- O capítulo de [experimentos](../texto/capitulos/experimentos.tex) explica os resultados esperados, os comportamentos avaliados nas doze funções e a relação entre asserções, aprovação e detecção de defeitos. O [plano de avaliação por função](PLANO_AVALIACAO_FUNCOES.md) registra casos, fontes fixadas e uma alteração candidata por alvo. Os casos não foram executados; as alterações não foram implementadas nem aceitas no inventário. Não houve clonagem ou instalação dos projetos nesta etapa.
+- A inspeção identificou questões de interpretação na seleção por prefixo de contas do Fava e no tratamento de zero e ausência de informação no wger. As fichas documentam essas questões para revisão antes de usar os casos afetados como referência. As alterações propostas ficam no corpo do alvo; cada uma precisará de uma testemunha que passe no original e falhe por comportamento na versão alterada. A quantidade final de defeitos permanece aberta até a validação e o congelamento.
 - Nos alvos de Fava e wger, a ausência de consultas diretas a banco ou rede nos corpos inspecionados não comprova independência das dependências de execução. Conferir imports, inicialização e construção dos objetos na preparação.
 - As versões de Python, do analisador AST e do coverage usadas no experimento ainda precisam ser definidas e congeladas; a bibliografia identifica as fontes consultadas, sem carregar essa pendência no PDF.
 - O capítulo de [viabilidade e ameaças à validade](../texto/capitulos/planejamento.tex) explicita os limites da composição 2+2 e do recorte de funções isoláveis. Runeson e Höst (2009) foram incluídos na bibliografia para fundamentar o conceito de validade externa; a escolha 2+2 é uma decisão deste estudo, não uma prescrição do artigo.
@@ -44,8 +48,8 @@ A escrita pode avançar com essa seleção provisória antes de clonar ou instal
 
 ## Próximos marcos
 
-1. Quando iniciada a preparação experimental, validar a elegibilidade dos quatro projetos e dos doze alvos já descritos no texto. Confirmar ou substituir os alvos por critérios técnicos, registrando os motivos; usar outros alvos no piloto de geração.
-2. Definir modelo e configuração do Codex; validar restrições de ferramentas, referências, defeitos e métricas no ambiente final.
+1. Revisar com o autor as fichas do [plano de avaliação](PLANO_AVALIACAO_FUNCOES.md). Quando iniciada a preparação experimental, validar a elegibilidade dos quatro projetos e dos doze alvos, preparar os testes de referência e resolver as questões de interpretação registradas. Confirmar ou substituir os alvos por critérios técnicos, sem escolher pelo desempenho do Codex.
+2. Definir modelo e configuração do Codex; validar restrições de ferramentas, referências, testemunhas dos defeitos e métricas no ambiente final. Usar outros alvos no piloto de geração; as verificações das referências das doze funções são parte da preparação, não novas gerações.
 3. Medir viabilidade, revisar o protocolo com o orientador e congelar versões, limites e inventário de defeitos.
 4. Executar as 108 gerações, avaliar, revisar as suítes e analisar os dados reais.
 5. Redigir os resultados e discutir a replicação com outros agentes como trabalho futuro.

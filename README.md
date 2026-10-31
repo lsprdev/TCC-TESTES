@@ -59,6 +59,7 @@ A amostra descrita no TCC reúne as aplicações **Fava e wger** e as biblioteca
 - [Situação e próximos marcos](docs/STATUS.md)
 - [Catálogo de 26 projetos candidatos](docs/PROJETOS_CANDIDATOS.md)
 - [Complemento: dez aplicações com regras de negócio](docs/APLICACOES_CANDIDATAS.md)
+- [Plano de avaliação das doze funções: casos, fontes e defeitos candidatos](docs/PLANO_AVALIACAO_FUNCOES.md)
 - [Protocolo de 108 gerações, vigente desde 18/10/2026](docs/REVISAO_PROTOCOLO_2026-10-18.md)
 - [Dados registrados no experimento](docs/REGISTRO_EXPERIMENTAL.md)
 - [Histórico da revisão do orientador](docs/REVISAO_ORIENTADOR_2026-10-02.md)
