@@ -16,7 +16,7 @@ bibliografia/           Referências em BibTeX
 pdf/                    PDF gerado por make pdf (fora do Git)
 docs/                   Orientações, status e histórico do trabalho
 contextlab/             Instrumento experimental e seus testes
-exemplos/               Demonstração didática das métricas
+projects/               Aplicações para aprender e usar o ContextLab
 vendor/                 Dependências LaTeX, licenças e ferramentas incluídas
 .build/                 Arquivos temporários e verificações locais (fora do Git)
 ```
@@ -69,7 +69,11 @@ A amostra descrita no TCC reúne as aplicações **Fava e wger** e as biblioteca
 
 Status, pendências e histórico ficam em `/docs`, fora da monografia. O texto acadêmico apresenta o estudo e seus procedimentos em redação pronta para o orientador, sem comentários sobre o andamento do trabalho. Essa [regra de redação](docs/STATUS.md#regra-de-redação-do-tcc) orienta as próximas revisões.
 
-O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores, avaliação separada e dois projetos didáticos. A interface é `contextlab`. A monografia e a validação do ContextLab usam a matriz de 108 gerações. Na coleta principal, os blocos de função e repetição e as três estratégias dentro deles são sorteados com semente registrada. A avaliação de outros agentes fica para trabalhos futuros; o adaptador Claude permanece disponível para extensões do instrumento, fora da matriz atual. O experimento principal não foi executado, e as demonstrações locais não são resultado dos agentes.
+Para entender os resultados do instrumento, consulte o [guia dos arquivos de saída](contextlab/docs/SAIDAS.md): ele explica cada registro, as cópias da entrega e a relação entre casos de teste e aprovação da suíte.
+
+O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores e avaliação separada. Comece pela aplicação [cambio](projects/cambio/README.md) e pelo [guia da primeira execução](contextlab/docs/PRIMEIRO_PROJETO.md). A [referência de comandos](contextlab/docs/COMANDOS.md) reúne todas as opções, exemplos e formas de uso. A interface permite consultar `contextlab cambio plan` e `contextlab cambio runs`; cada aplicação tem seu `contextlab.json`. Loja e Agenda são fixtures internas, e o exemplo independente de frete está preservado em [docs/historico/exemplos/loja/](docs/historico/exemplos/loja/README.md).
+
+A monografia e a validação do ContextLab usam a matriz de 108 gerações, reunida em um manifesto com os quatro projetos. Na coleta principal, os blocos de função e repetição e as três estratégias dentro deles são sorteados com semente registrada. A avaliação de outros agentes fica para trabalhos futuros; o adaptador Claude permanece disponível para extensões do instrumento, fora da matriz atual. O experimento principal não foi executado. Câmbio é um exercício autoral externo à amostra, e suas demonstrações com testes fixos não são resultado do agente.
 
 ## Editar e compilar
 

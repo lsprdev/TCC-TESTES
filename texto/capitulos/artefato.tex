@@ -6,6 +6,8 @@ A instanciação é o ContextLab, um programa Python de linha de comando que ope
 
 A interface é \texttt{contextlab}, também acessível por \texttt{python -m contextlab}. Ela oferece planejamento, preparação, validação, congelamento, execução, revisão e exportação de resultados. O adaptador Codex estabelece a comunicação com o agente, enquanto o avaliador executa os testes após o encerramento da geração. Essa separação permite aplicar os mesmos critérios de avaliação às três estratégias de contexto. O escopo não inclui interface gráfica, serviço público ou suporte a outras linguagens.
 
+Para demonstrações e pilotos de um projeto, a interface permite cadastrar a aplicação pelo nome e consultar suas tentativas em tabela. Cada aplicação conserva um arquivo \texttt{contextlab.json}, que identifica funções, estratégias e repetições. Esses atalhos utilizam os mesmos validadores e o mesmo avaliador do fluxo por manifesto. A coleta principal reúne os quatro projetos em um único manifesto, preservando o sorteio entre blocos e os critérios de congelamento.
+
 \section{Estratégias de obtenção/disponibilização de contexto}
 Todos os braços receberão o mesmo enunciado operacional: função-alvo, caminho de importação, versões da linguagem e do executor de testes, formato da entrega e restrições de ferramentas. Isso evita transformar informações de configuração em diferenças artificiais de contexto. O enunciado não fornecerá respostas esperadas para os casos.
 
@@ -76,6 +78,8 @@ O modelo permanece no serviço do provedor; é o cliente ou executor de suas fer
 O modo não interativo do Codex permite automatizar chamadas e recolher saídas, mas não comprova sozinho esse isolamento \cite{codexdocs2026}. A configuração deverá remover \textit{shell}, execução de código, navegação externa e integrações não previstas, mantendo as mesmas capacidades de consulta nas três estratégias. O piloto verificará a configuração das ferramentas efetivamente expostas e as tentativas de acesso proibido \cite{codexConfig}. O cumprimento dessas restrições é um critério de aceitação do instrumento para a coleta.
 
 \section{Exemplo didático}
-Na regra autoral de frete, um cliente VIP recebe desconto até 5 kg. Um teste que apenas verifica \texttt{resultado >= 0} pode passar mesmo com o desconto errado. Verificar o valor esperado em exatamente 5 kg pode revelar a troca de \texttt{peso <= 5} por \texttt{peso < 5}. Ambos os testes podem passar no original, mas suas verificações diferem.
+O projeto autoral de câmbio, em \texttt{projects/cambio/}, oferece uma interface de terminal para consultar cotações e converter valores. A consulta e a apresentação são separadas do cálculo: a função \texttt{converter\_para\_brl} recebe quantidade e cotação como entradas. Assim, sua avaliação usa valores fixos e dispensa acesso à internet.
 
-O diretório \texttt{exemplos/loja/} contém essa demonstração sem agentes. Seus defeitos foram escolhidos para ilustrar as métricas e seus resultados não integrarão a amostra principal. O exemplo distingue quatro perguntas: o arquivo é coletável, o teste executa, passa no original e detecta a alteração selecionada?
+Com quantidade igual a 1 e cotação fictícia de 5,125 reais, o arredondamento para centavos com metades para cima deve produzir 5,13. Uma alteração para arredondamento para baixo produziria 5,12. Verificar apenas se o resultado é não negativo aceitaria ambos; verificar o valor esperado distinguiria os comportamentos. Esse exemplo ilustra a diferença entre aprovação e detecção, sem constituir resultado experimental.
+
+O tutorial do instrumento começa com uma entrega autoral previamente escrita, usada no lugar da geração por agente. Ele permite acompanhar a preparação do contexto, a avaliação e a revisão da mesma entrega. O projeto é externo à amostra principal, e a demonstração não oferece evidência de superioridade entre estratégias.

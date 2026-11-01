@@ -1,7 +1,8 @@
 # Verificação do protocolo de 108 gerações
 
-Atualização de 18/10/2026. Esta verificação cobre texto, documentação e regras do
-instrumento; não executa a coleta principal nem chama agentes reais.
+Registro iniciado em 18/10/2026, com atualizações datadas abaixo. As verificações
+cobrem texto, documentação e regras do instrumento; não executam a coleta
+principal nem chamam agentes reais.
 
 ## Coerência do protocolo
 
@@ -142,3 +143,32 @@ texto acadêmico foram substituídas na revisão editorial registrada a seguir.
   atualizados foram conferidos. `git diff --check` passou.
 - O código do ContextLab não foi alterado; a suíte Python não foi repetida.
   Esta revisão não produz resultados das 108 gerações.
+
+## Organização por projeto e tutorial de câmbio — 01/11/2026
+
+- `projects/cambio/` reúne aplicação interativa, testes, entrega didática e
+  `contextlab.json`. A interface do instrumento permite cadastrar por nome,
+  inspecionar plano/contexto e consultar tentativas em tabela, mantendo os
+  comandos por manifesto para a matriz principal.
+- O README do ContextLab foi reduzido, e o conteúdo detalhado foi preservado em
+  [USO_POR_MANIFESTO.md](../contextlab/docs/USO_POR_MANIFESTO.md). O
+  [primeiro tutorial](../contextlab/docs/PRIMEIRO_PROJETO.md) explica função,
+  estratégias, JSON, execução e revisão. README geral, AGENTS e status foram atualizados.
+- Os exemplos internos passaram para `contextlab/tests/fixtures/`; o exemplo
+  independente de loja foi arquivado em `docs/historico/exemplos/loja/`.
+  Fontes, testes e resultados históricos foram preservados. Locks anteriores
+  precisam de seus caminhos e ambiente originais para reprodução.
+- **131 testes do ContextLab e 32 da aplicação passaram**. O menu foi exercitado
+  em terminal, a integração HTTP real foi conferida para as duas moedas e uma
+  entrega didática passou nos três testes, permanecendo com revisão pendente.
+  Detalhes e limites estão no [registro do instrumento](../contextlab/docs/VERIFICACAO.md).
+- O capítulo do artefato descreve a interface por projeto e usa a conversão de
+  câmbio como exemplo de asserção comportamental. A matriz permanece em **108**,
+  com os quatro projetos escolhidos; o exercício autoral está fora da amostra.
+- `make pdf` gerou **38 páginas**, sem referências/citações indefinidas ou caixas
+  excedendo as margens. Foram inspecionadas visualmente a arquitetura, a seção
+  didática e a transição para o capítulo de experimentos. Permanecem os dois
+  avisos conhecidos de depreciação do Babel e da classe memoir.
+- Links locais de 15 documentos conferidos; as 25 chaves citadas resolvem na
+  bibliografia, sem duplicações. `git diff --check` passou. Ambientes, caches,
+  arquivos de instalação e novos resultados permanecem ignorados pelo Git.

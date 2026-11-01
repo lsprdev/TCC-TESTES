@@ -4,9 +4,9 @@
 
 - `TCC-IFC.tex` assembles the thesis; edit chapters in `texto/capitulos/`, with the abstract and thesis metadata elsewhere in `texto/`.
 - `bibliografia/referencias.bib` holds citations. `docs/` tracks decisions, status, and historical reviews.
-- `contextlab/src/contextlab/` contains the Python experiment CLI, context preparation, adapters, and evaluation. Tests live in `contextlab/tests/`; fixture projects and manifests live in `contextlab/examples/`.
-- `exemplos/loja/` provides a separate teaching demonstration. `vendor/` contains bundled LaTeX dependencies and licenses.
-- Generated PDFs belong in `pdf/`, build intermediates in `.build/`, and experiment outputs in `contextlab/runs/`; these directories are ignored.
+- `contextlab/src/contextlab/` contains the experiment CLI, context preparation, adapters, and evaluation. Tests live in `contextlab/tests/`; internal fixture projects and manifests live in `contextlab/tests/fixtures/`.
+- `projects/cambio/` is the current teaching application, with its own `contextlab.json`. The old freight demonstration is preserved in `docs/historico/exemplos/loja/`. `vendor/` holds bundled LaTeX dependencies.
+- PDFs belong in `pdf/`, build intermediates in `.build/`, and new experiment outputs in `projects/*/runs/`. Historical outputs remain in `contextlab/runs/`; generated directories are ignored.
 
 ## Build, Test, and Development Commands
 
@@ -26,10 +26,10 @@ source .venv/bin/activate
 python -m pip install -e .
 python -m pytest -q
 python -m contextlab --help
-python -m contextlab plan examples/demo.json
+python -m contextlab cambio plan
 ```
 
-The last command inspects the fixture demonstration plan without calling models.
+The last command inspects the currency demonstration plan without calling models. The named-project interface supports demo/pilot; use the manifest interface for the four-project main experiment.
 
 ## Coding Style & Naming Conventions
 
