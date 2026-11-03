@@ -71,6 +71,11 @@ Status, pendências e histórico ficam em `/docs`, fora da monografia. O texto a
 
 Para entender os resultados do instrumento, consulte o [guia dos arquivos de saída](contextlab/docs/SAIDAS.md): ele explica cada registro, as cópias da entrega e a relação entre casos de teste e aprovação da suíte.
 
+O segundo projeto de aprendizado é o [OrçaAPI](projects/orcamentos/README.md),
+uma API de orçamentos com FastAPI e SQLite. Ele permite exercitar uma função
+com dependências locais e uma rota HTTP. A [preparação e as verificações](docs/ORCAAPI.md)
+ficam em `docs/`; esse exercício permanece fora da amostra principal.
+
 O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores e avaliação separada. Comece pela aplicação [cambio](projects/cambio/README.md) e pelo [guia da primeira execução](contextlab/docs/PRIMEIRO_PROJETO.md). A [referência de comandos](contextlab/docs/COMANDOS.md) reúne todas as opções, exemplos e formas de uso. A interface permite consultar `contextlab cambio plan` e `contextlab cambio runs`; cada aplicação tem seu `contextlab.json`. Loja e Agenda são fixtures internas, e o exemplo independente de frete está preservado em [docs/historico/exemplos/loja/](docs/historico/exemplos/loja/README.md).
 
 A monografia e a validação do ContextLab usam a matriz de 108 gerações, reunida em um manifesto com os quatro projetos. Na coleta principal, os blocos de função e repetição e as três estratégias dentro deles são sorteados com semente registrada. A avaliação de outros agentes fica para trabalhos futuros; o adaptador Claude permanece disponível para extensões do instrumento, fora da matriz atual. O experimento principal não foi executado. Câmbio é um exercício autoral externo à amostra, e suas demonstrações com testes fixos não são resultado do agente.
