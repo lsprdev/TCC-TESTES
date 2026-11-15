@@ -265,7 +265,7 @@ Backend de gestão de projetos com papéis, membros e permissões. A composiçã
 **Sim, após a atualização de redação de 18/10/2026:**
 
 - [Metodologia — seleção dos projetos e funções](../texto/capitulos/metodologia.tex) apresenta Fava, wger, python-dotenv e python-stdnum, suas versões consultadas e os doze alvos previstos. Explica a composição de duas aplicações e duas bibliotecas e sua justificativa.
-- [Viabilidade e ameaças à validade — limites de interpretação](../texto/capitulos/planejamento.tex) explicita que regras de domínio ampliam o recorte, mas a amostra e a escolha de funções isoláveis não representam backends ou aplicações completas.
+- [Ameaças à validade — alcance dos resultados](../texto/capitulos/planejamento.tex) explicita que regras de domínio ampliam o recorte, mas a amostra e a escolha de funções isoláveis não representam backends ou aplicações completas.
 - O fator comparado continua sendo L/R/A. A composição não autoriza inferências causais sobre a categoria aplicação ou biblioteca.
 - **Runeson e Höst (2009) constam em [referencias.bib](../bibliografia/referencias.bib)**, com a chave `runeson2009`, e são citados na discussão de validade externa.
 - A redação apresenta os projetos e as funções selecionadas, com seus comportamentos e critérios metodológicos. As pendências de validação e o estado da implementação ficam em [STATUS.md](STATUS.md), conforme a regra editorial do autor; a atualização do texto não constitui aprovação no piloto nem verificação de execução.

@@ -1,12 +1,14 @@
 % !TeX root = ../../TCC-IFC.tex
-\chapter{Execução e análise dos experimentos}
+\chapter{Protocolo experimental}
 \label{cap:experimentos}
+A avaliação experimental será realizada com quatro projetos Python e doze funções, comparando as estratégias local, recuperada e autônoma em 108 tentativas de geração pelo Codex. Este capítulo estabelece os procedimentos de execução, os critérios de avaliação e o plano de análise dos resultados.
+
 \section{Geração e avaliação separadas}
 A avaliação relaciona três elementos: o comportamento esperado da função, as verificações presentes nos testes gerados e os defeitos que esses testes conseguem revelar. Para manter essa relação comparável, as três estratégias usam os mesmos alvos e critérios de avaliação.
 
-A matriz terá 108 trajetórias, entendidas como uma tentativa de geração e sua avaliação posterior. O Codex gerará testes para as \textbf{mesmas doze funções}, em L (local), R (recuperado) e A (autônomo), com três repetições e modelo e configuração fixados. Cada trajetória terá sessão nova e submissão única; a avaliação ocorrerá depois, sem \textit{feedback} ou reparo.
+Uma \textit{trajetória} compreende a tentativa de geração e sua avaliação posterior. Cada uma terá sessão nova, com modelo e configuração fixados, e considerará no máximo uma submissão. A avaliação ocorrerá depois do encerramento da geração, sem retorno de erros ao agente para reparo.
 
-O gerador terá ferramentas mediadas de listagem, leitura e busca, restritas ao pacote de L/R ou à cópia preparada do repositório em A. O teste será entregue na resposta final e gravado pelo orquestrador. Nenhuma estratégia poderá executar o projeto durante a geração. Um contêiner, sozinho, não garante essa restrição: o piloto verificará ausência de terminal arbitrário, ferramenta de execução e acesso ao avaliador. Se os adaptadores não sustentarem essas regras, a coleta ficará bloqueada.
+O gerador terá ferramentas de listagem, leitura e busca restritas ao pacote de L/R ou à visão preparada do repositório em A. A resposta final será gravada pelo ContextLab. Nenhuma estratégia poderá executar o projeto durante a geração. A verificação dessas restrições no piloto será requisito para iniciar a coleta.
 
 Testes reservados, histórico Git, saídas anteriores e instruções de outros experimentos ficarão fora da geração. O avaliador receberá produção completa e dependências fixadas. Antes da coleta, os testes de referência deverão passar; eles não serão somados à suíte gerada nas métricas. O executor poderá reutilizar credenciais, mantendo separados histórico e arquivos de cada trajetória.
 
@@ -29,7 +31,7 @@ As funções da Tabela~\ref{tab:funcoes-previstas} representam regras distintas.
 \subsection{Fava: orçamento e agregação de valores}
 Em \texttt{calculate\_budget}, a avaliação considera a conta, a moeda e o intervalo de datas. Os casos incluem ausência de orçamento, períodos de um ou mais dias, mudanças de vigência e durações diferentes de meses. A conferência calcula a parcela diária de cada orçamento e sua soma no período, respeitando a exclusão da data final indicada pela função \cite{fava2026}.
 
-Em \texttt{calculate\_budget\_children}, o interesse é a agregação dos orçamentos da conta e de suas descendentes. Os casos combinam conta principal, subcontas e contas sem relação com o grupo, inclusive em moedas diferentes. O valor esperado é uma soma calculada a partir dos dados de entrada, sem chamar novamente a função avaliada para produzir a resposta.
+Em \texttt{calculate\_budget\_children}, o interesse é a agregação dos orçamentos das contas selecionadas pelo prefixo do nome. Os casos combinarão conta principal, subcontas e contas com prefixos distintos, inclusive em moedas diferentes. A correspondência textual será distinguida da relação hierárquica entre contas ao justificar cada expectativa. O valor esperado será uma soma calculada a partir das entradas, sem chamar novamente o alvo para produzir a resposta.
 
 Em \texttt{CounterInventory.reduce}, uma função recebida como argumento transforma cada posição contábil em um valor monetário. A avaliação usa uma transformação conhecida e confere a agregação por moeda, o inventário vazio e o cancelamento entre valores opostos. Também verifica o repasse de argumentos à transformação. Ela integra a entrada do teste; o método avaliado e sua lógica de agregação permanecem os originais.
 
@@ -61,7 +63,8 @@ Em \texttt{stdnum.es.nif.validate}, os casos percorrem as regras selecionadas pe
  \item Selecionar a trajetória na ordem sorteada e conferir versões e manifestos.
  \item Abrir sessão nova com enunciado comum e contexto permitido; registrar leituras, tempo e \textit{tokens} disponíveis.
  \item Preservar a submissão, ou registrar ausência de entrega. Não corrigir manualmente nem escolher retrospectivamente outra resposta.
- \item Avaliar em ambiente limpo, classificar falhas e medir cobertura focal e detecção de defeitos das suítes aprovadas.
+ \item Avaliar em ambiente limpo e classificar os resultados automáticos.
+ \item Revisar as entregas conforme os critérios comuns e registrar cobertura focal e detecção de defeitos das suítes aprovadas.
 \end{enumerate}
 
 Limites de geração e avaliação serão calibrados no piloto segundo duração, serviços e orçamento, e congelados antes da coleta. O registro distinguirá limite atingido pela tarefa e interrupção externa. Respostas inadequadas não serão regeneradas até obter sucesso.
@@ -80,7 +83,7 @@ Dimensão & Registro e interpretação\\
 \midrule
 Entrega e coleta & Arquivo recebido, sintaxe, importações, preparação e existência de testes ativos.\\
 Execução & Se pelo menos um teste ativo iniciou sua execução; erros de preparação, execução e asserção recebem categorias distintas.\\
-Aprovação & Se a suíte atende às regras, exercita a função focal e passa na versão de referência. Suítes apenas ignoradas ou marcadas como falha esperada não contam como aprovadas.\\
+Aprovação & Se a suíte passa na versão de referência, exercita o alvo e atende à revisão humana. Suítes apenas ignoradas ou marcadas como falha esperada não contam como aprovadas.\\
 Cobertura & Linhas e saídas de ramificação da função exercitadas pela suíte aprovada.\\
 Detecção & Quais defeitos do inventário comum são revelados pela suíte aprovada.\\
 \bottomrule
@@ -88,7 +91,11 @@ Detecção & Quais defeitos do inventário comum são revelados pela suíte apro
 \fonte{Definições operacionais deste protocolo.}
 \end{table}
 
-As taxas considerarão todas as gerações observáveis, inclusive saídas inválidas; o relatório também informará total planejado e faltas por infraestrutura. Uma inspeção verificará alteração da produção, \textit{mock} da própria função e ausência de verificações comportamentais. Reprovações contra a referência serão investigadas: podem decorrer de expectativa incorreta ou revelar um defeito real.
+Uma suíte que satisfizer as verificações automáticas aguardará revisão humana. O pesquisador examinará as asserções, a preservação da produção e o uso efetivo da função-alvo, sem substituí-la por uma resposta simulada. A decisão e seu responsável serão registrados. Reprovações contra a referência serão investigadas, pois podem decorrer de expectativa incorreta ou revelar um defeito real.
+
+As taxas considerarão todas as gerações observáveis, inclusive saídas inválidas; a análise informará também o total planejado e as faltas por infraestrutura. A aprovação será tratada por suíte: casos individuais que passaram não transformarão uma entrega reprovada em uma fração de aprovação. As contagens por caso servirão ao diagnóstico e serão acompanhadas de suas causas, sem aumentar o número de unidades experimentais.
+
+Enquanto houver revisão ou avaliação inconclusiva, essa ausência será explicitada. Uma taxa calculada somente sobre decisões conhecidas será identificada como parcial, sem substituir a taxa principal. Resultados pendentes não serão classificados como reprovação nem como aprovação.
 
 A cobertura focal usará mapeamento de linhas e ramificações validado no piloto \cite{coverageBranch}. O mapeamento excluirá definições e corpos de funções aninhadas que não pertençam ao alvo; mera importação do módulo não contará como execução de seu corpo. Funções sem ramificações terão resultado não aplicável nessa dimensão; suítes reprovadas terão cobertura principal não aplicável. A porcentagem do arquivo inteiro e medições parciais de suítes reprovadas não substituirão essa métrica. Cobertura não prova efetividade \cite{inozemtseva2014}.
 
@@ -107,13 +114,21 @@ A avaliação executará uma alteração por vez. Uma suíte aprovada detectará
 Serão apresentados defeitos detectados, total elegível e completude da medição, junto da taxa de aprovação. Por defeito, também se registrará quantas gerações observáveis produziram suíte aprovada capaz de detectá-lo, incluindo saídas inválidas no denominador. Falhas de infraestrutura na avaliação desse defeito serão informadas à parte e excluídas dessa proporção. Assim, a análise condicionada à aprovação não esconderá as tentativas inutilizáveis. Essa avaliação limitada não representa todos os defeitos reais \cite{just2014}.
 
 \section{Recursos e comparação dos resultados}
-O registro separará o tempo de pré-processamento (preparação do repositório, análise e montagem do contexto), o tempo de geração (início da sessão até entrega ou encerramento) e o tempo de avaliação (preparação do executor e execução das verificações). As durações serão medidas em segundos por relógio monotônico. Preparação compartilhada por projeto será registrada uma vez; construção de pacotes e reaproveitamento serão identificados por alvo e estratégia. Custos de implementação e preparação humana serão registrados em horas, separadamente da latência automatizada.
+\label{sec:recursos-analise}
+Os registros do ContextLab distinguem três intervalos automatizados, medidos em segundos por relógio monotônico:
+\begin{itemize}
+ \item \textbf{Preparação:} leitura dos materiais, aplicação das regras e construção do contexto de uma tentativa.
+ \item \textbf{Geração:} verificação do cliente, preparação da sessão e execução do adaptador até sua conclusão ou interrupção; inclui o tempo de interação com o agente.
+ \item \textbf{Avaliação:} preparação da submissão preservada e execução das verificações pelo avaliador, incluindo defeitos quando aplicáveis.
+\end{itemize}
 
-Serão conservados \textit{tokens} de entrada e de saída de todas as chamadas da trajetória, além de \textit{tokens} em cache e de raciocínio quando expostos, sem dupla contagem de categorias já incluídas nos totais. A origem e a semântica da telemetria serão registradas por provedor. Medição indisponível será ausente, com motivo; caracteres não substituirão \textit{tokens} reais.
+A avaliação inicial e as reavaliações solicitadas durante a revisão possuem registros próprios. A análise somará os intervalos pertinentes para apresentar o esforço automatizado total e identificará o número de reavaliações. Instalação, construção da imagem e validações compartilhadas serão contabilizadas separadamente. O trabalho humano de preparação e revisão será registrado em horas, sem confundi-lo com a duração medida pelo programa.
 
-O custo monetário terá moeda, modelo, data e fonte da tarifa, modalidade de cobrança e origem do valor. Quando houver cobrança por uso, o custo será obtido do provedor ou estimado pela soma dos \textit{tokens} de cada categoria multiplicados por sua tarifa, com a unidade de cobrança indicada. A estimativa será identificada como tal e incluirá chamadas intermediárias. Despesa de assinatura será registrada separadamente; sem cobrança marginal observável, o custo por trajetória será indisponível, não zero. Um cenário com preços de API poderá ser apresentado somente como estimativa hipotética, sem confundi-lo com a despesa efetiva.
+Serão utilizados os totais de \textit{tokens} de entrada e saída informados para a sessão, incluindo interações intermediárias quando abrangidas pela telemetria. Categorias de cache e raciocínio serão preservadas quando expostas, sem somá-las novamente a totais que já as incluam. A análise registrará origem e significado dos campos e eventuais limitações de abrangência. Medição indisponível será ausente, com motivo; caracteres não substituirão \textit{tokens} reais.
 
-O relatório mostrará custo e tempo totais por estratégia e custo por suíte aprovada (custo das gerações observáveis dividido pelo número de aprovações), quando houver dados completos e ao menos uma aprovação. Com nenhuma aprovação, a razão será indefinida. Custos compartilhados terão regra explícita de rateio e número de reutilizações, permitindo comparar a geração isolada com o esforço total de preparar e usar contexto.
+O pesquisador apurará o custo monetário a partir dos registros de uso e das condições de cobrança. Cada valor terá moeda, modelo, data e fonte da tarifa, modalidade de cobrança e origem. Quando houver cobrança por uso, será obtido do provedor ou estimado pela multiplicação dos \textit{tokens} de cada categoria pela tarifa correspondente. A estimativa indicará sua abrangência, incluindo chamadas intermediárias quando mensuradas. Assinaturas serão registradas separadamente; sem cobrança marginal observável, o custo por trajetória será indisponível, não zero. Preços de API poderão fundamentar um cenário hipotético, identificado separadamente da despesa efetiva.
+
+A análise apresentará custo e tempo totais por estratégia e custo por suíte aprovada: custo das gerações observáveis dividido pelo número de aprovações, quando houver dados completos e ao menos uma aprovação. Com nenhuma aprovação, a razão será indefinida. Custos compartilhados terão regra explícita de rateio, permitindo distinguir o consumo da geração do esforço total de preparar e avaliar as entregas.
 
 Os contrastes principais serão L--A e R--A, com o Codex nas mesmas funções; R--L examinará o acréscimo de dependências diretas. A análise descritiva mostrará taxas, diferenças por função e dispersão das repetições. Qualidade condicionada à aprovação informará denominadores e funções comparáveis em ambos os lados. Resultados serão separados por projeto; uma síntese dará peso igual às funções.
 

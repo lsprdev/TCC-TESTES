@@ -2,14 +2,16 @@
 \chapter{Introdução}
 \label{cap:introducao}
 \section{Tema e delimitação}
-O tema deste trabalho é a seleção de contexto para a geração de testes unitários por agentes de programação. Para testar uma função, o agente precisa compreender como chamá-la, preparar suas entradas e verificar seu resultado. Parte dessas informações pode estar em outros arquivos. Trabalhos de geração de testes empregam dependências, exemplos e \textit{feedback} de execução, mas combinam esses componentes de maneiras diferentes \cite{chen2024chatunitest,pizzorno2025}. Seus resultados não estabelecem qual seleção convém ao cenário deste projeto.
+O tema deste trabalho é a seleção de contexto para a geração de testes unitários por agentes de programação. Para testar uma função, o agente precisa compreender como chamá-la, preparar entradas e verificar resultados. Parte dessas informações pode estar em outros arquivos. Trabalhos de geração de testes empregam dependências, exemplos e retorno de execução, combinando esses componentes de maneiras diferentes \cite{chen2024chatunitest,pizzorno2025}.
 
-O recorte compara três estratégias de obtenção/disponibilização de contexto. Na estratégia local, o agente recebe o arquivo da função e as declarações de tipos necessárias à assinatura. Na estratégia de contexto recuperado, o agente recebe esse mesmo material e as definições do próprio projeto que a função usa diretamente. Na estratégia de contexto autônomo, o agente escolhe o que ler em uma cópia do repositório com código de produção e documentação permitidos, da qual foram retirados os testes existentes e o material reservado à avaliação (Seção~\ref{sec:preparacao-repositorio}). As regras de preparação do repositório, composição dos pacotes e recuperação estão no Capítulo~\ref{cap:artefato}. No restante deste trabalho, essas estratégias são denominadas local (L), recuperado (R) e autônomo (A). Serão usados quatro projetos Python, três funções por projeto e um agente, o Codex. O agente receberá as mesmas doze funções, nas três estratégias de contexto, com três repetições em sessões novas e modelo e configuração fixados, totalizando 108 tentativas de geração (cada tentativa pode produzir vários casos de teste; esse número não representa a quantidade de asserções nem de testes coletados).
+O estudo compara três estratégias. Em local (L), o agente recebe o arquivo da função e os tipos necessários à assinatura. Em recuperado (R), recebe também definições do projeto usadas diretamente pela função. Em autônomo (A), escolhe o que consultar em uma visão preparada do repositório, com código de produção e documentação permitidos. A preparação exclui testes existentes e materiais reservados à avaliação, conforme o Capítulo~\ref{cap:artefato}.
 
-A pesquisa se restringe à primeira entrega, sem retorno de erros para reparo. O agente poderá ler e pesquisar o material permitido e devolver os testes, já a execução ocorrerá posteriormente em ambiente separado. A estratégia autônoma oferece liberdade de seleção do contexto sob os mesmos controles de geração, pois não reproduz todas as funcionalidades de uma sessão cotidiana de desenvolvimento.
+O recorte compreende quatro projetos Python, três funções por projeto, um agente (Codex) e três repetições por estratégia, totalizando 108 tentativas de geração. A função selecionada é denominada \textit{alvo}. O Codex receberá os mesmos doze alvos em sessões novas, com modelo e configuração fixados. Uma tentativa pode produzir vários casos de teste; as 108 tentativas não representam a quantidade de casos ou asserções.
+
+A pesquisa considera a primeira submissão, sem retorno de erros para reparo. Durante a geração, o agente poderá ler e pesquisar materiais permitidos; a execução dos testes ocorrerá depois, em ambiente separado. A autonomia em A refere-se à escolha do contexto sob esses controles.
 
 \section{Problema de pesquisa}
-Preparar contexto exige regras, implementação e processamento. Deixar o agente procurar informações também tem custo e pode produzir escolhas inadequadas. O problema não é pressupor que mais contexto sempre melhora o resultado, mas verificar se a preparação oferece vantagem mensurável frente à seleção pelo próprio agente.
+Preparar contexto exige regras e processamento. Permitir que o agente procure informações também consome recursos e pode produzir escolhas inadequadas. O problema é verificar se o contexto preparado oferece vantagem mensurável frente à seleção pelo próprio agente.
 
 \begin{quote}
 \textbf{Em quatro bases Python, como o contexto preparado, local ou ampliado por dependências diretas, se compara à exploração autônoma do repositório pelo Codex na geração de testes executáveis, na detecção de defeitos selecionados e no esforço de geração?}
@@ -18,13 +20,13 @@ Preparar contexto exige regras, implementação e processamento. Deixar o agente
 Serão respondidas duas perguntas operacionais:
 \begin{enumerate}[label=\textbf{QP\arabic*.}]
 \item Como as estratégias diferem quanto à execução e aprovação dos testes, à cobertura da função e à detecção de defeitos previamente definidos?
-\item Como diferem quanto aos tempos de preparação e geração, aos \textit{tokens} de entrada e saída e ao custo monetário, distinguindo medição, estimativa e indisponibilidade?
+\item Como diferem quanto aos tempos de preparação, geração e avaliação, aos \textit{tokens} de entrada e saída e ao custo monetário, distinguindo medição, estimativa e indisponibilidade?
 \end{enumerate}
 
 \section{Justificativa}
-Gerar um arquivo de teste não assegura que ele importe o projeto, execute nem verifique o comportamento pretendido. Estabelecer resultados esperados envolve o problema do oráculo \cite{barr2015}. Além disso, cobertura não equivale à capacidade de revelar defeitos \cite{inozemtseva2014}. Por isso, o estudo separa a viabilidade de execução da utilidade dos testes que passam na implementação de referência.
+Gerar um arquivo de teste não assegura que ele execute nem verifique o comportamento pretendido. Definir resultados esperados envolve o problema do oráculo \cite{barr2015}; cobertura, por sua vez, não equivale à capacidade de revelar defeitos \cite{inozemtseva2014}. Por isso, o estudo distingue execução, aprovação e utilidade observável dos testes.
 
-A comparação usará os mesmos alvos em todas as estratégias. Se cada estratégia fosse aplicada a funções diferentes, a dificuldade dos alvos poderia ser confundida com o efeito do contexto. O uso de um único agente concentra a avaliação nas estratégias; a extensão a outros agentes será tratada como trabalho futuro. A contribuição pretendida é um instrumento auditável de preparação e avaliação, acompanhado de evidências exploratórias. Não se reivindica um novo algoritmo geral de recuperação nem a escolha universal do melhor agente.
+Comparar as estratégias nas mesmas funções reduz a influência de diferenças entre alvos. Um único agente concentra a avaliação na seleção do contexto. A contribuição reúne o ContextLab, instrumento que preserva os materiais e registros de cada tentativa, e a avaliação experimental de qualidade e esforço. As conclusões terão alcance exploratório; outros agentes são tratados como trabalho futuro.
 
 \section{Objetivos}
 \subsection{Objetivo geral}
@@ -32,8 +34,8 @@ Desenvolver e avaliar um artefato do tipo instanciação que compare contexto pr
 
 \subsection{Objetivos específicos}
 \begin{itemize}
-\item Implementar as três estratégias de contexto com materiais permitidos e critérios de seleção explícitos;
-\item Automatizar sessões independentes do Codex e a avaliação posterior dos testes;
-\item Registrar falhas, aprovação, cobertura focal, detecção de defeitos selecionados, parâmetros de pré-processamento, tempos, \textit{tokens} de entrada/saída e custo monetário; e
-\item Comparar os resultados por função e documentar os limites de aplicação do artefato.
+\item Implementar L, R e A com materiais permitidos e critérios explícitos de seleção;
+\item Automatizar sessões independentes do Codex e a avaliação posterior das entregas;
+\item Registrar aprovação, cobertura focal, detecção de defeitos, parâmetros, tempos, consumo de \textit{tokens} e dados para análise de custo monetário;
+\item Comparar resultados por função e delimitar o alcance das conclusões.
 \end{itemize}

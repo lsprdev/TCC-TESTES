@@ -2,7 +2,7 @@
 \chapter{Trabalhos relacionados}
 \label{cap:relacionados}
 
-Este capítulo compara seis trabalhos próximos da proposta. Eles foram selecionados por investigarem contexto para geração de testes, consulta de informações do projeto ou avaliação em código com dependências. A revisão é direcionada, não sistemática. Para cada estudo, apresentam-se sua abordagem, a relação com este TCC e a diferença de recorte. Os resultados publicados não são tratados como resultados esperados do Codex neste experimento.
+Este capítulo compara seis trabalhos sobre contexto para geração de testes, consulta de informações do projeto ou avaliação em código com dependências. A revisão é direcionada, não sistemática. Para cada estudo, apresentam-se abordagem, relação com este TCC e diferença de recorte. Seus resultados não são tratados como resultados esperados do Codex neste experimento.
 
 \section{Estudos selecionados}
 
@@ -16,7 +16,7 @@ Este capítulo compara seis trabalhos próximos da proposta. Eles foram selecion
 \subsection{ChatUniTest}
 \textbf{O que faz.} \citeonline{chen2024chatunitest} propõem um \textit{framework} para testes Java que seleciona contexto focal e informações de dependências dentro de um orçamento de \textit{tokens}. O processo inclui validação e reparo.
 
-\textbf{Relação com este TCC.} Sustenta a escolha de dependências como critério de recuperação: R acrescentará definições diretamente relacionadas ao alvo.
+\textbf{Relação com este TCC.} Fundamenta o uso de dependências como critério de recuperação; em R, o ContextLab acrescenta definições diretamente relacionadas ao alvo.
 
 \textbf{Diferença de recorte.} R é uma adaptação restrita em Python, comparada a L e A. Não reproduz o \textit{framework} completo nem seus reparos. O artigo não determina os limites numéricos deste experimento.
 
@@ -32,7 +32,7 @@ Este capítulo compara seis trabalhos próximos da proposta. Eles foram selecion
 
 \textbf{Relação com este TCC.} É um antecedente direto da consulta de informações sob demanda, próxima da autonomia de seleção investigada em A.
 
-\textbf{Diferença de recorte.} O CoverUp usa execução e diálogos iterativos para melhorar os testes. Aqui, L, R e A serão comparadas sem esse \textit{feedback}. O estudo não reivindica ter inventado a obtenção de contexto pelo modelo.
+\textbf{Diferença de recorte.} O CoverUp usa execução e diálogos iterativos para melhorar os testes. Aqui, L, R e A serão comparadas sem esse \textit{feedback}.
 
 \subsection{MultiFileTest}
 \textbf{O que faz.} \citeonline{wang2026multifiletest} apresentam um \textit{benchmark} de projetos com múltiplos arquivos em Python, Java e JavaScript, analisando geração de testes, erros e mecanismos de correção.
@@ -46,7 +46,7 @@ Este capítulo compara seis trabalhos próximos da proposta. Eles foram selecion
 
 \textbf{Relação com este TCC.} É um antecedente próximo da preparação de dependências para obter testes utilizáveis.
 
-\textbf{Diferença de recorte.} O artefato proposto não constrói esqueletos nem repara saídas. Compara L/R/A em Python; as ablações do CATGen não equivalem a essa comparação. Mantém-se a identificação da versão consultada como \textit{preprint}.
+\textbf{Diferença de recorte.} O ContextLab compara L/R/A em Python, sem construção de esqueletos ou reparo das entregas. As ablações do CATGen não equivalem a essa comparação. A fonte consultada é um \textit{preprint}.
 
 \section{Síntese comparativa}
 O Quadro~\ref{qua:relacionados} resume as relações. As diferenças indicam delimitações de protocolo; não são uma classificação de superioridade das ferramentas.
@@ -71,6 +71,6 @@ CATGen & Preparação estruturada para testes utilizáveis. & Sem esqueletos ou 
 \end{quadro}
 
 \section{Posicionamento da contribuição}
-Os trabalhos examinados mostram que preparar contexto e permitir consultas pelo modelo já são estratégias estudadas. O TCC não propõe essas ideias como inéditas. Sua contribuição pretendida é construir um instrumento auditável e comparar três estratégias de contexto operacionais nos mesmos alvos: contexto local, contexto ampliado por dependências diretas e seleção autônoma em uma cópia do repositório contendo apenas código de produção e documentação permitidos no experimento.
+Preparar contexto e permitir consultas pelo modelo são estratégias presentes nos estudos examinados. A contribuição deste TCC é o ContextLab e a avaliação de três formas de seleção nos mesmos alvos, com materiais permitidos, geração e avaliação separadas e critérios comuns de qualidade e esforço.
 
-A comparação manterá geração e avaliação separadas, considerando executabilidade, aprovação, cobertura, detecção de defeitos selecionados e esforço. Isso permite investigar a pergunta específica sobre o benefício da preparação no recorte adotado. Não permite concluir que nenhum trabalho anterior fez comparações semelhantes nem estabelecer uma política universalmente superior. Essa delimitação evita ampliar o escopo para reproduzir integralmente os seis sistemas e estudos.
+A comparação investigará o benefício da preparação no recorte definido. Seu objetivo é produzir evidências exploratórias verificáveis, sem pressupor uma política universalmente superior nem reproduzir integralmente os sistemas relacionados.

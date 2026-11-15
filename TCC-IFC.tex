@@ -4,6 +4,8 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,indentfirst,graphicx,xcolor}
+% Preserva os dois hífens das opções da CLI também no texto e nos quadros.
+\DisableLigatures{encoding=T1,family=lmtt}
 \usepackage{booktabs,longtable,array,tabularx}
 \usepackage{amsmath,amssymb,enumitem,listings,xurl,etoolbox,float,needspace}
 \usepackage[alf]{abntex2cite}
@@ -29,16 +31,19 @@
 \input{texto/definicoes}
 \instituicao{Instituto Federal Catarinense -- IFC\par Campus Araquari\par Bacharelado em Sistemas de Informação}
 \tipotrabalho{Projeto de Trabalho de Conclusão de Curso}
-\preambulo{Projeto de Trabalho de Conclusão de Curso apresentado ao Bacharelado em Sistemas de Informação do Instituto Federal Catarinense, Campus Araquari. Proposta de desenvolvimento e avaliação experimental de um artefato, segundo \textit{Design Science Research}.}
+\preambulo{Projeto de Trabalho de Conclusão de Curso apresentado ao Bacharelado em Sistemas de Informação do Instituto Federal Catarinense, Campus Araquari. Desenvolvimento de um artefato e protocolo de avaliação experimental, segundo \textit{Design Science Research}.}
 \hypersetup{pdftitle={Seleção de contexto na geração de testes unitários por agentes de programação: uma avaliação experimental},
  pdfauthor={Gabriel Lopes Pereira},pdfsubject={Projeto de TCC e protocolo experimental com DSR},
  hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=institucional,bookmarksdepth=3}
 \setlength{\parindent}{1.3cm}
 \setlength{\parskip}{0.08cm}
-\settocdepth{section}
-\maxtocdepth{section}
+\setsecnumformat{\csname the#1\endcsname\hspace{1em}}
+\settocdepth{subsection}
+\maxtocdepth{subsection}
 \renewcommand{\cftsectionfont}{\normalfont}
 \renewcommand{\cftsectionpagefont}{\normalfont}
+\renewcommand{\cftsubsectionfont}{\normalfont}
+\renewcommand{\cftsubsectionpagefont}{\normalfont}
 \AtBeginEnvironment{longtable}{\small\SingleSpacing}
 \renewcommand{\arraystretch}{1.12}
 \setlength{\emergencystretch}{3em}
@@ -54,7 +59,9 @@
  \item[API] Interface de Programação de Aplicações
  \item[AST] Árvore de Sintaxe Abstrata
  \item[CLI] Interface de Linha de Comando
+ \item[CSV] \textit{Comma-Separated Values}
  \item[DSR] \textit{Design Science Research}
+ \item[HTTP] \textit{Hypertext Transfer Protocol}
  \item[IFC] Instituto Federal Catarinense
  \item[JSON] JavaScript Object Notation
  \item[JSONL] JSON Lines
@@ -64,13 +71,15 @@
  \item[TCC] Trabalho de Conclusão de Curso
 \end{siglas}
 \pdfbookmark[0]{\contentsname}{toc}
-{\SingleSpacing\setlength{\cftbeforechapterskip}{0.25em}\tableofcontents*}
+{\SingleSpacing\setlength{\cftbeforechapterskip}{0.6em}\tableofcontents*}
 \cleardoublepage
 \textual
 \input{texto/capitulos/introducao}
 \input{texto/capitulos/referencial}
 \input{texto/capitulos/trabalhos_relacionados}
 \input{texto/capitulos/metodologia}
+% Mantém os capítulos completos em duas páginas equilibradas do sumário.
+\addtocontents{toc}{\protect\newpage}
 \input{texto/capitulos/artefato}
 \input{texto/capitulos/experimentos}
 \input{texto/capitulos/planejamento}

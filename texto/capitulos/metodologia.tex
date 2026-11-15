@@ -2,18 +2,16 @@
 \chapter{Metodologia}
 \label{cap:metodologia}
 \section{Design Science Research}
-O trabalho adota \textit{Design Science Research} (DSR), pois propõe construir e avaliar um artefato para um problema de Sistemas de Informação \cite{hevner2004}. O processo de Peffers et al. organiza a identificação do problema, objetivos, desenvolvimento, demonstração, avaliação e comunicação \cite{peffers2007}. Aqui, a demonstração verificará o funcionamento do instrumento; a avaliação investigará os resultados das estratégias. A existência de um programa, isoladamente, não comprova sua utilidade.
+O trabalho adota \textit{Design Science Research} (DSR), que orienta a construção e a avaliação de artefatos para problemas de Sistemas de Informação \cite{hevner2004}. O processo de Peffers et al. organiza identificação do problema, objetivos, desenvolvimento, demonstração, avaliação e comunicação \cite{peffers2007}. Neste estudo, os exemplos autorais demonstram o funcionamento do ContextLab; a avaliação experimental investigará os resultados das estratégias nos projetos selecionados.
 
 A distinção entre avaliação para aperfeiçoar o artefato e avaliação de seus resultados também orienta o piloto e a coleta principal. O estudo será conduzido em ambiente controlado; não constitui uma implantação organizacional nem permite inferir benefícios nesse ambiente \cite{venable2016}.
-
-
 
 \subsection{Tipo de artefato e avaliação}
 March e Smith distinguem quatro produtos da pesquisa em \textit{Design Science}: construtos, modelos, métodos e instanciações \cite{march1995}. Hevner et al. retomam essa distinção \cite{hevner2004}. O construto é o vocabulário com que o problema e a solução são enunciados. O modelo é uma representação que relaciona esses conceitos. O método é um conjunto de passos ou práticas para realizar uma tarefa. A instanciação é um sistema implementado, ou um protótipo, que realiza esses elementos num ambiente determinado.
 
-O artefato deste trabalho será uma \textbf{instanciação}: o programa executável que operacionaliza as estratégias de contexto, o controle de acesso e o protocolo de avaliação em Python. As definições usadas no texto e o protocolo escrito documentam esse programa. Eles não são apresentados como vocabulário geral da área, como modelo conceitual de seleção de contexto nem como método reutilizável fora deste experimento. A implementação permite examinar a viabilidade dos mecanismos propostos; sua existência não dispensa a avaliação de funcionamento e utilidade.
+O artefato deste trabalho é uma \textbf{instanciação}: o ContextLab, programa executável que operacionaliza as estratégias de contexto, o controle de acesso e a avaliação em Python. As definições e os procedimentos apresentados documentam esse instrumento e delimitam sua aplicação. A existência da implementação não dispensa a avaliação de seu funcionamento e utilidade.
 
-O autor realizará a validação técnica no piloto: reconstrução dos pacotes e conferência de hashes, tentativas de acesso a arquivos proibidos, separação do avaliador, integridade da produção e recálculo das métricas a partir dos registros. Os critérios, evidências e divergências serão apresentados ao orientador para revisão metodológica antes da coleta.
+O autor realizará a validação técnica no piloto: reconstrução dos pacotes, conferência de integridade, tentativas de acesso a arquivos proibidos, separação do avaliador e recálculo das métricas. A integridade será conferida por hashes, identificadores calculados a partir do conteúdo para detectar alterações. Os critérios, evidências e divergências serão apresentados ao orientador para revisão metodológica antes da coleta.
 
 A avaliação experimental será executada pelo autor nos projetos selecionados, com revisão da interpretação e dos casos duvidosos junto ao orientador. O Codex é o sistema avaliado, não um participante humano. A utilidade será examinada pela capacidade de produzir comparações auditáveis de qualidade e esforço; não depende de uma estratégia vencer as demais. Piloto formativo e avaliação final em laboratório complementam as etapas de DSR.
 
@@ -21,9 +19,9 @@ A avaliação experimental será executada pelo autor nos projetos selecionados,
 A avaliação da instanciação adotará um experimento controlado, complementando a DSR com as orientações de \citeonline{kitchenham2002} para planejamento, coleta e análise de estudos empíricos. O relato explicitará objetivos, contexto experimental, tratamentos, execução, desvios, resultados e ameaças à validade, em consonância com \citeonline{jedlitschka2005}. As regras operacionais e os tamanhos da matriz são escolhas deste estudo, não prescrições numéricas dessas referências.
 
 \section{Desenho e unidade de comparação}
-Como antecipado na Introdução, comparam-se as estratégias local (L), recuperado (R) e autônomo (A). O Capítulo~\ref{cap:artefato} especifica a composição de cada uma. O fator principal é essa estratégia de obtenção/disponibilização de contexto. Será usado apenas o Codex, com versão do cliente, identificador do modelo, ferramentas e parâmetros disponíveis fixados e registrados. O agente será uma configuração controlada, e não um fator de comparação. Os contrastes entre estratégias serão calculados nas mesmas funções e permitirão conclusões sobre essa configuração; sua extensão a outros agentes ficará para trabalhos futuros.
+O fator experimental é a estratégia de seleção de contexto: local (L), recuperado (R) ou autônomo (A). O Capítulo~\ref{cap:artefato} especifica a composição de cada uma. Será usado apenas o Codex, com versão do cliente, identificador do modelo, ferramentas e parâmetros disponíveis fixados e registrados. O agente será uma configuração controlada. Os contrastes serão calculados nas mesmas funções e permitirão conclusões sobre essa configuração; a extensão a outros agentes é tratada como trabalho futuro.
 
-Antes das gerações, será preparada uma cópia do repositório com os materiais permitidos. Serão excluídos testes existentes, resultados anteriores, materiais reservados à avaliação, instruções locais para agentes e credenciais, conforme a Seção~\ref{sec:preparacao-repositorio}. Essa preparação será comum às três estratégias, para evitar acesso antecipado ao material de avaliação. Em A, o Codex continuará responsável por escolher quais arquivos e trechos consultar dentro dessa cópia.
+Antes das gerações, será preparada uma visão do repositório com os materiais permitidos, conforme a Seção~\ref{sec:preparacao-repositorio}. Testes existentes, resultados anteriores, materiais reservados à avaliação, instruções locais para agentes e credenciais ficarão fora dessa visão. A preparação será comum às três estratégias. Em A, o Codex escolherá quais arquivos e trechos consultar entre os conteúdos disponíveis.
 
 Uma tentativa é identificada por projeto, função, agente, estratégia e repetição. A mesma função, na mesma revisão, será usada pelo Codex em todas as estratégias. As repetições serão novas sessões, sem acesso aos testes anteriormente gerados. Cada combinação de função e repetição formará um bloco com as três estratégias. A ordem dos blocos e a ordem das estratégias dentro de cada bloco serão sorteadas, com semente e ordem persistidas, para distribuir efeitos de ordem e variações do serviço. Configuração de avaliação, revisão do projeto, enunciado e limites externos serão comuns.
 
@@ -44,13 +42,13 @@ Repetições & 3 & Sessões novas por combinação. \\
 \fonte{Planejamento deste estudo.}
 \end{table}
 
-O total é $4\times3\times1\times3\times3=108$ gerações: 9 por função, 27 por projeto e 36 por estratégia. Cada geração corresponde a uma tentativa com entrega única, que pode conter vários casos de teste. Três funções por projeto e três repetições são escolhas de viabilidade, sem cálculo de poder estatístico. A amostra limita a generalização.
+O total é $4\times3\times1\times3\times3=108$ tentativas: 9 por função, 27 por projeto e 36 por estratégia. Será considerada no máximo uma submissão por tentativa, que pode conter vários casos de teste. Três funções por projeto e três repetições são escolhas de viabilidade, sem cálculo de poder estatístico. A amostra limita a generalização.
 
 \section{Seleção dos projetos e funções}
 \label{sec:selecao-projetos}
 A seleção intencional adota como critérios projetos Python públicos, licença compatível, revisão fixada e instalação reproduzível. Para as funções, os critérios são execução local sem serviços externos obrigatórios, comportamento verificável e possibilidade de avaliação por testes unitários. A preparação experimental inclui a verificação da instalação e a execução dos testes de referência no avaliador.
 
-A amostra é composta pelas aplicações Fava e wger e pelas bibliotecas python-dotenv e python-stdnum, apresentadas na Tabela~\ref{tab:projetos-previstos}. A composição inclui regras de domínio de aplicações, como orçamento e composição de refeições, além de leitura de configuração e validação de identificadores. Essa decisão amplia a variedade dos casos examinados, sem constituir amostragem representativa ou comparação causal entre aplicações e bibliotecas. O fator experimental é a estratégia de contexto L/R/A.
+A amostra é composta pelas aplicações Fava e wger e pelas bibliotecas python-dotenv e python-stdnum, apresentadas na Tabela~\ref{tab:projetos-previstos}. A composição inclui regras de orçamento e composição de refeições, além de leitura de configuração e validação de identificadores. Os alvos das aplicações são funções internas: a coleta não abrange rotas HTTP nem o funcionamento completo desses sistemas. Essa decisão diversifica os casos sem constituir amostragem representativa ou comparação causal entre aplicações e bibliotecas.
 
 \begin{table}[htbp]
 \centering\small
@@ -112,7 +110,7 @@ Arquivo e alvo & Comportamento de interesse \\
 \nolinkurl{wger/nutrition/helpers.py}\newline
 \nolinkurl{NutritionalValues.__add__}
 & Combina valores nutricionais, com tratamento de campos opcionais. \\
-\midrule
+\pagebreak
 \multicolumn{2}{l}{\textbf{python-dotenv}}\\*
 \nolinkurl{src/dotenv/parser.py}\newline
 \nolinkurl{parse_value}
@@ -144,9 +142,11 @@ A preparação experimental abrange importações, construção dos objetos e ex
 Casos usados para ajustar o protocolo no piloto ficarão fora das doze funções principais. A seleção intencional não permite estimar o comportamento médio de todos os projetos Python. Substituições e seus motivos serão registradas antes da matriz principal.
 
 \section{Piloto e congelamento do protocolo}
-O piloto verificará o fluxo completo com o Codex e as três estratégias de contexto, usando casos externos à matriz principal. Seu tamanho será definido para cobrir essas combinações técnicas e resolver bloqueios, sem ser agregado às 108 tentativas. Deverá demonstrar restrição de acesso e ferramentas, geração do arquivo, avaliação no código completo, extração das métricas e registro de uma execução malsucedida.
+O piloto verificará o fluxo completo com o Codex e as três estratégias, usando alvos externos à matriz principal. Os critérios de conclusão compreenderão restrição de acesso e ferramentas, preservação da entrega, avaliação no código completo, extração das métricas e registro de uma execução malsucedida. Seu tamanho será determinado pelo atendimento desses critérios; suas gerações não integrarão as 108 tentativas.
 
-Antes da coleta serão congelados projetos e revisões, funções, versão do Codex e identificador do modelo, \textit{prompt}, ferramentas, limites de contexto e tempo, inventário de defeitos e tratamento de incidentes. O tempo medido no piloto fundamentará a estimativa de duração das 108 gerações e suas avaliações.
+Em paralelo, a preparação dos projetos selecionados verificará instalação, importações e execução das referências e das testemunhas dos defeitos no avaliador. Essa validação não envolve pedir ao Codex testes para os alvos principais durante a calibração.
+
+Antes da coleta serão congelados projetos e revisões, funções, versão do Codex e identificador do modelo, \textit{prompt}, ferramentas, limites de contexto e tempo, inventário de defeitos e tratamento de incidentes. Equipamento, concorrência e orçamento serão registrados. A duração observada no piloto fundamentará a estimativa da coleta, incluindo preparação, avaliação e falhas externas; não se presumirá redução proporcional do tempo pelo paralelismo.
 
 \section{Critérios de aceitação do artefato}
 O artefato deverá reproduzir L e R a partir do mesmo manifesto, registrar a seleção, impedir leitura de materiais excluídos, separar geração de avaliação e conservar falhas como resultados. Também deverá identificar versões e produzir registros relacionáveis por tentativa.
