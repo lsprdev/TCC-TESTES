@@ -63,7 +63,7 @@ A amostra é composta pelas aplicações Fava e wger e pelas bibliotecas python-
 \toprule
 Projeto & Versão & Categoria & Domínio e justificativa \\
 \midrule
-Fava & 1.30.16 & Aplicação & Interface web para registros contábeis do Beancount; regras de orçamento e agregação monetária \cite{fava2026}. \\
+Fava & 1.30.16 & Aplicação & Interface web para registros contábeis do Beancount; regras de orçamento e organização de lançamentos por conta \cite{fava2026}. \\
 wger & 2.7 & Aplicação & Gestão de treinos e alimentação; consistência de ingredientes e cálculo de refeições \cite{wger2026}. \\
 python-dotenv & 1.2.4 & Biblioteca & Leitura de configuração e resolução de variáveis, com precedência entre valores \cite{pythonDotenv2026}. \\
 python-stdnum & 2.2 & Biblioteca & Validação de identificadores e composição de regras de formato e dígitos verificadores \cite{pythonStdnum2026}. \\
@@ -98,12 +98,12 @@ Arquivo e alvo & Comportamento de interesse \\
 \nolinkurl{src/fava/core/budgets.py}\newline
 \nolinkurl{calculate_budget}
 & Calcula o orçamento de uma conta em um intervalo de datas, separando os valores por moeda. \\*
-\nolinkurl{src/fava/core/budgets.py}\newline
-\nolinkurl{calculate_budget_children}
-& Agrega orçamentos da conta e das contas selecionadas pelo prefixo do nome, delegando o cálculo individual. \\*
-\nolinkurl{src/fava/core/inventory.py}\newline
-\nolinkurl{CounterInventory.reduce}
-& Aplica um redutor às posições contábeis e agrega os valores resultantes por moeda. \\
+\nolinkurl{src/fava/core/group_entries.py}\newline
+\nolinkurl{group_entries_by_account}
+& Agrupa os registros do livro contábil pelas contas a que se referem, conforme o tipo de cada registro. \\*
+\nolinkurl{src/fava/core/file.py}\newline
+\nolinkurl{find_insert_position}
+& Determina o arquivo e a linha em que um novo registro deve ser inserido, conforme suas contas, sua data e as opções configuradas. \\
 \midrule
 \multicolumn{2}{l}{\textbf{wger}}\\*
 \nolinkurl{wger/nutrition/dataclasses.py}\newline
@@ -140,7 +140,7 @@ Arquivo e alvo & Comportamento de interesse \\
 \end{longtable}
 \endgroup
 
-A estratégia R só se diferencia de L quando o alvo usa definições localizadas em outros arquivos do projeto. Por isso, a lista inclui funções com chamadas a outros módulos locais, ao lado de funções cuja lógica está concentrada no arquivo focal. Entre as conexões identificadas estão o tratamento de datas no Fava, as constantes de consistência no wger, a chamada de \texttt{resolve\_variables} a \texttt{parse\_variables} no python-dotenv e a delegação para outros validadores no python-stdnum.
+A estratégia R só se diferencia de L quando o alvo usa definições localizadas em outros arquivos do projeto. Por isso, a lista inclui funções com chamadas a outros módulos locais, ao lado de funções cuja lógica está concentrada no arquivo focal. Entre as conexões identificadas estão o tratamento de datas e a identificação das contas de um registro no Fava, as constantes de consistência no wger, a chamada de \texttt{resolve\_variables} a \texttt{parse\_variables} no python-dotenv e a delegação para outros validadores no python-stdnum.
 
 A diferença entre os dois pacotes será verificada em cada alvo, e não presumida a partir dessas chamadas. Uma definição que já esteja no arquivo focal pertence a L e não é repetida em R, e uma chamada cuja origem não possa ser determinada pela análise estática não acrescenta conteúdo. O manifesto registrará, para cada função, o tamanho do arquivo, as dependências reconhecidas e o conteúdo que R acrescenta a L. Os alvos em que os dois pacotes coincidirem serão identificados na análise, e o contraste entre R e L será apresentado também de forma restrita aos alvos com diferença efetiva. Não se escolherão funções pelo desempenho observado do Codex.
 

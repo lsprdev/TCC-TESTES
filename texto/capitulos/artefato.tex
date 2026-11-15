@@ -131,7 +131,7 @@ A visão preparada é usada apenas para consulta durante a geração. O avaliado
 O registro de preparação informa quais candidatos foram incluídos ou excluídos e por quê. L e R são derivados desses conteúdos, evitando reintroduzir exemplos removidos. A preparação controla o acesso durante o experimento; ela não elimina conhecimento adquirido pelo modelo antes da execução.
 
 \section{Estratégias de seleção de contexto}
-Todas as estratégias recebem um enunciado comum com alvo, caminho de importação, versões de execução, formato da entrega e restrições. O enunciado não fornece os resultados esperados dos casos. O Quadro~\ref{qua:estrategias-contexto} distingue o material disponível e quem decide sua seleção.
+Todas as estratégias recebem um enunciado comum com alvo, caminho de importação, versões de execução, formato da entrega e restrições. O enunciado informa também os limites de conteúdo e de consultas da sessão, descritos na Seção~\ref{sec:limites-preparacao}, e avisa que ultrapassá-los encerra a sessão sem entrega. Esse aviso é idêntico nas três estratégias, para que o esgotamento de um limite decorra das escolhas do agente e não do desconhecimento da regra. O enunciado não fornece os resultados esperados dos casos. O Quadro~\ref{qua:estrategias-contexto} distingue o material disponível e quem decide sua seleção.
 
 \begin{quadro}[htbp]
 \centering\small
@@ -169,6 +169,7 @@ A construção de R segue quatro passos:
 A recuperação tem profundidade um: não segue novas dependências dos trechos acrescentados. Por exemplo, pode incluir a definição de uma política de frete chamada pelo alvo, sem expandir automaticamente outra função utilizada por essa política. L e R podem ser iguais quando não houver acréscimo elegível. O registro permite identificar essa igualdade e distinguir a estratégia configurada do conteúdo efetivamente entregue.
 
 \subsection{Limites e registro da preparação}
+\label{sec:limites-preparacao}
 O limite de conteúdo é medido em caracteres. Ele inclui o texto do pacote inicial e as respostas das ferramentas, estas contadas na representação em JSON entregue ao agente. Leituras repetidas e respostas de erro também consomem o limite. O enunciado comum é registrado separadamente. Caracteres controlam a entrega de contexto, enquanto os \textit{tokens} informados pelo agente medem consumo segundo sua telemetria.
 
 O arquivo focal não é truncado. Em R, um trecho que não caiba é registrado como omitido, e o preparador examina o seguinte. Limites de consultas e duração complementam o limite de conteúdo. Na coleta principal, os valores serão calibrados no piloto e fixados para todas as estratégias, preservando o pacote L integral.

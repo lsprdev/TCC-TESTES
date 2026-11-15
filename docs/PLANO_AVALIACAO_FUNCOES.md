@@ -1,6 +1,6 @@
 # Plano de avaliação das doze funções
 
-Atualizado em **22/10/2026**. Este documento reúne casos, justificativas e alterações
+Atualizado em **15/11/2026** (troca de dois alvos do Fava; demais fichas de 22/10). Este documento reúne casos, justificativas e alterações
 candidatas para preparar a avaliação. A descrição acadêmica está no capítulo de
 [experimentos](../texto/capitulos/experimentos.tex).
 
@@ -75,42 +75,74 @@ e [testes de orçamento](https://github.com/beancount/fava/blob/d8d426f9cbf08ace
   `Decimal` e entradas ordenadas por vigência. Não extrapolar para listas fora
   das precondições ou exigir exceção para todo intervalo sem dias.
 
-### FAV-02 — calculate_budget_children
+### FAV-02 — group_entries_by_account
 
-**Alvo:** `src/fava/core/budgets.py::calculate_budget_children`.
-[Código](https://github.com/beancount/fava/blob/d8d426f9cbf08ace852a4a319adb4b9dda853b69/src/fava/core/budgets.py#L182);
-os testes de orçamento acima incluem agregação da conta e de descendentes.
+**Alvo:** `src/fava/core/group_entries.py::group_entries_by_account`.
+[Código](https://github.com/beancount/fava/blob/d8d426f9cbf08ace852a4a319adb4b9dda853b69/src/fava/core/group_entries.py#L69);
+depende de [`get_entry_accounts`](https://github.com/beancount/fava/blob/d8d426f9cbf08ace852a4a319adb4b9dda853b69/src/fava/beans/account.py#L60).
+Alvo incluído em 15/11/2026, em substituição a `calculate_budget_children`
+(ver "Substituições" abaixo). Não há teste direto no projeto; preparar a
+referência específica.
 
-- **Casos e expectativas:** orçamento diário de 10 em uma conta e de 2 em uma
-  subconta totalizam 12 em um dia; outra conta, sem relação, não participa.
-  Conferir grupo sem correspondência e moedas separadas.
-- **Referência:** somar os valores conhecidos de cada conta selecionada. Não
-  calcular o esperado chamando `calculate_budget_children` novamente.
-- **Defeito candidato:** trocar a seleção por prefixo por igualdade de nomes.
-  A testemunha com conta principal e subconta deve distinguir 12 de 10.
-- **Ponto a resolver:** a implementação usa `startswith`. Nomes como
-  `Expenses:Food` e `Expenses:FoodExtra` também compartilham prefixo.
-  Conferir o significado pretendido antes de classificar essa combinação como
-  correta ou defeituosa; a leitura do código sozinha não resolve a intenção.
+- **Casos e expectativas:** lista vazia produz mapa vazio. Uma transação com
+  lançamentos em duas contas aparece nas duas, como par (transação, lançamento),
+  com o lançamento correspondente a cada conta. Dois lançamentos na mesma conta
+  geram dois pares. Diretivas que não são transações entram como a própria
+  diretiva: uma por conta para abertura, saldo ou nota; duas contas para `Pad`
+  (conta e conta de origem). Diretivas sem conta, como preço, não aparecem.
+  As chaves do resultado ficam em ordem alfabética, e a ordem das diretivas de
+  cada conta segue a da entrada.
+- **Referência:** montar as diretivas com `fava.beans.create` e escrever o mapa
+  esperado à mão, conta por conta. Não chamar o alvo para produzir o esperado.
+- **Defeito candidato:** devolver o mapa sem ordenar as chaves. A testemunha
+  fornece contas fora de ordem alfabética e confere a sequência das chaves; a
+  comparação de dicionários por igualdade não distingue a alteração e não serve
+  sozinha como testemunha. Segundo candidato: registrar a transação em vez do
+  par, o que muda o tipo dos itens.
+- **Preparação:** objetos em memória, sem arquivo de registros. Conferir as
+  dependências de importação de `fava.beans` no avaliador.
 
-### FAV-03 — CounterInventory.reduce
+### FAV-03 — find_insert_position
 
-**Alvo:** `src/fava/core/inventory.py::CounterInventory.reduce`.
-[Código](https://github.com/beancount/fava/blob/d8d426f9cbf08ace852a4a319adb4b9dda853b69/src/fava/core/inventory.py#L122)
-e [testes do inventário](https://github.com/beancount/fava/blob/d8d426f9cbf08ace852a4a319adb4b9dda853b69/tests/test_core_inventory.py).
+**Alvo:** `src/fava/core/file.py::find_insert_position`.
+[Código](https://github.com/beancount/fava/blob/d8d426f9cbf08ace852a4a319adb4b9dda853b69/src/fava/core/file.py#L507);
+depende de [`get_entry_accounts`](https://github.com/beancount/fava/blob/d8d426f9cbf08ace852a4a319adb4b9dda853b69/src/fava/beans/account.py#L60)
+e de [`InsertEntryOption`](https://github.com/beancount/fava/blob/d8d426f9cbf08ace852a4a319adb4b9dda853b69/src/fava/core/fava_options.py#L39).
+Alvo incluído em 15/11/2026, em substituição a `CounterInventory.reduce`.
+Os [testes de arquivo](https://github.com/beancount/fava/blob/d8d426f9cbf08ace852a4a319adb4b9dda853b69/tests/test_core_file.py)
+exercitam a função apenas indiretamente, por `insert_entry`.
 
-- **Casos e expectativas:** inventário vazio; posições que resultam na mesma moeda;
-  moedas distintas; cancelamento de valores opostos. Usar uma transformação
-  determinística e conferir também seus argumentos posicionais e nomeados.
-- **Referência:** duas posições distintas que produzam 2 e 3 na mesma moeda devem
-  totalizar 5. Valores 2 e -2 cancelam a chave, conforme a regra de acumulação.
-- **Defeito candidato:** substituir a acumulação por sobrescrita do valor da moeda.
-  As duas posições distinguem a soma da retenção apenas do último valor.
-- **Preparação:** manter posições diferentes na entrada, por exemplo com custos
-  diferentes, para que não sejam agregadas antes da chamada. O redutor fornecido
-  é uma entrada; não substituir o método alvo por um mock. O arquivo de testes
-  consultado cobre operações de inventário, mas não contém um teste direto de
-  `reduce`; preparar a referência específica.
+- **Casos e expectativas:** sem opções, ou sem opção aplicável, retorna
+  `(arquivo_padrão, None)`. Uma opção com data anterior à da diretiva e
+  expressão que case com a conta retorna `(arquivo da opção, linha - 1)`.
+  Opção com data igual ou posterior à da diretiva é ignorada. Entre duas opções
+  aplicáveis à mesma conta, vale a de data mais recente, qualquer que seja a
+  ordem em que foram fornecidas. Em transações, as contas são consideradas na
+  ordem inversa dos lançamentos, e a prioridade da conta prevalece sobre a data
+  da opção. A expressão é aplicada com `match`, ancorada no início do nome.
+- **Referência:** opções e diretivas construídas à mão; o esperado é deduzido
+  das regras acima. Exemplo: diretiva de 2024-03-10, opção de 2024-03-01 na
+  linha 12 para `Expenses:Food` resulta em `(arquivo, 11)`.
+- **Defeitos candidatos:** (1) trocar `>=` por `>` na comparação de datas; a
+  testemunha usa uma opção com a mesma data da diretiva. (2) Retirar o `- 1` da
+  linha. (3) Ordenar as opções por data crescente; a testemunha usa duas opções
+  aplicáveis com datas diferentes.
+- **Preparação:** `InsertEntryOption` é um `dataclass` simples; a diretiva pode
+  ser criada com `fava.beans.create`. O arquivo focal tem cerca de 17 mil
+  caracteres e é o maior pacote L da amostra: considerar na calibração do
+  limite de contexto.
+
+### Substituições de 15/11/2026
+
+`calculate_budget_children` e `CounterInventory.reduce` saíram da amostra porque,
+nesses alvos, a estratégia R entregava exatamente o mesmo pacote de L: o
+resolvedor não encontrou dependência em outro arquivo. A verificação foi feita
+com o próprio ContextLab sobre a revisão fixada, sem gerar testes com o Codex,
+e está em [ANALISE_2026-11-15.md](ANALISE_2026-11-15.md). O critério da troca
+foi a existência de dependência direta em outro arquivo, a possibilidade de
+teste com objetos em memória e a presença de ramificações. As fichas
+anteriores permanecem no histórico Git. A ambiguidade da seleção por prefixo
+de contas deixa de afetar a amostra.
 
 ## wger
 
