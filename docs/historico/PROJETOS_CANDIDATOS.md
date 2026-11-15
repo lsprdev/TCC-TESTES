@@ -4,9 +4,9 @@ Pesquisa realizada em **18/10/2026**. Este documento reúne **26 projetos Python
 
 **Ampliação da pesquisa:** consulte também [dez aplicações com regras de negócio](APLICACOES_CANDIDATAS.md). A orientação de seleção acordada com o autor passou a ser **duas bibliotecas e duas aplicações**. Este primeiro catálogo concentra bibliotecas, frameworks e ferramentas; usar utilitários de Django ou Sphinx não equivale a avaliar regras de negócio de um backend de produto.
 
-**Projetos escolhidos para preparação:** python-dotenv e python-stdnum como bibliotecas, junto das aplicações Fava e wger. A justificativa e as pendências estão em [STATUS.md](STATUS.md). A escolha ainda depende de validação técnica e congelamento. O protocolo continua sendo quatro projetos, três funções por projeto, Codex, L/R/A e três repetições: **108 tentativas de geração**. Os três alvos sugeridos em cada ficha são pontos de partida para inspeção, não uma aprovação técnica nem uma lista definitiva de funções.
+**Projetos escolhidos para preparação:** python-dotenv e python-stdnum como bibliotecas, junto das aplicações Fava e wger. A justificativa e as pendências estão em [STATUS.md](../STATUS.md). A escolha ainda depende de validação técnica e congelamento. O protocolo continua sendo quatro projetos, três funções por projeto, Codex, L/R/A e três repetições: **108 tentativas de geração**. Os três alvos sugeridos em cada ficha são pontos de partida para inspeção, não uma aprovação técnica nem uma lista definitiva de funções.
 
-Os doze alvos dos quatro projetos escolhidos também estão descritos na [metodologia](../texto/capitulos/metodologia.tex), com suas funções e versões. O TCC apresenta a seleção diretamente, enquanto este catálogo e [STATUS.md](STATUS.md) mantêm as pendências de validação. A escrita não depende da instalação imediata; a confirmação técnica permanece necessária antes do congelamento e da coleta.
+Os doze alvos dos quatro projetos escolhidos também estão descritos na [metodologia](../../texto/capitulos/metodologia.tex), com suas funções e versões. O TCC apresenta a seleção diretamente, enquanto este catálogo e [STATUS.md](../STATUS.md) mantêm as pendências de validação. A escrita não depende da instalação imediata; a confirmação técnica permanece necessária antes do congelamento e da coleta.
 
 ## Como a pesquisa foi feita
 
@@ -493,8 +493,8 @@ Renomear símbolos ou escolher código posterior a uma data também não é uma 
 
 1. A escolha para preparação foi definida: Fava, wger, python-dotenv e python-stdnum. Os demais candidatos permanecem como alternativas caso surjam impedimentos técnicos documentados.
 2. Para cada projeto escolhido, conferir documentação, histórico e três ou mais funções possíveis. Os nomes das fichas servem para começar essa inspeção.
-3. Validar tecnicamente instalação, referências, isolamento sem rede, preparação de L/R/A, tamanho do contexto e cobertura focal. Consultar o [guia de novos projetos do ContextLab](../contextlab/docs/NOVOS_PROJETOS.md).
+3. Validar tecnicamente instalação, referências, isolamento sem rede, preparação de L/R/A, tamanho do contexto e cobertura focal. Consultar o [guia de novos projetos do ContextLab](../../contextlab/docs/NOVOS_PROJETOS.md).
 4. Fechar a tabela de quatro projetos — duas bibliotecas e duas aplicações — e doze funções com commits, dependências, características e justificativas. A seleção não deve usar o desempenho observado do Codex como critério.
 5. Fazer o piloto de geração com **outros alvos**, revisar com o orientador e congelar a configuração antes das 108 tentativas principais.
 
-O acompanhamento da decisão permanece em [STATUS.md](STATUS.md). Este catálogo registra opções e pendências de validação; não apresenta resultados experimentais.
+O acompanhamento da decisão permanece em [STATUS.md](../STATUS.md). Este catálogo registra opções e pendências de validação; não apresenta resultados experimentais.

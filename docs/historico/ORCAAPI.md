@@ -1,7 +1,7 @@
 # OrçaAPI: preparação do segundo exercício
 
 Registro de 02/11/2026. Aplicação autoral em `projects/orcamentos/`, fora dos
-quatro projetos e das 108 gerações da coleta principal. O [guia de uso](../projects/orcamentos/README.md)
+quatro projetos e das 108 gerações da coleta principal. O [guia de uso](../../projects/orcamentos/README.md)
 explica como iniciar a API, enviar um orçamento e usar o ContextLab.
 
 ## Decisões

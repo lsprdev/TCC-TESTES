@@ -255,7 +255,7 @@ Backend de gestão de projetos com papéis, membros e permissões. A composiçã
 
 1. **Avaliar regras da aplicação.** Selecionar regras de orçamento, permissões, disponibilidade, prazo ou alocação. Escolher somente utilitários genéricos de um backend não amplia automaticamente o alcance do estudo.
 2. **Preservar a implementação.** Não copiar a função para um projeto artificial nem trocar sua lógica por mocks. Dublês podem representar limites de infraestrutura quando justificáveis, com a mesma configuração para L/R/A; não devem antecipar a resposta da regra avaliada.
-3. **Confirmar execução e imports.** O [ContextLab atual](../contextlab/docs/NOVOS_PROJETOS.md) não inicia banco, Redis ou APIs, usa configuração própria de pytest e desativa a descoberta automática de plugins. Dependências instaladas e testes que passam no executor nativo da aplicação não bastam.
+3. **Confirmar execução e imports.** O [ContextLab atual](../../contextlab/docs/NOVOS_PROJETOS.md) não inicia banco, Redis ou APIs, usa configuração própria de pytest e desativa a descoberta automática de plugins. Dependências instaladas e testes que passam no executor nativo da aplicação não bastam.
 4. **Conferir a versão do Python.** A revisão consultada do pretalx pede 3.13+, e a do Saleor restringe a 3.12. A escolha das revisões e imagens precisa resolver isso antes do congelamento, mantendo o ambiente de cada alvo idêntico entre estratégias. Nenhuma imagem foi alterada nesta pesquisa.
 5. **Conferir L e R.** O arquivo focal inteiro e os tipos obrigatórios podem conter grande parte das dependências. Medir os contextos preparados e as dependências não resolvidas. Os tamanhos citados são caracteres brutos, não tokens nem o volume final preparado.
 6. **Limitar as conclusões.** Duas bibliotecas e duas aplicações diversificam os casos, mas não formam uma amostra representativa nem um experimento com poder para isolar o efeito da categoria. O fator comparado continua sendo L/R/A; a seleção não usará o desempenho observado do Codex.
@@ -264,11 +264,11 @@ Backend de gestão de projetos com papéis, membros e permissões. A composiçã
 
 **Sim, após a atualização de redação de 18/10/2026:**
 
-- [Metodologia — seleção dos projetos e funções](../texto/capitulos/metodologia.tex) apresenta Fava, wger, python-dotenv e python-stdnum, suas versões consultadas e os doze alvos previstos. Explica a composição de duas aplicações e duas bibliotecas e sua justificativa.
-- [Ameaças à validade — alcance dos resultados](../texto/capitulos/planejamento.tex) explicita que regras de domínio ampliam o recorte, mas a amostra e a escolha de funções isoláveis não representam backends ou aplicações completas.
+- [Metodologia — seleção dos projetos e funções](../../texto/capitulos/metodologia.tex) apresenta Fava, wger, python-dotenv e python-stdnum, suas versões consultadas e os doze alvos previstos. Explica a composição de duas aplicações e duas bibliotecas e sua justificativa.
+- [Ameaças à validade — alcance dos resultados](../../texto/capitulos/planejamento.tex) explicita que regras de domínio ampliam o recorte, mas a amostra e a escolha de funções isoláveis não representam backends ou aplicações completas.
 - O fator comparado continua sendo L/R/A. A composição não autoriza inferências causais sobre a categoria aplicação ou biblioteca.
-- **Runeson e Höst (2009) constam em [referencias.bib](../bibliografia/referencias.bib)**, com a chave `runeson2009`, e são citados na discussão de validade externa.
-- A redação apresenta os projetos e as funções selecionadas, com seus comportamentos e critérios metodológicos. As pendências de validação e o estado da implementação ficam em [STATUS.md](STATUS.md), conforme a regra editorial do autor; a atualização do texto não constitui aprovação no piloto nem verificação de execução.
+- **Runeson e Höst (2009) constam em [referencias.bib](../../bibliografia/referencias.bib)**, com a chave `runeson2009`, e são citados na discussão de validade externa.
+- A redação apresenta os projetos e as funções selecionadas, com seus comportamentos e critérios metodológicos. As pendências de validação e o estado da implementação ficam em [STATUS.md](../STATUS.md), conforme a regra editorial do autor; a atualização do texto não constitui aprovação no piloto nem verificação de execução.
 
 ### Fonte verificada e uso no texto
 
@@ -280,4 +280,4 @@ A seção **5.2.3, Validity**, caracteriza validade externa em termos do alcance
 
 ## Próximo passo
 
-Com os quatro projetos e os doze alvos previstos descritos na monografia, a escrita pode continuar antes de clonar ou instalar os projetos. Na preparação experimental, a triagem técnica deverá confirmar elegibilidade, ambiente reproduzível, referências, defeitos e contraste de contexto. O piloto de geração usará outros alvos e continuará fora das 108 tentativas principais. A seleção e suas pendências estão em [STATUS.md](STATUS.md).
+Com os quatro projetos e os doze alvos previstos descritos na monografia, a escrita pode continuar antes de clonar ou instalar os projetos. Na preparação experimental, a triagem técnica deverá confirmar elegibilidade, ambiente reproduzível, referências, defeitos e contraste de contexto. O piloto de geração usará outros alvos e continuará fora das 108 tentativas principais. A seleção e suas pendências estão em [STATUS.md](../STATUS.md).

@@ -34,6 +34,6 @@ O sorteio da coleta principal passa a respeitar os blocos descritos na metodolog
 
 ## Rastreabilidade
 
-A [revisão anterior](REVISAO_ORIENTADOR_2026-10-02.md) registrava 144 gerações e já enumerava a alternativa de 108. Os documentos em `historico/` registram etapas ainda anteriores, incluindo 216. Esses registros e os comentários originais do orientador não são reescritos como se o novo recorte já vigorasse naquela época.
+A [revisão anterior](historico/REVISAO_ORIENTADOR_2026-10-02.md) registrava 144 gerações e já enumerava a alternativa de 108. Os documentos em `historico/` registram etapas ainda anteriores, incluindo 216. Esses registros e os comentários originais do orientador não são reescritos como se o novo recorte já vigorasse naquela época.
 
-Estado operacional: [STATUS.md](STATUS.md). Verificações: [VERIFICACAO.md](VERIFICACAO.md).
+Estado operacional: [STATUS.md](STATUS.md). Verificações: [VERIFICACAO.md](historico/VERIFICACAO.md).

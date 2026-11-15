@@ -78,7 +78,7 @@ Mostrar em um quadro três situações: reprovação automática, passagem nas v
 
 Explicar que uma suíte pode ter casos aprovados e ainda ser reprovada como conjunto. Os resultados por caso ajudam a investigar a falha; não substituem a aprovação da suíte nem representam várias gerações independentes. A revisão pode executar novamente a mesma submissão, preservada, sem pedir outra resposta ao agente.
 
-Apresentar registros por finalidade: configuração congelada, contexto e consultas, resposta e testes gerados, avaliação e revisão, síntese tabular. Um quadro de poucas linhas é suficiente; a árvore completa de arquivos permanece em [SAIDAS.md](../contextlab/docs/SAIDAS.md).
+Apresentar registros por finalidade: configuração congelada, contexto e consultas, resposta e testes gerados, avaliação e revisão, síntese tabular. Um quadro de poucas linhas é suficiente; a árvore completa de arquivos permanece em [SAIDAS.md](../../contextlab/docs/SAIDAS.md).
 
 ### 6. Exemplos autorais
 
@@ -128,7 +128,7 @@ A verificação bibliográfica desta etapa foi de estrutura e coerência do text
 3. **Fechar a redação:** revisar o protocolo no futuro, considerações finais, resumo e abstract. Manter outros agentes nos trabalhos futuros.
 4. **Preparar o PDF:** conferir metadados, compilar, revisar sumário, tabelas, figuras, quebras e citações; reler a sequência pergunta → método → instrumento → avaliação.
 
-Para essa cópia, não é necessário executar a coleta principal, instalar os quatro projetos, refazer os pilotos, escolher o modelo definitivo ou implementar o cálculo automático de custos. Esses trabalhos continuam documentados em [STATUS.md](STATUS.md); o texto deve explicar com precisão o procedimento aplicável.
+Para essa cópia, não é necessário executar a coleta principal, instalar os quatro projetos, refazer os pilotos, escolher o modelo definitivo ou implementar o cálculo automático de custos. Esses trabalhos continuam documentados em [STATUS.md](../STATUS.md); o texto deve explicar com precisão o procedimento aplicável.
 
 Critério de conclusão da revisão: o orientador consegue identificar a pergunta, as três estratégias, o papel do ContextLab, a amostra, os critérios de qualidade e o plano de análise, sem encontrar resultados antecipados nem comentários sobre o andamento do projeto.
 

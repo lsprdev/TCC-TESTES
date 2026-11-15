@@ -3,9 +3,9 @@
 ## Project Structure & Module Organization
 
 - `TCC-IFC.tex` assembles the thesis; edit chapters in `texto/capitulos/`, with the abstract and thesis metadata elsewhere in `texto/`.
-- `bibliografia/referencias.bib` holds citations. `docs/` tracks decisions, status, and historical reviews.
+- `bibliografia/referencias.bib` holds citations. `docs/STATUS.md` tracks current status, decisions, and next steps; concluded stages live in `docs/historico/`.
 - `contextlab/src/contextlab/` contains the experiment CLI, context preparation, adapters, and evaluation. Tests live in `contextlab/tests/`; internal fixture projects and manifests live in `contextlab/tests/fixtures/`.
-- `projects/cambio/` is the current teaching application, with its own `contextlab.json`. The old freight demonstration is preserved in `docs/historico/exemplos/loja/`. `vendor/` holds bundled LaTeX dependencies.
+- `projects/cambio/` is the current teaching application, with its own `contextlab.json`. `projects/orcamentos/` is the second teaching application (FastAPI and SQLite). `vendor/` holds bundled LaTeX dependencies.
 - PDFs belong in `pdf/`, build intermediates in `.build/`, and new experiment outputs in `projects/*/runs/`. Historical outputs remain in `contextlab/runs/`; generated directories are ignored.
 
 ## Build, Test, and Development Commands

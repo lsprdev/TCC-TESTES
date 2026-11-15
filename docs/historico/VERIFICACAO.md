@@ -31,7 +31,7 @@ principal nem chamam agentes reais.
 ## Organização dos registros do experimento
 
 - O conteúdo do antigo Apêndice A foi transferido para
-  [REGISTRO_EXPERIMENTAL.md](REGISTRO_EXPERIMENTAL.md), como documentação operacional.
+  [REGISTRO_EXPERIMENTAL.md](../REGISTRO_EXPERIMENTAL.md), como documentação operacional.
   Os oito grupos da tabela foram preservados integralmente.
 - A inclusão do apêndice e seu arquivo LaTeX foram removidos. README, guia de
   contribuição e status refletem a organização atual; os capítulos mantêm os
@@ -61,9 +61,9 @@ principal nem chamam agentes reais.
 - Os avisos remanescentes são de depreciação de `brazil` no Babel e de
   `\settocpreprocessor` na classe memoir, já presentes antes desta alteração.
 
-A revisão anterior está em [historico/VERIFICACAO_2026-10-11.md](historico/VERIFICACAO_2026-10-11.md).
+A revisão anterior está em [historico/VERIFICACAO_2026-10-11.md](VERIFICACAO_2026-10-11.md).
 Os registros do piloto e os limites operacionais estão em
-[contextlab/docs/VERIFICACAO.md](../contextlab/docs/VERIFICACAO.md).
+[contextlab/docs/VERIFICACAO.md](../../contextlab/docs/VERIFICACAO.md).
 
 ## Redação da seleção planejada — 18/10/2026
 
@@ -99,10 +99,10 @@ texto acadêmico foram substituídas na revisão editorial registrada a seguir.
   pendente e verificações ainda não realizadas, inclusive das legendas.
 - A seção inicial do artefato passou a se chamar “Arquitetura e funcionamento”.
   A descrição trata da interface e da separação entre geração e avaliação;
-  o estado da validação do adaptador está em [STATUS.md](STATUS.md).
+  o estado da validação do adaptador está em [STATUS.md](../STATUS.md).
 - As referências bibliográficas mantêm fontes, revisões e datas de acesso;
   as notas sobre pendências de congelamento foram transferidas para o acompanhamento.
-- A regra editorial do autor foi registrada em [STATUS.md](STATUS.md#regra-de-redação-do-tcc)
+- A regra editorial do autor foi registrada em [STATUS.md](../STATUS.md#regra-de-redação-do-tcc)
   e indicada no README. Os catálogos foram alinhados à nova redação.
 - Critérios de validação, piloto, limites de interpretação e tratamento de
   falhas permanecem no TCC como conteúdo metodológico. Não foram acrescentadas
@@ -120,7 +120,7 @@ texto acadêmico foram substituídas na revisão editorial registrada a seguir.
   das referências e os comportamentos examinados em cada alvo. As seções ligam
   resultados esperados, asserções e defeitos controlados, com um exemplo numérico
   do cálculo de porções. A definição de oráculo usa Barr et al. (2015), já citado.
-- A [ficha de cada função](PLANO_AVALIACAO_FUNCOES.md) registra casos, expectativas,
+- A [ficha de cada função](../PLANO_AVALIACAO_FUNCOES.md) registra casos, expectativas,
   fontes por revisão e uma alteração candidata. Foram consultados arquivos públicos
   de código e testes, incluindo exemplos executáveis. Não houve clonagem,
   instalação ou execução dos quatro projetos, nem implementação dos defeitos.
@@ -151,8 +151,8 @@ texto acadêmico foram substituídas na revisão editorial registrada a seguir.
   inspecionar plano/contexto e consultar tentativas em tabela, mantendo os
   comandos por manifesto para a matriz principal.
 - O README do ContextLab foi reduzido, e o conteúdo detalhado foi preservado em
-  [USO_POR_MANIFESTO.md](../contextlab/docs/USO_POR_MANIFESTO.md). O
-  [primeiro tutorial](../contextlab/docs/PRIMEIRO_PROJETO.md) explica função,
+  [USO_POR_MANIFESTO.md](../../contextlab/docs/USO_POR_MANIFESTO.md). O
+  [primeiro tutorial](../../contextlab/docs/PRIMEIRO_PROJETO.md) explica função,
   estratégias, JSON, execução e revisão. README geral, AGENTS e status foram atualizados.
 - Os exemplos internos passaram para `contextlab/tests/fixtures/`; o exemplo
   independente de loja foi arquivado em `docs/historico/exemplos/loja/`.
@@ -161,7 +161,7 @@ texto acadêmico foram substituídas na revisão editorial registrada a seguir.
 - **131 testes do ContextLab e 32 da aplicação passaram**. O menu foi exercitado
   em terminal, a integração HTTP real foi conferida para as duas moedas e uma
   entrega didática passou nos três testes, permanecendo com revisão pendente.
-  Detalhes e limites estão no [registro do instrumento](../contextlab/docs/VERIFICACAO.md).
+  Detalhes e limites estão no [registro do instrumento](../../contextlab/docs/VERIFICACAO.md).
 - O capítulo do artefato descreve a interface por projeto e usa a conversão de
   câmbio como exemplo de asserção comportamental. A matriz permanece em **108**,
   com os quatro projetos escolhidos; o exercício autoral está fora da amostra.

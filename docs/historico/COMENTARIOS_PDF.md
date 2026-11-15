@@ -1,6 +1,6 @@
 # Anotações do PDF do orientador
 
-Extração das anotações incorporadas ao PDF; páginas físicas do arquivo. Realces sem mensagem foram preservados como tal. Este é um registro histórico: comentários e números originais foram mantidos. O [protocolo vigente de 18/10/2026](REVISAO_PROTOCOLO_2026-10-18.md) prevê 108 gerações com Codex.
+Extração das anotações incorporadas ao PDF; páginas físicas do arquivo. Realces sem mensagem foram preservados como tal. Este é um registro histórico: comentários e números originais foram mantidos. O [protocolo vigente de 18/10/2026](../REVISAO_PROTOCOLO_2026-10-18.md) prevê 108 gerações com Codex.
 
 - Página 3 — Highlight — trecho: «preparar o». Comentário: a preparação de
 - Página 3 — Highlight — trecho: «Design Science Research,». Comentário: itálico

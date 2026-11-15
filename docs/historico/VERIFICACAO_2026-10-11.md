@@ -1,4 +1,4 @@
-> Registro histórico da revisão documental de 11/10/2026. Consulte a [verificação atual](../VERIFICACAO.md) e o [protocolo de 108 gerações](../REVISAO_PROTOCOLO_2026-10-18.md).
+> Registro histórico da revisão documental de 11/10/2026. Consulte a [verificação atual](VERIFICACAO.md) e o [protocolo de 108 gerações](../REVISAO_PROTOCOLO_2026-10-18.md).
 
 # Verificação da revisão
 

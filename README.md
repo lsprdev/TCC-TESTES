@@ -44,7 +44,7 @@ Os capítulos, na ordem em que aparecem no trabalho:
 |---|---|
 | Local (L) | Arquivo focal e declarações de tipos necessárias à assinatura |
 | Recuperado (R) | L e definições de dependências diretas resolvidas estaticamente |
-| Autônomo (A) | Cópia do repositório com código de produção e documentação permitidos no experimento, consultados pelo agente |
+| Autônomo (A) | Visão preparada do repositório, com código de produção e documentação permitidos, consultada pelo agente por listagem, leitura e busca |
 
 **4 projetos × 3 funções × 1 agente (Codex) × 3 estratégias × 3 repetições = 108 gerações.**
 
@@ -56,16 +56,12 @@ A amostra descrita no TCC reúne as aplicações **Fava e wger** e as biblioteca
 
 ## Documentação de acompanhamento
 
-- [Situação e próximos marcos](docs/STATUS.md)
-- [Catálogo de 26 projetos candidatos](docs/PROJETOS_CANDIDATOS.md)
-- [Complemento: dez aplicações com regras de negócio](docs/APLICACOES_CANDIDATAS.md)
+- [Situação, decisões vigentes e próximos marcos](docs/STATUS.md)
 - [Plano de avaliação das doze funções: casos, fontes e defeitos candidatos](docs/PLANO_AVALIACAO_FUNCOES.md)
-- [Protocolo de 108 gerações, vigente desde 18/10/2026](docs/REVISAO_PROTOCOLO_2026-10-18.md)
 - [Dados registrados no experimento](docs/REGISTRO_EXPERIMENTAL.md)
-- [Histórico da revisão do orientador](docs/REVISAO_ORIENTADOR_2026-10-02.md)
-- [Anotações extraídas do PDF](docs/COMENTARIOS_PDF.md)
-- [Verificação da revisão](docs/VERIFICACAO.md)
-- [Documentação histórica](docs/historico/)
+- [Análise geral de 15/11/2026: verificação do texto, das fontes e do instrumento](docs/ANALISE_2026-11-15.md)
+- [Protocolo de 108 gerações, vigente desde 18/10/2026](docs/REVISAO_PROTOCOLO_2026-10-18.md)
+- [Histórico](docs/historico/): seleção dos projetos, revisões do orientador, exercícios didáticos, verificações anteriores e justificativa das fontes
 
 Status, pendências e histórico ficam em `/docs`, fora da monografia. O texto acadêmico apresenta o estudo e seus procedimentos em redação pronta para o orientador, sem comentários sobre o andamento do trabalho. Essa [regra de redação](docs/STATUS.md#regra-de-redação-do-tcc) orienta as próximas revisões.
 
@@ -73,10 +69,10 @@ Para entender os resultados do instrumento, consulte o [guia dos arquivos de sa�
 
 O segundo projeto de aprendizado é o [OrçaAPI](projects/orcamentos/README.md),
 uma API de orçamentos com FastAPI e SQLite. Ele permite exercitar uma função
-com dependências locais e uma rota HTTP. A [preparação e as verificações](docs/ORCAAPI.md)
-ficam em `docs/`; esse exercício permanece fora da amostra principal.
+com dependências locais e uma rota HTTP. A [preparação e as verificações](docs/historico/ORCAAPI.md)
+estão no histórico; esse exercício permanece fora da amostra principal.
 
-O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores e avaliação separada. Comece pela aplicação [cambio](projects/cambio/README.md) e pelo [guia da primeira execução](contextlab/docs/PRIMEIRO_PROJETO.md). A [referência de comandos](contextlab/docs/COMANDOS.md) reúne todas as opções, exemplos e formas de uso. A interface permite consultar `contextlab cambio plan` e `contextlab cambio runs`; cada aplicação tem seu `contextlab.json`. Loja e Agenda são fixtures internas, e o exemplo independente de frete está preservado em [docs/historico/exemplos/loja/](docs/historico/exemplos/loja/README.md).
+O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores e avaliação separada. Comece pela aplicação [cambio](projects/cambio/README.md) e pelo [guia da primeira execução](contextlab/docs/PRIMEIRO_PROJETO.md). A [referência de comandos](contextlab/docs/COMANDOS.md) reúne todas as opções, exemplos e formas de uso. A interface permite consultar `contextlab cambio plan` e `contextlab cambio runs`; cada aplicação tem seu `contextlab.json`. Loja e Agenda são fixtures internas dos testes do instrumento.
 
 A monografia e a validação do ContextLab usam a matriz de 108 gerações, reunida em um manifesto com os quatro projetos. Na coleta principal, os blocos de função e repetição e as três estratégias dentro deles são sorteados com semente registrada. A avaliação de outros agentes fica para trabalhos futuros; o adaptador Claude permanece disponível para extensões do instrumento, fora da matriz atual. O experimento principal não foi executado. Câmbio é um exercício autoral externo à amostra, e suas demonstrações com testes fixos não são resultado do agente.
 
@@ -96,4 +92,4 @@ No Overleaf, envie `TCC-IFC.tex`, `latexmkrc` e as pastas `texto/`, `bibliografi
 
 Para compilar localmente, use `make pdf`: executar `pdflatex` sozinho não carrega os caminhos configurados no `latexmkrc`.
 
-As dependências e suas licenças estão documentadas em [vendor/README.md](vendor/README.md). A reorganização preservou as saídas antigas da raiz em `.build/antes-da-organizacao/` e a anotação local `codex.txt`, quando presente, em `docs/notas-locais/`; ambos ficam fora do Git.
+As dependências e suas licenças estão documentadas em [vendor/README.md](vendor/README.md).

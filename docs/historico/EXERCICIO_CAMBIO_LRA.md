@@ -134,8 +134,8 @@ contextlab cambio review 20261102-020722-a321cd/01
 `review` reexecuta os testes em Docker e registra as respostas do responsável.
 Exige a implementação e o ambiente compatíveis com o lock. Não use `run` para
 apenas consultar estas tentativas: um novo `run` inicia outro lote e gera novas
-entregas. A [referência de comandos](../contextlab/docs/COMANDOS.md) explica os
-parâmetros, e o [guia das saídas](../contextlab/docs/SAIDAS.md) detalha os arquivos.
+entregas. A [referência de comandos](../../contextlab/docs/COMANDOS.md) explica os
+parâmetros, e o [guia das saídas](../../contextlab/docs/SAIDAS.md) detalha os arquivos.
 
 ## Próxima experiência
 

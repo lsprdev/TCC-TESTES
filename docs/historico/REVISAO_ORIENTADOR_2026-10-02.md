@@ -1,6 +1,6 @@
 # Revisão das observações do orientador
 
-> Registro da revisão anterior. A decisão de 18/10/2026 substitui a matriz abaixo por **108 gerações, somente Codex e três repetições**. Consulte o [protocolo vigente](REVISAO_PROTOCOLO_2026-10-18.md) e o [status](STATUS.md). A rastreabilidade histórica foi preservada.
+> Registro da revisão anterior. A decisão de 18/10/2026 substitui a matriz abaixo por **108 gerações, somente Codex e três repetições**. Consulte o [protocolo vigente](../REVISAO_PROTOCOLO_2026-10-18.md) e o [status](../STATUS.md). A rastreabilidade histórica foi preservada.
 
 Base: main d5d519e7e4559c38bc83f7acc48990a1cb316e3c. Fontes: PDF comentado de 01/10/2026, imagem com tipologia de artefatos DSR e ponderações de 02/10/2026 enviadas pelo autor. Os anexos DOCX e relatório de pesquisa foram lidos como contexto histórico; a main foi a base da revisão.
 

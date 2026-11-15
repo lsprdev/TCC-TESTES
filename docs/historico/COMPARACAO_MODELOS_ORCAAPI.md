@@ -122,8 +122,8 @@ recebe um pedido já validado, cujos preços têm até duas casas. Esse caso
 exercita uma entrada fora do contrato. Sol usa entradas válidas e produz
 frações de centavo pelo desconto, o que corresponde ao uso da aplicação.
 
-Fontes: [código Luna/R](../projects/orcamentos/runs/20261102-174143-7c4081/results/orcamentos__calcular_orcamento__codex__R__1/test_generated.py)
-e [código Sol/R](../projects/orcamentos/runs/20261102-181902-a473e6/results/orcamentos__calcular_orcamento__codex__R__1/test_generated.py).
+Fontes: [código Luna/R](../../projects/orcamentos/runs/20261102-174143-7c4081/results/orcamentos__calcular_orcamento__codex__R__1/test_generated.py)
+e [código Sol/R](../../projects/orcamentos/runs/20261102-181902-a473e6/results/orcamentos__calcular_orcamento__codex__R__1/test_generated.py).
 
 ### 03 — Cálculo / A: mais situações relevantes com as políticas reais
 
@@ -234,7 +234,7 @@ uma configuração fixa para as 108 gerações permanecem etapas separadas.
 ## Tokens e custos: o que está implementado
 
 A conferência de 02/11/2026 identificou implementação parcial do que prevê a
-seção de recursos do [capítulo de experimentos](../texto/capitulos/experimentos.tex):
+seção de recursos do [capítulo de experimentos](../../texto/capitulos/experimentos.tex):
 
 | Recurso | Situação no ContextLab |
 |---|---|
