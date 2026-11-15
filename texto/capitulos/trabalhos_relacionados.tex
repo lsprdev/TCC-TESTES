@@ -2,7 +2,7 @@
 \chapter{Trabalhos relacionados}
 \label{cap:relacionados}
 
-Este capítulo compara seis trabalhos sobre contexto para geração de testes, consulta de informações do projeto ou avaliação em código com dependências. A revisão é direcionada, não sistemática. Para cada estudo, apresentam-se abordagem, relação com este TCC e diferença de recorte. Seus resultados não são tratados como resultados esperados do Codex neste experimento.
+Este capítulo compara sete trabalhos sobre contexto para geração de testes, consulta de informações do projeto ou avaliação em código com dependências. A revisão é direcionada, não sistemática. Para cada estudo, apresentam-se abordagem, relação com este TCC e diferença de recorte. Seus resultados não são tratados como resultados esperados do Codex neste experimento.
 
 \section{Estudos selecionados}
 
@@ -42,11 +42,18 @@ Este capítulo compara seis trabalhos sobre contexto para geração de testes, c
 \textbf{Diferença de recorte.} O \textit{benchmark} fornece código no \textit{prompt} e evita estratégias de recuperação em seu protocolo. Este estudo torna a seleção e o acesso ao contexto a variável de comparação. Receber vários arquivos não equivale a escolher consultas ao repositório.
 
 \subsection{CATGen}
-\textbf{O que faz.} No \textit{preprint} de \citeonline{chen2026catgen}, o CATGen combina recuperação de contexto, construção de esqueleto de teste e reparos e melhorias por análise de programas em Java. O trabalho apresenta ablações e explicita não fazer uma comparação direta com Codex e Claude Code.
+\textbf{O que faz.} No trabalho de \citeonline{chen2026catgen}, o CATGen combina recuperação de contexto, construção de esqueleto de teste e reparos e melhorias por análise de programas em Java. O trabalho apresenta ablações e explicita não fazer uma comparação direta com Codex e Claude Code.
 
 \textbf{Relação com este TCC.} É um antecedente próximo da preparação de dependências para obter testes utilizáveis.
 
-\textbf{Diferença de recorte.} O ContextLab compara L/R/A em Python, sem construção de esqueletos ou reparo das entregas. As ablações do CATGen não equivalem a essa comparação. A fonte consultada é um \textit{preprint}.
+\textbf{Diferença de recorte.} O ContextLab compara L/R/A em Python, sem construção de esqueletos ou reparo das entregas. As ablações do CATGen não equivalem a essa comparação.
+
+\subsection{Estudo de Ferrer e Chicano}
+\textbf{O que faz.} \citeonline{ferrer2026} estendem o ChatUniTest com a recuperação do código de dependências externas, incluído no \textit{prompt}, e com ajustes nas instruções de geração. O estudo abrange 261 métodos Java de três projetos públicos e quatro industriais, com dez execuções por configuração, e mede cobertura de ramificações, tempo e consumo de \textit{tokens}. Os autores também avaliam a redução das dependências às assinaturas de seus métodos, que diminuiu os \textit{tokens} de entrada sem perda significativa de cobertura.
+
+\textbf{Relação com este TCC.} É o antecedente mais próximo da estratégia R e da segunda pergunta de pesquisa, pois relaciona o acréscimo de dependências ao custo da geração. Seus resultados indicam que o benefício desse acréscimo depende do alvo: foi expressivo no código industrial, desconhecido pelo modelo, e pequeno nos projetos públicos.
+
+\textbf{Diferença de recorte.} Aquele estudo recupera dependências de bibliotecas externas em Java e mantém o ciclo de validação e reparo do ChatUniTest. Este TCC recupera definições do próprio projeto em Python, considera uma única submissão e inclui a exploração autônoma pelo agente como estratégia de comparação. Além da cobertura, avalia a aprovação após revisão e a detecção de defeitos controlados.
 
 \section{Síntese comparativa}
 O Quadro~\ref{qua:relacionados} resume as relações. As diferenças indicam delimitações de protocolo; não são uma classificação de superioridade das ferramentas.
@@ -65,12 +72,13 @@ Yang et al. & Variação de contexto e diferentes métricas. & Codex com acesso 
 CoverUp & Consulta de definições pelo modelo em Python. & Avaliação posterior, sem \textit{feedback} na geração. \\
 MultiFileTest & Dependências entre arquivos e falhas de execução. & Estratégia de contexto como fator experimental. \\
 CATGen & Preparação estruturada para testes utilizáveis. & Sem esqueletos ou reparos; comparação L/R/A. \\
+Ferrer e Chicano & Recuperação de dependências e custo em \textit{tokens}. & Dependências locais, uma entrega e exploração autônoma. \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaboração própria a partir dos seis estudos discutidos neste capítulo.}
+\fonte{Elaboração própria a partir dos sete estudos discutidos neste capítulo.}
 \end{quadro}
 
 \section{Posicionamento da contribuição}
-Preparar contexto e permitir consultas pelo modelo são estratégias presentes nos estudos examinados. A contribuição deste TCC é o ContextLab e a avaliação de três formas de seleção nos mesmos alvos, com materiais permitidos, geração e avaliação separadas e critérios comuns de qualidade e esforço.
+Preparar contexto e permitir consultas pelo modelo são estratégias presentes nos estudos examinados. \citeonline{ferrer2026} mostram que a recuperação de dependências pode ser avaliada simultaneamente quanto ao ganho de cobertura e ao custo, comparando variações de contexto preparado. Este TCC acrescenta a essa comparação a alternativa em que o próprio agente seleciona o que consultar. Sua contribuição é o ContextLab e a avaliação de três formas de seleção nos mesmos alvos, com materiais permitidos, geração e avaliação separadas e critérios comuns de qualidade e esforço.
 
 A comparação investigará o benefício da preparação no recorte definido. Seu objetivo é produzir evidências exploratórias verificáveis, sem pressupor uma política universalmente superior nem reproduzir integralmente os sistemas relacionados.

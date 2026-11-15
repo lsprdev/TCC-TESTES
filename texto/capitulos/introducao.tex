@@ -11,10 +11,10 @@ O recorte compreende quatro projetos Python, três funções por projeto, um age
 A pesquisa considera a primeira submissão, sem retorno de erros para reparo. Durante a geração, o agente poderá ler e pesquisar materiais permitidos; a execução dos testes ocorrerá depois, em ambiente separado. A autonomia em A refere-se à escolha do contexto sob esses controles.
 
 \section{Problema de pesquisa}
-Preparar contexto exige regras e processamento. Permitir que o agente procure informações também consome recursos e pode produzir escolhas inadequadas. O problema é verificar se o contexto preparado oferece vantagem mensurável frente à seleção pelo próprio agente.
+A preparação de contexto envolve regras de seleção, processamento e custo computacional, aspectos discutidos em estudos recentes sobre recuperação de contexto para geração de testes. \citeonline{ferrer2026} observaram que acrescentar ao \textit{prompt} o código de dependências externas aproximadamente triplicou os \textit{tokens} de entrada em projetos públicos, nos quais esse acréscimo pouco alterou a cobertura, enquanto o ganho se concentrou em projetos industriais. A alternativa de permitir que o agente procure as informações também consome recursos, pois cada consulta acrescenta uma interação e novo conteúdo à sessão, como ocorre nas ferramentas em que o modelo solicita definições sob demanda \cite{pizzorno2025}. Além disso, o agente pode deixar de consultar um arquivo relevante ou ler materiais que não contribuem para o teste. O problema deste trabalho é verificar se o contexto preparado oferece vantagem mensurável frente à seleção pelo próprio agente.
 
 \begin{quote}
-\textbf{Em quatro bases Python, como o contexto preparado, local ou ampliado por dependências diretas, se compara à exploração autônoma do repositório pelo Codex na geração de testes executáveis, na detecção de defeitos selecionados e no esforço de geração?}
+\textbf{Em quatro projetos Python, como o contexto preparado, local ou ampliado por dependências diretas, se compara à exploração autônoma do repositório pelo Codex na geração de testes executáveis, na detecção de defeitos selecionados e no esforço computacional e monetário associado às estratégias?}
 \end{quote}
 
 Serão respondidas duas perguntas operacionais:
@@ -30,7 +30,7 @@ Comparar as estratégias nas mesmas funções reduz a influência de diferenças
 
 \section{Objetivos}
 \subsection{Objetivo geral}
-Desenvolver e avaliar um artefato do tipo instanciação que compare contexto preparado e exploração autônoma na geração de testes unitários para funções Python, registrando execução, qualidade observável e esforço.
+Desenvolver e avaliar um artefato do tipo instanciação que compare contexto preparado e exploração autônoma na geração de testes unitários para funções Python, registrando executabilidade, aprovação, cobertura focal, detecção de defeitos controlados e esforço.
 
 \subsection{Objetivos específicos}
 \begin{itemize}

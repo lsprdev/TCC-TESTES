@@ -1,29 +1,25 @@
 % !TeX root = ../../TCC-IFC.tex
-\chapter{Ameaças à validade}
+% Seção final do capítulo de protocolo experimental (continua experimentos.tex).
+\section{Limitações e ameaças à validade}
 \label{cap:validade}
 
-\section{Alcance dos resultados}
+\subsection{Alcance dos resultados}
 A validade externa diz respeito ao alcance dos resultados para além dos casos investigados, conforme a discussão de \citeonline{runeson2009} sobre estudos de caso em Engenharia de Software. Esse conceito orienta a delimitação das conclusões deste trabalho, cuja avaliação é um experimento controlado.
 
-A composição de duas aplicações e duas bibliotecas diversifica os domínios da amostra. Além de análise e transformação de texto, inclui regras de orçamento e composição de refeições. Entretanto, a seleção de funções isoláveis favorece partes com menor dependência de infraestrutura. Os resultados não sustentarão conclusões sobre desenvolvimento de \textit{backends} em geral, integração com bancos de dados, serviços externos ou aplicações completas. Também não permitirão atribuir diferenças à categoria aplicação ou biblioteca.
+A composição de duas aplicações e duas bibliotecas diversifica os domínios da amostra, que inclui análise e transformação de texto, regras de orçamento e cálculo de porções e valores nutricionais. Entretanto, a seleção de funções isoláveis favorece partes com menor dependência de infraestrutura. Em consequência, os resultados não sustentarão conclusões sobre o desenvolvimento de \textit{backends} em geral, a integração com bancos de dados, os serviços externos ou as aplicações completas. Também não permitirão atribuir diferenças à categoria aplicação ou biblioteca.
 
-Doze funções em quatro projetos não representam todo Python nem identificam o efeito causal do porte de um sistema. As conclusões ficarão restritas a uma configuração do Codex; outros modelos, versões e agentes poderão produzir resultados diferentes. Os exemplos autorais de câmbio e OrçaAPI, externos à amostra, não ampliam esse alcance.
+Doze funções em quatro projetos não representam todo o ecossistema Python nem identificam o efeito causal do porte de um sistema. Além disso, as conclusões ficarão restritas a uma configuração do Codex, pois outros modelos, versões e agentes poderão produzir resultados diferentes. Os exemplos autorais de câmbio e OrçaAPI, por serem externos à amostra, não ampliam esse alcance.
 
-\section{Contexto, conhecimento prévio e controles}
-As estratégias combinam conteúdo, volume e forma de exploração. Portanto, seus contrastes não isolam o efeito da quantidade de \textit{tokens}. L e R podem coincidir em determinados alvos, e a disponibilidade de mais arquivos em A não garante sua leitura. A análise considerará os contextos entregues e as consultas registradas ao interpretar diferenças.
+\subsection{Contexto, conhecimento prévio e controles}
+As estratégias L e R podem coincidir em determinados alvos, e a disponibilidade de mais arquivos em A não garante sua leitura. Esses dois fatos limitam o que se pode concluir de um contraste isolado e explicam por que a análise identifica os alvos coincidentes e considera as consultas registradas.
 
-Excluir testes e documentação reservada não apaga conhecimento adquirido no treinamento do modelo. Projetos públicos ou trechos de código podem ser reconhecidos. A preparação controla o acesso durante o experimento, sem demonstrar ausência de conhecimento prévio.
+Excluir testes e documentação reservada não apaga o conhecimento adquirido no treinamento do modelo, de modo que projetos públicos ou trechos de seu código podem ser reconhecidos. \citeonline{ferrer2026} observaram que o acréscimo de dependências ao contexto trouxe pouco benefício em projetos públicos e atribuíram esse resultado à provável presença dessas bibliotecas nos dados de treinamento. Como os quatro projetos desta amostra são públicos, o mesmo fator pode reduzir as diferenças entre as estratégias. A preparação controla o acesso durante o experimento, sem demonstrar ausência de conhecimento prévio.
 
-O uso dos mesmos alvos, sessões novas, configuração fixada e ordem sorteada reduz diferenças entre as condições. Permanecem possíveis variações do serviço e limites das barreiras de acesso verificadas no piloto. Os registros sustentam a conferência dessas condições, sem constituir garantia de reprodução de respostas idênticas.
+O uso dos mesmos alvos, de sessões novas, de configuração fixada e de ordem sorteada reduz as diferenças entre as condições. Ainda assim, permanecem possíveis as variações do serviço e os limites das barreiras de acesso verificadas no piloto. Os registros sustentam a conferência dessas condições, mas não garantem a reprodução de respostas idênticas.
 
-\section{Qualidade das medidas e revisão}
-Cobertura informa execução de código; defeitos inseridos examinam apenas os comportamentos representados no inventário. Suítes aprovadas podem deixar defeitos não representados sem detecção. A análise apresentará aprovação, cobertura e detecção separadamente, com denominadores e completude das medidas.
+\subsection{Qualidade das medidas e revisão}
+A cobertura informa a execução do código, e os defeitos inseridos examinam apenas os comportamentos representados no inventário. Portanto, uma suíte aprovada pode deixar sem detecção um defeito que não esteja representado. Por essa razão, a análise apresentará aprovação, cobertura e detecção separadamente, com os denominadores e a completude de cada medida.
 
-A revisão humana também envolve julgamento. As decisões seguirão critérios comuns, com responsável e justificativas para divergências. Casos duvidosos, como expectativa incorreta ou possível defeito na referência, serão examinados com a orientação. A regra de aprovação não substituirá a investigação da causa de uma falha.
+A revisão humana também envolve julgamento. As decisões seguirão critérios comuns, com o registro do responsável e das justificativas em caso de divergência. Os casos duvidosos, como uma expectativa incorreta ou um possível defeito na referência, serão examinados com a orientação, e a regra de aprovação não substituirá a investigação da causa de uma falha.
 
-As três repetições mostram variabilidade por função, sem justificar tratar as 108 trajetórias como observações independentes. A análise pareada e a síntese com peso igual por função limitarão esse risco, preservando resultados distintos entre projetos.
-
-\section{Falhas e alterações do protocolo}
-Falhas externas serão separadas de erros dos testes. A regra e o limite de repetição por infraestrutura serão definidos antes da coleta, preservando o registro original. Baixa cobertura ou reprovação não autorizarão regeneração. Medições ausentes terão causa explícita, sem substituição por zero; comparações pareadas informarão as funções disponíveis.
-
-Alterações do protocolo terão data, motivo e trajetórias afetadas. A coleta não será encerrada por resultado favorável. O material de reprodução reunirá configurações, manifestos, saídas e análise, sem credenciais e com atribuição aos projetos.
+As três repetições mostram a variabilidade por função, mas não justificam tratar as 108 trajetórias como observações independentes. A análise pareada e a síntese com peso igual por função limitam esse risco e preservam os resultados distintos entre projetos.

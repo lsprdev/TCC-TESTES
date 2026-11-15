@@ -1,55 +1,79 @@
 % !TeX root = ../../TCC-IFC.tex
 \chapter{Protocolo experimental}
 \label{cap:experimentos}
-A avaliação experimental será realizada com quatro projetos Python e doze funções, comparando as estratégias local, recuperada e autônoma em 108 tentativas de geração pelo Codex. Este capítulo estabelece os procedimentos de execução, os critérios de avaliação e o plano de análise dos resultados.
+A avaliação experimental será realizada com quatro projetos Python e doze funções, comparando as estratégias local, recuperada e autônoma em 108 tentativas de geração pelo Codex. Este capítulo estabelece como as tentativas serão executadas, como cada pergunta de pesquisa será respondida e como os resultados serão comparados e interpretados. Ao final, discute as limitações e as ameaças à validade do estudo.
 
-\section{Geração e avaliação separadas}
-A avaliação relaciona três elementos: o comportamento esperado da função, as verificações presentes nos testes gerados e os defeitos que esses testes conseguem revelar. Para manter essa relação comparável, as três estratégias usam os mesmos alvos e critérios de avaliação.
+\section{Execução das tentativas e ocorrências}
+\label{sec:execucao-tentativas}
 
-Uma \textit{trajetória} compreende a tentativa de geração e sua avaliação posterior. Cada uma terá sessão nova, com modelo e configuração fixados, e considerará no máximo uma submissão. A avaliação ocorrerá depois do encerramento da geração, sem retorno de erros ao agente para reparo.
+\subsection{Geração e avaliação separadas}
+A avaliação relaciona três elementos: o comportamento esperado da função, as verificações presentes nos testes gerados e os defeitos que esses testes conseguem revelar. Para que essa relação seja comparável, as três estratégias usam os mesmos alvos e os mesmos critérios de avaliação.
 
-O gerador terá ferramentas de listagem, leitura e busca restritas ao pacote de L/R ou à visão preparada do repositório em A. A resposta final será gravada pelo ContextLab. Nenhuma estratégia poderá executar o projeto durante a geração. A verificação dessas restrições no piloto será requisito para iniciar a coleta.
+Uma \textit{trajetória} compreende a tentativa de geração e sua avaliação posterior. Cada trajetória terá uma sessão nova, com modelo e configuração fixados, e considerará no máximo uma submissão. A avaliação ocorrerá somente depois do encerramento da geração, de modo que nenhum erro de execução retorne ao agente para reparo.
 
-Testes reservados, histórico Git, saídas anteriores e instruções de outros experimentos ficarão fora da geração. O avaliador receberá produção completa e dependências fixadas. Antes da coleta, os testes de referência deverão passar; eles não serão somados à suíte gerada nas métricas. O executor poderá reutilizar credenciais, mantendo separados histórico e arquivos de cada trajetória.
+Durante a geração, o agente disporá de ferramentas de listagem, leitura e busca, restritas ao pacote de L ou R ou, na estratégia A, à visão preparada do repositório. Nenhuma estratégia poderá executar o projeto nessa etapa, e a resposta final será gravada pelo ContextLab. Como a comparação depende dessas restrições, sua verificação no piloto será requisito para iniciar a coleta.
 
-\section{Definição dos resultados esperados}
+Testes reservados, histórico Git, saídas anteriores e instruções de outros experimentos ficarão fora da geração. O avaliador, por sua vez, receberá o código de produção completo e as dependências fixadas. Antes da coleta, os testes de referência deverão passar nesse ambiente, mas eles não serão somados à suíte gerada no cálculo das métricas. O executor poderá reutilizar as credenciais de acesso ao serviço, desde que o histórico e os arquivos de cada trajetória permaneçam separados.
+
+\subsection{Procedimento de uma trajetória}
+Cada trajetória seguirá a mesma sequência de passos:
+\begin{enumerate}
+ \item Selecionar a trajetória na ordem sorteada e conferir versões e manifestos.
+ \item Abrir uma sessão nova com o enunciado comum e o contexto permitido, registrando leituras, tempo e \textit{tokens} disponíveis.
+ \item Preservar a submissão ou registrar a ausência de entrega, sem corrigir manualmente a resposta nem escolher outra posteriormente.
+ \item Avaliar a submissão em ambiente limpo e classificar os resultados automáticos.
+ \item Revisar a entrega conforme os critérios comuns e registrar a cobertura focal e a detecção de defeitos das suítes aprovadas.
+\end{enumerate}
+
+Os limites de geração e de avaliação serão calibrados no piloto, considerando a duração observada, as condições do serviço e o orçamento disponível, e serão congelados antes da coleta. O registro distinguirá o limite atingido pela própria tarefa de uma interrupção externa, pois apenas o primeiro caso é um resultado da estratégia. Uma resposta inadequada não será gerada novamente até que se obtenha sucesso.
+
+\subsection{Ocorrências e alterações do protocolo}
+As falhas externas, como a indisponibilidade do serviço, serão separadas dos erros dos testes. A regra de repetição por infraestrutura e seu limite serão definidos antes da coleta, e o registro original será preservado mesmo quando houver repetição. Baixa cobertura ou reprovação não autorizarão uma nova geração. Quando uma medição estiver ausente, sua causa será registrada e o valor não será substituído por zero. Nesses casos, as comparações pareadas informarão quais funções permaneceram disponíveis.
+
+Qualquer alteração do protocolo será registrada com data, motivo e trajetórias afetadas, e a coleta não será encerrada antecipadamente em razão de um resultado favorável. Ao final, o material de reprodução reunirá configurações, manifestos, saídas e análise, sem credenciais e com a devida atribuição aos projetos utilizados.
+
+\section{Avaliação da QP1: aprovação, cobertura e detecção de defeitos}
+\label{sec:avaliacao-qp1}
+A primeira pergunta de pesquisa trata da qualidade das entregas. Para respondê-la, esta seção define como os resultados esperados são estabelecidos, quais comportamentos são avaliados em cada função e como são medidas a aprovação, a cobertura e a detecção de defeitos.
+
+\subsection{Definição dos resultados esperados}
 \label{sec:referencias-teste}
-Um teste precisa estabelecer o que deve acontecer para uma entrada. Esse critério é denominado \textit{oráculo de teste}: ele permite distinguir o comportamento esperado de um comportamento incorreto \cite{barr2015}. Neste estudo, o resultado esperado pode ser um valor retornado, uma alteração nos atributos de um objeto ou uma exceção específica. Assim, a avaliação considera a responsabilidade de cada função, e não apenas a ausência de erros de execução.
+Um teste precisa estabelecer o que deve acontecer para uma determinada entrada. Esse critério é denominado \textit{oráculo de teste}, pois permite distinguir o comportamento esperado de um comportamento incorreto \cite{barr2015}. Neste estudo, o resultado esperado pode ser um valor retornado, uma alteração nos atributos de um objeto ou uma exceção específica. Assim, a avaliação considera a responsabilidade de cada função, e não apenas a ausência de erros de execução.
 
-Os testes de referência são casos revisados pelo pesquisador para verificar essas expectativas. Sua construção utiliza a documentação da revisão escolhida, testes existentes revisados e cálculos que possam ser conferidos independentemente. A leitura do código auxilia na identificação de entradas e dependências, mas o retorno da própria função não será usado como única justificativa para considerá-lo correto. Cada caso registrará a entrada, as condições de execução, o resultado esperado e sua justificativa. Divergências entre essas fontes serão examinadas antes de usar o caso na avaliação de defeitos.
+Os testes de referência são casos revisados pelo pesquisador para verificar essas expectativas. Sua construção utiliza a documentação da revisão escolhida, os testes existentes no projeto, depois de revisados, e cálculos que possam ser conferidos de forma independente. A leitura do código auxilia na identificação de entradas e dependências, mas o retorno da própria função não será usado como única justificativa para considerá-lo correto. Cada caso registrará a entrada, as condições de execução, o resultado esperado e sua justificativa. Se essas fontes divergirem, a divergência será examinada antes que o caso seja usado na avaliação de defeitos.
 
-A seleção de casos contempla situações usuais, limites relevantes e entradas inválidas quando a função prevê sua rejeição. Uma função que recebe objetos já preparados não será cobrada por validações atribuídas a outra parte do sistema. Da mesma forma, um analisador que preserva um trecho como texto não será considerado incorreto apenas por não lançar uma exceção. Essa distinção evita confundir uma expectativa inadequada do teste com um defeito do programa.
+A seleção de casos contempla situações usuais, limites relevantes e entradas inválidas, estas últimas quando a função prevê sua rejeição. Uma função que recebe objetos já preparados não será cobrada por validações atribuídas a outra parte do sistema. Da mesma forma, um analisador que preserva um trecho como texto não será considerado incorreto apenas por não lançar uma exceção. Essa distinção evita confundir uma expectativa inadequada do teste com um defeito do programa.
 
-Os cálculos usarão valores que facilitem a conferência. Quando a função trabalhar com \texttt{Decimal}, as entradas serão construídas de forma a preservar sua representação decimal; quando houver comparação aproximada, a tolerância será justificada e definida antes da coleta. Variáveis de ambiente, datas, unidades e estado dos objetos serão controlados para que diferenças entre execuções não sejam confundidas com efeitos da estratégia.
+Os cálculos usarão valores que facilitem a conferência. Algumas funções trabalham com \texttt{Decimal}, tipo de Python que representa números decimais de forma exata, sem os arredondamentos da representação binária. Nesses casos, as entradas serão construídas de modo a preservar a representação decimal. Quando houver comparação aproximada, a tolerância será justificada e definida antes da coleta. Variáveis de ambiente, datas, unidades e estado dos objetos também serão controlados, para que diferenças entre execuções não sejam confundidas com efeitos da estratégia.
 
-Os testes gerados podem usar entradas diferentes das referências e não precisam reproduzir sua estrutura. As referências verificam o ambiente e fundamentam os defeitos controlados; a suíte gerada é avaliada separadamente. Referências, resultados esperados e alterações reservadas à avaliação não serão fornecidos ao Codex.
+Os testes gerados podem usar entradas diferentes das referências e não precisam reproduzir sua estrutura. As referências servem para verificar o ambiente e fundamentar os defeitos controlados, enquanto a suíte gerada é avaliada separadamente. Referências, resultados esperados e alterações reservadas à avaliação não serão fornecidos ao Codex.
 
-\section{Comportamentos avaliados por projeto}
+\subsection{Comportamentos avaliados por projeto}
 \label{sec:comportamentos-avaliados}
 As funções da Tabela~\ref{tab:funcoes-previstas} representam regras distintas. Por isso, os casos de referência são definidos por alvo, enquanto os critérios de aprovação, cobertura e detecção de defeitos permanecem comuns às três estratégias. Os parágrafos seguintes relacionam cada função às situações que permitem verificar seu comportamento.
 
-\subsection{Fava: orçamento e agregação de valores}
+\subsubsection{Fava: orçamento e agregação de valores}
 Em \texttt{calculate\_budget}, a avaliação considera a conta, a moeda e o intervalo de datas. Os casos incluem ausência de orçamento, períodos de um ou mais dias, mudanças de vigência e durações diferentes de meses. A conferência calcula a parcela diária de cada orçamento e sua soma no período, respeitando a exclusão da data final indicada pela função \cite{fava2026}.
 
 Em \texttt{calculate\_budget\_children}, o interesse é a agregação dos orçamentos das contas selecionadas pelo prefixo do nome. Os casos combinarão conta principal, subcontas e contas com prefixos distintos, inclusive em moedas diferentes. A correspondência textual será distinguida da relação hierárquica entre contas ao justificar cada expectativa. O valor esperado será uma soma calculada a partir das entradas, sem chamar novamente o alvo para produzir a resposta.
 
 Em \texttt{CounterInventory.reduce}, uma função recebida como argumento transforma cada posição contábil em um valor monetário. A avaliação usa uma transformação conhecida e confere a agregação por moeda, o inventário vazio e o cancelamento entre valores opostos. Também verifica o repasse de argumentos à transformação. Ela integra a entrada do teste; o método avaliado e sua lógica de agregação permanecem os originais.
 
-\subsection{wger: consistência de ingredientes e cálculo de porções}
+\subsubsection{wger: consistência de ingredientes e cálculo de porções}
 Em \texttt{IngredientData.sanity\_checks}, os casos verificam ingredientes aceitos, nomes vazios, campos numéricos inadequados e limites das relações entre nutrientes. Ao testar uma restrição, os demais atributos serão mantidos coerentes para que a falha possa ser atribuída à condição examinada. A verificação contempla tanto a exceção \texttt{ValueError} quanto as alterações em campos de texto realizadas pelo método \cite{wger2026}.
 
 Em \texttt{BaseMealItem.get\_nutritional\_values}, a avaliação compara quantidades expressas em gramas e quantidades convertidas por uma unidade de peso. O resultado esperado é calculado pela proporção entre a massa da porção e a base de 100 gramas. Por exemplo, um ingrediente com 10 gramas de proteína por 100 gramas fornece 5 gramas de proteína em uma porção de 50 gramas, pois $10\times50/100=5$. Os casos também distinguem quantidade zero e informação opcional ausente.
 
 Em \texttt{NutritionalValues.\_\_add\_\_}, os casos verificam a soma dos campos correspondentes e a combinação de campos opcionais. A conferência distingue dois valores presentes, um valor informado e outro ausente, e ausência nos dois objetos. O valor \texttt{None}, usado para representar ausência, não será equiparado automaticamente ao número zero. O objeto resultante e os objetos de entrada serão examinados para verificar tanto os valores quanto a preservação dos operandos.
 
-\subsection{python-dotenv: interpretação e resolução de variáveis}
+\subsubsection{python-dotenv: interpretação e resolução de variáveis}
 Em \texttt{parse\_value}, a entrada é um objeto de leitura posicionado no início do valor. Os casos abrangem valores sem aspas, com aspas simples ou duplas, conteúdo vazio e sequências de escape, como a representação de uma quebra de linha. A conferência considera o texto produzido e o avanço da leitura. Aspas não encerradas são tratadas como erro de análise, distinguindo esse comportamento do tratamento de erros feito pelas funções que leem o arquivo completo \cite{pythonDotenv2026}.
 
 Em \texttt{parse\_variables}, o resultado é uma sequência de trechos literais e referências a variáveis. O teste percorre essa sequência e verifica a ordem, o conteúdo e os valores padrão. Casos com variáveis consecutivas, texto antes e depois de uma referência e referências incompletas permitem distinguir reconhecimento de variáveis de preservação de texto literal. Essa função identifica as partes da expressão; a substituição por valores ocorre em outra etapa.
 
 Em \texttt{resolve\_variables}, os casos verificam a substituição das referências e a precedência entre o ambiente do processo e os valores já lidos. O mesmo conjunto de entradas será examinado com as duas opções de \texttt{override}. A avaliação inclui variáveis ausentes, valores padrão, definições anteriores e valores \texttt{None}. O ambiente será controlado e restaurado em cada caso, e os resultados esperados serão definidos para a função selecionada, sem confundi-la com a operação de carregar um arquivo no ambiente.
 
-\subsection{python-stdnum: normalização e validação de identificadores}
+\subsubsection{python-stdnum: normalização e validação de identificadores}
 Nas três funções \texttt{validate}, a avaliação distingue o retorno de um identificador normalizado da rejeição por uma exceção. Elas não retornam simplesmente um valor booleano. Os exemplos publicados pelos projetos e os cálculos dos dígitos verificadores fundamentam as expectativas, mantendo a verificação restrita às regras do software \cite{pythonStdnum2026}.
 
 Em \texttt{stdnum.br.cpf.validate}, os casos incluem representações com separadores permitidos, comprimento inadequado e alteração de um dígito verificador. A conferência considera o identificador normalizado e o tipo de exceção correspondente. As entradas serão escolhidas para isolar a regra examinada, pois uma mesma cadeia pode violar mais de uma condição.
@@ -58,25 +82,14 @@ Em \texttt{stdnum.isbn.validate}, os casos abrangem ISBN de dez e treze caracter
 
 Em \texttt{stdnum.es.nif.validate}, os casos percorrem as regras selecionadas pelos diferentes prefixos. Para cada grupo, a avaliação combina um identificador aceito e uma alteração que viole sua regra de verificação. Os testes chamam o alvo mantendo seus validadores auxiliares originais, para verificar o encaminhamento e a rejeição efetivos. A aceitação por esses validadores não será interpretada como comprovação de existência ou registro do identificador.
 
-\section{Procedimento de uma trajetória}
-\begin{enumerate}
- \item Selecionar a trajetória na ordem sorteada e conferir versões e manifestos.
- \item Abrir sessão nova com enunciado comum e contexto permitido; registrar leituras, tempo e \textit{tokens} disponíveis.
- \item Preservar a submissão, ou registrar ausência de entrega. Não corrigir manualmente nem escolher retrospectivamente outra resposta.
- \item Avaliar em ambiente limpo e classificar os resultados automáticos.
- \item Revisar as entregas conforme os critérios comuns e registrar cobertura focal e detecção de defeitos das suítes aprovadas.
-\end{enumerate}
-
-Limites de geração e avaliação serão calibrados no piloto segundo duração, serviços e orçamento, e congelados antes da coleta. O registro distinguirá limite atingido pela tarefa e interrupção externa. Respostas inadequadas não serão regeneradas até obter sucesso.
-
-\section{Executabilidade, aprovação e qualidade}
-Executar um teste, obter sua aprovação e revelar um defeito são resultados distintos. Uma asserção, isto é, uma verificação escrita no teste, pode ser executada normalmente e falhar por esperar um valor incorreto. Por outro lado, um teste aprovado pode verificar apenas uma propriedade pouco informativa. Os resultados esperados da Seção~\ref{sec:referencias-teste} orientam a revisão dessas verificações.
-
-A coleta de testes mencionada na tabela corresponde à identificação dos testes pelo executor, antes de executá-los. Ela difere da coleta dos dados do experimento. A cobertura focal mede o código exercitado na função selecionada, em vez de considerar o arquivo inteiro.
+\subsection{Executabilidade, aprovação e cobertura}
+\label{sec:aprovacao-cobertura}
+Executar um teste, obter sua aprovação e revelar um defeito são resultados distintos. Uma asserção, isto é, uma verificação escrita no teste, pode ser executada normalmente e falhar por esperar um valor incorreto. Por outro lado, um teste aprovado pode verificar apenas uma propriedade pouco informativa. Por essa razão, os resultados esperados da Seção~\ref{sec:referencias-teste} orientam a revisão dessas verificações, e cada trajetória é registrada nas dimensões da Tabela~\ref{tab:resultados-trajetoria}.
 
 \begin{table}[htbp]
 \centering\small
 \caption{Resultados registrados para cada trajetória}
+\label{tab:resultados-trajetoria}
 \begin{tabularx}{\textwidth}{P{3cm}Y}
 \toprule
 Dimensão & Registro e interpretação\\
@@ -91,45 +104,55 @@ Detecção & Quais defeitos do inventário comum são revelados pela suíte apro
 \fonte{Definições operacionais deste protocolo.}
 \end{table}
 
-Uma suíte que satisfizer as verificações automáticas aguardará revisão humana. O pesquisador examinará as asserções, a preservação da produção e o uso efetivo da função-alvo, sem substituí-la por uma resposta simulada. A decisão e seu responsável serão registrados. Reprovações contra a referência serão investigadas, pois podem decorrer de expectativa incorreta ou revelar um defeito real.
+A coleta de testes mencionada na tabela corresponde à identificação dos testes pelo executor, antes de executá-los, e difere da coleta dos dados do experimento. A cobertura focal, por sua vez, mede o código exercitado na função selecionada, em vez de considerar o arquivo inteiro.
 
-As taxas considerarão todas as gerações observáveis, inclusive saídas inválidas; a análise informará também o total planejado e as faltas por infraestrutura. A aprovação será tratada por suíte: casos individuais que passaram não transformarão uma entrega reprovada em uma fração de aprovação. As contagens por caso servirão ao diagnóstico e serão acompanhadas de suas causas, sem aumentar o número de unidades experimentais.
+Uma suíte que satisfizer as verificações automáticas aguardará revisão humana. Nessa revisão, o pesquisador examinará as asserções, a preservação do código de produção e o uso efetivo da função-alvo, verificando se ela não foi substituída por uma resposta simulada. A decisão e seu responsável serão registrados. As reprovações contra a referência serão investigadas, pois podem decorrer de uma expectativa incorreta do teste ou revelar um defeito real.
 
-Enquanto houver revisão ou avaliação inconclusiva, essa ausência será explicitada. Uma taxa calculada somente sobre decisões conhecidas será identificada como parcial, sem substituir a taxa principal. Resultados pendentes não serão classificados como reprovação nem como aprovação.
+As taxas considerarão todas as gerações observáveis, inclusive as saídas inválidas, e a análise informará também o total planejado e as faltas por infraestrutura. A aprovação será tratada por suíte, de modo que os casos individuais que passaram não transformarão uma entrega reprovada em uma fração de aprovação. As contagens por caso servirão ao diagnóstico e serão acompanhadas de suas causas, sem aumentar o número de unidades experimentais.
 
-A cobertura focal usará mapeamento de linhas e ramificações validado no piloto \cite{coverageBranch}. O mapeamento excluirá definições e corpos de funções aninhadas que não pertençam ao alvo; mera importação do módulo não contará como execução de seu corpo. Funções sem ramificações terão resultado não aplicável nessa dimensão; suítes reprovadas terão cobertura principal não aplicável. A porcentagem do arquivo inteiro e medições parciais de suítes reprovadas não substituirão essa métrica. Cobertura não prova efetividade \cite{inozemtseva2014}.
+Enquanto houver revisão ou avaliação inconclusiva, essa ausência será explicitada. Uma taxa calculada somente sobre as decisões conhecidas será identificada como parcial e não substituirá a taxa principal. Dessa forma, os resultados pendentes não serão classificados como reprovação nem como aprovação.
 
-\section{Detecção de um conjunto limitado de defeitos}
+A cobertura focal usará um mapeamento de linhas e ramificações validado no piloto \cite{coverageBranch}. Esse mapeamento excluirá definições e corpos de funções aninhadas que não pertençam ao alvo, e a mera importação do módulo não contará como execução de seu corpo. Funções sem ramificações terão resultado não aplicável nessa dimensão, assim como as suítes reprovadas não terão cobertura principal. A porcentagem do arquivo inteiro e as medições parciais de suítes reprovadas não substituirão essa métrica. Como discutido no Capítulo~\ref{cap:referencial}, a cobertura não prova a efetividade dos testes \cite{inozemtseva2014}, e por isso é apresentada ao lado da detecção de defeitos.
+
+\subsection{Detecção de um conjunto limitado de defeitos}
 \label{sec:defeitos-controlados}
-Um defeito controlado é uma alteração intencional que torna incorreto um comportamento da função. Seu propósito é verificar se os testes gerados percebem essa mudança. Antes da geração principal, serão preparadas poucas alterações por função, relacionadas aos comportamentos da Seção~\ref{sec:comportamentos-avaliados}. A quantidade será calibrada no piloto, sem limiar atribuído à literatura.
+Um defeito controlado é uma alteração intencional que torna incorreto um comportamento da função. Seu propósito é verificar se os testes gerados percebem essa mudança. Antes da geração principal, serão preparadas até três alterações por função, relacionadas aos comportamentos da Seção~\ref{sec:comportamentos-avaliados}. A quantidade de cada função será definida no piloto, conforme o número de alterações que atenderem aos critérios de elegibilidade descritos a seguir, e não decorre de um limiar atribuído à literatura.
 
-Cada alteração terá um identificador, o trecho de código modificado e um teste de referência que a evidencie. Esse teste, denominado \textit{testemunha}, deverá passar no original e falhar na versão alterada por causa da mudança de comportamento. Erros de sintaxe, importação ou preparação provocados pela alteração não demonstram essa diferença e não tornam o defeito elegível. As alterações propostas incidem no corpo do alvo, preservando suas dependências.
+Cada alteração terá um identificador, o trecho de código modificado e um teste de referência que a evidencie. Esse teste, denominado \textit{testemunha}, deverá passar no código original e falhar na versão alterada por causa da mudança de comportamento. Erros de sintaxe, importação ou preparação provocados pela alteração não demonstram essa diferença e, portanto, não tornam o defeito elegível. As alterações propostas incidem no corpo do alvo e preservam suas dependências.
 
-No exemplo da porção de alimento, retirar a divisão por 100 do cálculo da proteína produz 500 em vez do resultado esperado de 5. Uma verificação que exija 5 distingue os dois comportamentos; outra que exija apenas um valor não negativo aceita ambos. O exemplo ilustra por que executar a linha e aprovar o teste no original não bastam para demonstrar detecção de defeitos.
+No exemplo da porção de alimento, retirar a divisão por 100 do cálculo da proteína produz 500 em vez do resultado esperado de 5. Uma verificação que exija 5 distingue os dois comportamentos, ao passo que outra que exija apenas um valor não negativo aceita ambos. O exemplo ilustra por que executar a linha e aprovar o teste no código original não bastam para demonstrar a detecção de defeitos.
 
-O conjunto de alterações elegíveis constitui o inventário de defeitos. Ele será congelado antes da geração principal e permanecerá idêntico entre estratégias e repetições da mesma função. A ausência de detecção não permitirá acrescentar ou modificar defeitos depois de observar os testes do Codex.
+O conjunto de alterações elegíveis constitui o inventário de defeitos. Ele será congelado antes da geração principal e permanecerá idêntico entre as estratégias e as repetições da mesma função. A ausência de detecção não permitirá acrescentar ou modificar defeitos depois de observar os testes do Codex.
 
-A avaliação executará uma alteração por vez. Uma suíte aprovada detectará o defeito quando produzir falha atribuível ao comportamento modificado. Timeout e falha do avaliador terão categorias próprias, sem contar automaticamente como detecção. Sem alteração elegível, a dimensão será não aplicável.
+A avaliação executará uma alteração por vez. Uma suíte aprovada detectará o defeito quando produzir uma falha atribuível ao comportamento modificado. O esgotamento do tempo limite e a falha do avaliador terão categorias próprias e não contarão automaticamente como detecção. Quando não houver alteração elegível para uma função, a dimensão será não aplicável.
 
-Serão apresentados defeitos detectados, total elegível e completude da medição, junto da taxa de aprovação. Por defeito, também se registrará quantas gerações observáveis produziram suíte aprovada capaz de detectá-lo, incluindo saídas inválidas no denominador. Falhas de infraestrutura na avaliação desse defeito serão informadas à parte e excluídas dessa proporção. Assim, a análise condicionada à aprovação não esconderá as tentativas inutilizáveis. Essa avaliação limitada não representa todos os defeitos reais \cite{just2014}.
+Serão apresentados os defeitos detectados, o total elegível e a completude da medição, junto da taxa de aprovação. Para cada defeito, também se registrará quantas gerações observáveis produziram uma suíte aprovada capaz de detectá-lo, incluindo as saídas inválidas no denominador. As falhas de infraestrutura na avaliação desse defeito serão informadas à parte e excluídas dessa proporção. Assim, a análise condicionada à aprovação não esconderá as tentativas inutilizáveis. Por se limitar a um conjunto pequeno de alterações, essa avaliação não representa todos os defeitos reais \cite{just2014}.
 
-\section{Recursos e comparação dos resultados}
+\section{Avaliação da QP2: tempo, \textit{tokens} e custo}
 \label{sec:recursos-analise}
-Os registros do ContextLab distinguem três intervalos automatizados, medidos em segundos por relógio monotônico:
+A segunda pergunta de pesquisa trata do esforço associado a cada estratégia. Os registros do ContextLab distinguem três intervalos automatizados, medidos em segundos por relógio monotônico:
 \begin{itemize}
  \item \textbf{Preparação:} leitura dos materiais, aplicação das regras e construção do contexto de uma tentativa.
- \item \textbf{Geração:} verificação do cliente, preparação da sessão e execução do adaptador até sua conclusão ou interrupção; inclui o tempo de interação com o agente.
- \item \textbf{Avaliação:} preparação da submissão preservada e execução das verificações pelo avaliador, incluindo defeitos quando aplicáveis.
+ \item \textbf{Geração:} verificação do cliente, preparação da sessão e execução do adaptador até sua conclusão ou interrupção, incluindo o tempo de interação com o agente.
+ \item \textbf{Avaliação:} preparação da submissão preservada e execução das verificações pelo avaliador, incluindo os defeitos quando aplicáveis.
 \end{itemize}
 
-A avaliação inicial e as reavaliações solicitadas durante a revisão possuem registros próprios. A análise somará os intervalos pertinentes para apresentar o esforço automatizado total e identificará o número de reavaliações. Instalação, construção da imagem e validações compartilhadas serão contabilizadas separadamente. O trabalho humano de preparação e revisão será registrado em horas, sem confundi-lo com a duração medida pelo programa.
+A avaliação inicial e as reavaliações solicitadas durante a revisão possuem registros próprios. A análise somará os intervalos pertinentes para apresentar o esforço automatizado total e identificará o número de reavaliações. Instalação, construção da imagem e validações compartilhadas serão contabilizadas separadamente. O trabalho humano de preparação e revisão será registrado em horas, para que não seja confundido com a duração medida pelo programa.
 
-Serão utilizados os totais de \textit{tokens} de entrada e saída informados para a sessão, incluindo interações intermediárias quando abrangidas pela telemetria. Categorias de cache e raciocínio serão preservadas quando expostas, sem somá-las novamente a totais que já as incluam. A análise registrará origem e significado dos campos e eventuais limitações de abrangência. Medição indisponível será ausente, com motivo; caracteres não substituirão \textit{tokens} reais.
+Quanto ao consumo, serão utilizados os totais de \textit{tokens} de entrada e saída informados para a sessão, incluindo as interações intermediárias quando abrangidas pela telemetria. As categorias de cache e raciocínio serão preservadas quando expostas, sem somá-las novamente a totais que já as incluam. A análise registrará a origem e o significado dos campos e as eventuais limitações de abrangência. Uma medição indisponível será tratada como ausente, com seu motivo, e a contagem de caracteres não substituirá os \textit{tokens} reais.
 
-O pesquisador apurará o custo monetário a partir dos registros de uso e das condições de cobrança. Cada valor terá moeda, modelo, data e fonte da tarifa, modalidade de cobrança e origem. Quando houver cobrança por uso, será obtido do provedor ou estimado pela multiplicação dos \textit{tokens} de cada categoria pela tarifa correspondente. A estimativa indicará sua abrangência, incluindo chamadas intermediárias quando mensuradas. Assinaturas serão registradas separadamente; sem cobrança marginal observável, o custo por trajetória será indisponível, não zero. Preços de API poderão fundamentar um cenário hipotético, identificado separadamente da despesa efetiva.
+O pesquisador apurará o custo monetário a partir dos registros de uso e das condições de cobrança. Cada valor terá moeda, modelo, data e fonte da tarifa, modalidade de cobrança e origem. Quando houver cobrança por uso, o valor será obtido do provedor ou estimado pela multiplicação dos \textit{tokens} de cada categoria pela tarifa correspondente, e a estimativa indicará sua abrangência, incluindo as chamadas intermediárias quando mensuradas. As assinaturas serão registradas separadamente. Sem cobrança marginal observável, o custo por trajetória será indisponível, e não zero. Os preços de API poderão fundamentar um cenário hipotético, identificado separadamente da despesa efetiva.
 
-A análise apresentará custo e tempo totais por estratégia e custo por suíte aprovada: custo das gerações observáveis dividido pelo número de aprovações, quando houver dados completos e ao menos uma aprovação. Com nenhuma aprovação, a razão será indefinida. Custos compartilhados terão regra explícita de rateio, permitindo distinguir o consumo da geração do esforço total de preparar e avaliar as entregas.
+A análise apresentará o custo e o tempo totais por estratégia e o custo por suíte aprovada, obtido pela divisão do custo das gerações observáveis pelo número de aprovações. Essa razão será calculada quando houver dados completos e ao menos uma aprovação, e será indefinida quando não houver nenhuma. Os custos compartilhados terão uma regra explícita de rateio, o que permite distinguir o consumo da geração do esforço total de preparar e avaliar as entregas.
 
-Os contrastes principais serão L--A e R--A, com o Codex nas mesmas funções; R--L examinará o acréscimo de dependências diretas. A análise descritiva mostrará taxas, diferenças por função e dispersão das repetições. Qualidade condicionada à aprovação informará denominadores e funções comparáveis em ambos os lados. Resultados serão separados por projeto; uma síntese dará peso igual às funções.
+\section{Comparação entre as estratégias L, R e A}
+\label{sec:comparacao-estrategias}
+Os contrastes principais serão L--A e R--A, calculados com o Codex nas mesmas funções. O contraste R--L examinará o acréscimo de dependências diretas e será apresentado também de forma restrita aos alvos em que os dois pacotes diferirem, conforme a Seção~\ref{sec:selecao-projetos}. A análise descritiva mostrará as taxas, as diferenças por função e a dispersão das repetições. Nas medidas de qualidade condicionadas à aprovação, serão informados os denominadores e as funções comparáveis em ambos os lados do contraste. Os resultados serão separados por projeto, e uma síntese dará peso igual às funções.
 
-As 108 trajetórias não são 108 casos independentes: há doze funções, em quatro projetos, avaliadas repetidamente. As repetições mostram variabilidade; seu número reflete viabilidade, não poder estatístico. Esses cuidados acompanham a avaliação de algoritmos aleatorizados \cite{arcuri2014}. Não serão exigidos testes de significância, regressões ou \textit{bootstrap}. A conclusão poderá apontar resultados mistos ou insuficientes.
+As 108 trajetórias não são 108 casos independentes, pois há doze funções, em quatro projetos, avaliadas repetidamente. As repetições mostram a variabilidade das respostas, e seu número reflete a viabilidade da coleta, não um cálculo de poder estatístico. Esses cuidados acompanham as recomendações para a avaliação de algoritmos aleatorizados \cite{arcuri2014}. Em coerência com esse desenho, a comparação será descritiva e pareada por função, sem exigir testes de significância, regressões ou \textit{bootstrap}.
+
+\section{Interpretação e discussão dos resultados}
+\label{sec:discussao-resultados}
+A discussão relacionará as diferenças observadas ao contexto efetivamente utilizado em cada tentativa. Como as estratégias combinam conteúdo, volume e forma de exploração, um contraste entre elas não isola o efeito da quantidade de \textit{tokens}. Por isso, a interpretação considerará os contextos entregues em L e R e as consultas registradas em A, verificando, por exemplo, se uma dependência incluída em R foi também consultada pelo agente em A.
+
+As duas perguntas de pesquisa serão discutidas em conjunto, pois uma estratégia pode produzir mais suítes aprovadas a um custo maior, ou reduzir o esforço sem alterar a qualidade. O custo por suíte aprovada relaciona essas duas dimensões. Os resultados serão ainda confrontados com os estudos do Capítulo~\ref{cap:relacionados}, em especial com a relação entre recuperação de dependências e custo descrita por \citeonline{ferrer2026}, respeitando as diferenças de linguagem, de protocolo e de métricas.

@@ -1,6 +1,6 @@
 # Situação e próximos marcos
 
-Atualizado em 02/11/2026. O protocolo vigente é **4 projetos × 3 funções × 1 agente (Codex) × 3 estratégias × 3 repetições = 108 tentativas de geração**. São doze funções distintas, 9 gerações por função, 27 por projeto e 36 por estratégia. Cada entrega pode conter vários casos de teste; piloto e avaliação posterior não entram nesse total.
+Atualizado em 15/11/2026. O protocolo vigente é **4 projetos × 3 funções × 1 agente (Codex) × 3 estratégias × 3 repetições = 108 tentativas de geração**. São doze funções distintas, 9 gerações por função, 27 por projeto e 36 por estratégia. Cada entrega pode conter vários casos de teste; piloto e avaliação posterior não entram nesse total.
 
 A comparação é entre L, R e A com modelo, versão e configuração do Codex fixados. Outros agentes, como Claude Code, ficam para trabalhos futuros. As conclusões serão exploratórias, pareadas por função e limitadas à configuração avaliada. Consulte a [decisão de 18/10](REVISAO_PROTOCOLO_2026-10-18.md).
 
@@ -14,6 +14,8 @@ A escrita deve ser acadêmica e compreensível: preferir frases diretas, explica
 
 ## Estado do texto e do instrumento
 
+- Em 15/11, foram aplicadas as 22 anotações do orientador no PDF `revisado/2026-11-07-corr4.pdf`. Principais mudanças: os antigos capítulos 6 e 7 foram unidos em **Protocolo experimental**, com seis seções alinhadas à estrutura sugerida para a versão final (execução, QP1, QP2, comparação, discussão, limitações); `planejamento.tex` passou a conter a seção 6.6; Ferrer e Chicano (2026) entrou como sétimo trabalho relacionado; CATGen passou a ser citado pela publicação na PACMSE/ISSTA; a metodologia distingue problema científico e problema de design e descreve o que é reproduzível; o TCC cita o repositório público `https://github.com/lsprdev/contextlab`.
+- Pendências abertas por essa revisão: (1) publicar o código e o README no repositório citado, que ainda está vazio; (2) confirmar o limite de **até três defeitos por função**, redigido para responder ao pedido de quantificação e ainda não decidido no plano de avaliação; (3) confirmar a regra de apresentar o contraste R–L também restrito aos alvos em que os pacotes diferem; (4) o título "Resultados e Discussão", sugerido pelo orientador, fica para quando houver dados.
 - A [revisão de 02/11 para a cópia do orientador](PLANO_REVISAO_TCC_2026-11-02.md#aplicação-da-revisão) foi aplicada ao resumo/abstract e aos oito capítulos. O ContextLab é descrito como instrumento existente, com fluxo, comandos, configuração, avaliação, revisão e exemplos didáticos. Os experimentos permanecem no futuro, sem incorporar resultados dos pilotos. O cronograma administrativo foi preservado no documento de revisão.
 - Texto acadêmico, resumo/abstract e documentação seguem a matriz de 108.
 - A redação usa “preparação do repositório” e explica os materiais permitidos e excluídos. Essa preparação é comum a L/R/A; em A, o Codex escolhe o que consultar na visão preparada, composta por arquivos virtuais.
