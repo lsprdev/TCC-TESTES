@@ -30,8 +30,8 @@ Os capítulos, na ordem em que aparecem no trabalho:
 | Trabalhos relacionados | [trabalhos_relacionados.tex](texto/capitulos/trabalhos_relacionados.tex) |
 | Metodologia | [metodologia.tex](texto/capitulos/metodologia.tex) |
 | ContextLab: arquitetura e funcionamento | [artefato.tex](texto/capitulos/artefato.tex) |
-| Protocolo experimental (seções 6.1 a 6.5) | [experimentos.tex](texto/capitulos/experimentos.tex) |
-| Protocolo experimental (seção 6.6, limitações e ameaças à validade) | [planejamento.tex](texto/capitulos/planejamento.tex) |
+| Protocolo experimental (seções 6.1 a 6.6) | [experimentos.tex](texto/capitulos/experimentos.tex) |
+| Protocolo experimental (seção 6.7, limitações e ameaças à validade) | [planejamento.tex](texto/capitulos/planejamento.tex) |
 | Considerações finais | [conclusao.tex](texto/capitulos/conclusao.tex) |
 
 `vendor/` reúne arquivos de terceiros; a escrita do TCC fica em `texto/`. A configuração de compilação está em `Makefile` e `latexmkrc`.

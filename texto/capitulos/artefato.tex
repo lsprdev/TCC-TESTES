@@ -68,6 +68,7 @@ A configuração é persistente e específica de cada projeto. Por exemplo, \tex
 
 O Código~\ref{cod:fluxo-projeto} exemplifica o acompanhamento de um piloto do câmbio, considerando o cadastro em modo \texttt{pilot}, modelo, autenticação e dependências previamente definidos. A consulta por \texttt{plan} permite conferir o plano antes de executá-lo.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[caption={Consulta, execução e revisão de um piloto por projeto},label={cod:fluxo-projeto},numbers=none]
 contextlab cambio setup
 contextlab cambio plan
@@ -78,6 +79,7 @@ contextlab cambio show ID --code
 contextlab cambio review ID
 contextlab cambio run --resume LOTE
 \end{lstlisting}
+\end{minipage}
 
 A opção \texttt{--max-runs 1} limita a chamada a uma tentativa ainda não registrada. Ela não reduz a matriz nem limita quantos casos de teste podem aparecer na entrega. Para continuar o mesmo lote, informa-se seu nome em \texttt{--resume LOTE}. A retomada conserva a ordem e pula tentativas já registradas, inclusive malsucedidas; não solicita uma nova resposta para substituir uma falha.
 

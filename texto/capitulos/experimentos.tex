@@ -25,7 +25,7 @@ Cada trajetória seguirá a mesma sequência de passos:
  \item Revisar a entrega conforme os critérios comuns e registrar a cobertura focal e a detecção de defeitos das suítes aprovadas.
 \end{enumerate}
 
-Os limites de geração e de avaliação serão calibrados no piloto, considerando a duração observada, as condições do serviço e o orçamento disponível, e serão congelados antes da coleta. O registro distinguirá o limite atingido pela própria tarefa de uma interrupção externa, pois apenas o primeiro caso é um resultado da estratégia. Uma resposta inadequada não será gerada novamente até que se obtenha sucesso.
+Os limites de geração e de avaliação serão calibrados no piloto, considerando a duração observada, as condições do serviço e o orçamento disponível, e serão congelados antes da coleta. O registro distinguirá o limite atingido pela própria tarefa de uma interrupção externa, pois apenas o primeiro caso é um resultado da estratégia. Uma resposta inadequada será registrada como resultado da tentativa, e a geração não será repetida em busca de uma entrega satisfatória.
 
 \subsection{Ocorrências e alterações do protocolo}
 As falhas externas, como a indisponibilidade do serviço, serão separadas dos erros dos testes. A regra de repetição por infraestrutura e seu limite serão definidos antes da coleta, e o registro original será preservado mesmo quando houver repetição. Baixa cobertura ou reprovação não autorizarão uma nova geração. Quando uma medição estiver ausente, sua causa será registrada e o valor não será substituído por zero. Nesses casos, as comparações pareadas informarão quais funções permaneceram disponíveis.
@@ -132,7 +132,7 @@ Serão apresentados os defeitos detectados, o total elegível e a completude da 
 
 \section{Avaliação da QP2: tempo, \textit{tokens} e custo}
 \label{sec:recursos-analise}
-A segunda pergunta de pesquisa trata do esforço associado a cada estratégia. Os registros do ContextLab distinguem três intervalos automatizados, medidos em segundos por relógio monotônico:
+A segunda pergunta de pesquisa trata do esforço associado a cada estratégia, medido em tempo, em \textit{tokens} e em custo monetário. Os registros do ContextLab distinguem três intervalos automatizados, medidos em segundos por relógio monotônico:
 \begin{itemize}
  \item \textbf{Preparação:} leitura dos materiais, aplicação das regras e construção do contexto de uma tentativa.
  \item \textbf{Geração:} verificação do cliente, preparação da sessão e execução do adaptador até sua conclusão ou interrupção, incluindo o tempo de interação com o agente.
@@ -145,16 +145,26 @@ Quanto ao consumo, serão utilizados os totais de \textit{tokens} de entrada e s
 
 O pesquisador apurará o custo monetário a partir dos registros de uso e das condições de cobrança. Cada valor terá moeda, modelo, data e fonte da tarifa, modalidade de cobrança e origem. Quando houver cobrança por uso, o valor será obtido do provedor ou estimado pela multiplicação dos \textit{tokens} de cada categoria pela tarifa correspondente, e a estimativa indicará sua abrangência, incluindo as chamadas intermediárias quando mensuradas. As assinaturas serão registradas separadamente. Sem cobrança marginal observável, o custo por trajetória será indisponível, e não zero. Os preços de API poderão fundamentar um cenário hipotético, identificado separadamente da despesa efetiva.
 
-A análise apresentará o custo e o tempo totais por estratégia e o custo por suíte aprovada, obtido pela divisão do custo das gerações observáveis pelo número de aprovações. Essa razão será calculada quando houver dados completos e ao menos uma aprovação, e será indefinida quando não houver nenhuma. Os custos compartilhados terão uma regra explícita de rateio, o que permite distinguir o consumo da geração do esforço total de preparar e avaliar as entregas.
+A análise apresentará o tempo, os \textit{tokens} e o custo totais por estratégia. Os custos compartilhados terão uma regra explícita de rateio, o que permite distinguir o consumo da geração do esforço total de preparar e avaliar as entregas.
+
+\section{Avaliação da QP3: relação entre qualidade e esforço}
+\label{sec:qualidade-esforco}
+A terceira pergunta de pesquisa relaciona as duas dimensões anteriores. Uma estratégia que consome menos recursos só representa vantagem se as suítes que produz tiverem qualidade equivalente, e uma estratégia mais cara pode se justificar quando aprova mais suítes ou detecta mais defeitos. Por isso, o esforço será expresso em relação ao resultado obtido.
+
+A medida principal é o esforço por suíte aprovada, calculado para cada função e estratégia. Ele é obtido pela divisão do total consumido por todas as gerações observáveis, incluídas as reprovadas e as inválidas, pelo número de suítes aprovadas. Dessa forma, as tentativas que não resultaram em uma suíte utilizável oneram a estratégia que as produziu. A razão será apresentada em \textit{tokens} de entrada e de saída e, quando houver valor monetário apurado conforme a Seção~\ref{sec:recursos-analise}, também em custo. Ela será calculada quando houver dados completos e ao menos uma aprovação, e será indefinida quando não houver nenhuma. Por exemplo, se três gerações de uma estratégia consumirem juntas 60 mil \textit{tokens} de entrada e duas forem aprovadas, o esforço será de 30 mil \textit{tokens} de entrada por suíte aprovada.
+
+Como a aprovação não assegura a detecção de defeitos, a razão será acompanhada dos defeitos detectados pelas suítes aprovadas. Em cada função, duas estratégias serão consideradas equivalentes em qualidade quando apresentarem a mesma taxa de aprovação e a mesma quantidade de defeitos detectados, e a cobertura focal será informada ao lado dessa comparação. Entre as estratégias equivalentes, a análise indicará a de menor esforço. Quando a qualidade diferir, as duas dimensões serão apresentadas lado a lado, sem reduzi-las a um índice único.
+
+A síntese informará em quantas funções cada estratégia obteve o menor esforço entre as equivalentes e em quantas a estratégia de menor esforço teve qualidade inferior. Essa contagem é descritiva e segue as condições da Seção~\ref{sec:comparacao-estrategias}, sem indicar uma estratégia superior fora da amostra avaliada.
 
 \section{Comparação entre as estratégias L, R e A}
 \label{sec:comparacao-estrategias}
 Os contrastes principais serão L--A e R--A, calculados com o Codex nas mesmas funções. O contraste R--L examinará o acréscimo de dependências diretas e será apresentado também de forma restrita aos alvos em que os dois pacotes diferirem, conforme a Seção~\ref{sec:selecao-projetos}. A análise descritiva mostrará as taxas, as diferenças por função e a dispersão das repetições. Nas medidas de qualidade condicionadas à aprovação, serão informados os denominadores e as funções comparáveis em ambos os lados do contraste. Os resultados serão separados por projeto, e uma síntese dará peso igual às funções.
 
-As 108 trajetórias não são 108 casos independentes, pois há doze funções, em quatro projetos, avaliadas repetidamente. As repetições mostram a variabilidade das respostas, e seu número reflete a viabilidade da coleta, não um cálculo de poder estatístico. Esses cuidados acompanham as recomendações para a avaliação de algoritmos aleatorizados \cite{arcuri2014}. Em coerência com esse desenho, a comparação será descritiva e pareada por função, sem exigir testes de significância, regressões ou \textit{bootstrap}.
+As 108 trajetórias não são 108 casos independentes, pois há doze funções, em quatro projetos, avaliadas repetidamente. Como o resultado de um processo não determinístico varia entre execuções, sua avaliação requer repetições, conforme discutem \citeonline{arcuri2014} para algoritmos aleatorizados. As três repetições deste estudo mostram a variabilidade das respostas em cada função, e seu número foi definido pela viabilidade da coleta. Em coerência com esse desenho, a comparação será descritiva e pareada por função.
 
 \section{Interpretação e discussão dos resultados}
 \label{sec:discussao-resultados}
 A discussão relacionará as diferenças observadas ao contexto efetivamente utilizado em cada tentativa. Como as estratégias combinam conteúdo, volume e forma de exploração, um contraste entre elas não isola o efeito da quantidade de \textit{tokens}. Por isso, a interpretação considerará os contextos entregues em L e R e as consultas registradas em A, verificando, por exemplo, se uma dependência incluída em R foi também consultada pelo agente em A.
 
-As duas perguntas de pesquisa serão discutidas em conjunto, pois uma estratégia pode produzir mais suítes aprovadas a um custo maior, ou reduzir o esforço sem alterar a qualidade. O custo por suíte aprovada relaciona essas duas dimensões. Os resultados serão ainda confrontados com os estudos do Capítulo~\ref{cap:relacionados}, em especial com a relação entre recuperação de dependências e custo descrita por \citeonline{ferrer2026}, respeitando as diferenças de linguagem, de protocolo e de métricas.
+A discussão retomará a terceira pergunta de pesquisa, pois uma estratégia pode produzir mais suítes aprovadas a um custo maior, ou reduzir o esforço sem alterar a qualidade. Os resultados serão ainda confrontados com os estudos do Capítulo~\ref{cap:relacionados}, em especial com a relação entre recuperação de dependências e custo descrita por \citeonline{ferrer2026}, respeitando as diferenças de linguagem, de protocolo e de métricas.

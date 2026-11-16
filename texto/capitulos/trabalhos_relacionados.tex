@@ -51,7 +51,7 @@ Este capítulo compara sete trabalhos sobre contexto para geração de testes, c
 \subsection{Estudo de Ferrer e Chicano}
 \textbf{O que faz.} \citeonline{ferrer2026} estendem o ChatUniTest com a recuperação do código de dependências externas, incluído no \textit{prompt}, e com ajustes nas instruções de geração. O estudo abrange 261 métodos Java de três projetos públicos e quatro industriais, com dez execuções por configuração, e mede cobertura de ramificações, tempo e consumo de \textit{tokens}. Os autores também avaliam a redução das dependências às assinaturas de seus métodos, que diminuiu os \textit{tokens} de entrada sem perda significativa de cobertura.
 
-\textbf{Relação com este TCC.} É o antecedente mais próximo da estratégia R e da segunda pergunta de pesquisa, pois relaciona o acréscimo de dependências ao custo da geração. Seus resultados indicam que o benefício desse acréscimo depende do alvo: foi expressivo no código industrial, desconhecido pelo modelo, e pequeno nos projetos públicos.
+\textbf{Relação com este TCC.} É o antecedente mais próximo da estratégia R e das perguntas de pesquisa sobre esforço, pois relaciona o acréscimo de dependências ao custo da geração. Seus resultados indicam que o benefício desse acréscimo depende do alvo: foi expressivo no código industrial, desconhecido pelo modelo, e pequeno nos projetos públicos.
 
 \textbf{Diferença de recorte.} Aquele estudo recupera dependências de bibliotecas externas em Java e mantém o ciclo de validação e reparo do ChatUniTest. Este TCC recupera definições do próprio projeto em Python, considera uma única submissão e inclui a exploração autônoma pelo agente como estratégia de comparação. Além da cobertura, avalia a aprovação após revisão e a detecção de defeitos controlados.
 

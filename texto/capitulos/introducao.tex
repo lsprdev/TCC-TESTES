@@ -17,11 +17,14 @@ A preparação de contexto envolve regras de seleção, processamento e custo co
 \textbf{Em quatro projetos Python, como o contexto preparado, local ou ampliado por dependências diretas, se compara à exploração autônoma do repositório pelo Codex na geração de testes executáveis, na detecção de defeitos selecionados e no esforço computacional e monetário associado às estratégias?}
 \end{quote}
 
-Serão respondidas duas perguntas operacionais:
+Serão respondidas três perguntas operacionais:
 \begin{enumerate}[label=\textbf{QP\arabic*.}]
 \item Como as estratégias diferem quanto à execução e aprovação dos testes, à cobertura da função e à detecção de defeitos previamente definidos?
 \item Como diferem quanto aos tempos de preparação, geração e avaliação, aos \textit{tokens} de entrada e saída e ao custo monetário, distinguindo medição, estimativa e indisponibilidade?
+\item Considerando qualidade e esforço em conjunto, alguma estratégia obtém suítes aprovadas, capazes de detectar os defeitos definidos, com menor consumo de \textit{tokens} e menor custo?
 \end{enumerate}
+
+As duas primeiras perguntas descrevem cada dimensão separadamente. A terceira as relaciona, pois uma estratégia mais econômica só é vantajosa se entregar testes de qualidade equivalente.
 
 \section{Justificativa}
 Gerar um arquivo de teste não assegura que ele execute nem verifique o comportamento pretendido. Definir resultados esperados envolve o problema do oráculo \cite{barr2015}; cobertura, por sua vez, não equivale à capacidade de revelar defeitos \cite{inozemtseva2014}. Por isso, o estudo distingue execução, aprovação e utilidade observável dos testes.
@@ -37,5 +40,5 @@ Desenvolver e avaliar um artefato do tipo instanciação que compare contexto pr
 \item Implementar L, R e A com materiais permitidos e critérios explícitos de seleção;
 \item Automatizar sessões independentes do Codex e a avaliação posterior das entregas;
 \item Registrar aprovação, cobertura focal, detecção de defeitos, parâmetros, tempos, consumo de \textit{tokens} e dados para análise de custo monetário;
-\item Comparar resultados por função e delimitar o alcance das conclusões.
+\item Comparar resultados por função, relacionar a qualidade obtida ao esforço consumido e delimitar o alcance das conclusões.
 \end{itemize}

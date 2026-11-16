@@ -41,7 +41,7 @@ exemplos quando ajudarem a entender um critério.
 
 - **Texto.** As 22 anotações do orientador de 07/11 foram aplicadas (commit
   `6c5c474`). O TCC tem sete capítulos; o sexto, "Protocolo experimental", reúne
-  execução, QP1, QP2, comparação, discussão e limitações. Resumo, capítulo 6 e
+  execução, QP1, QP2, QP3, comparação, discussão e limitações (seções 6.1 a 6.7). Resumo, capítulo 6 e
   considerações finais estão no futuro e serão reescritos com os resultados.
 - **ContextLab.** Funcional de ponta a ponta, com 181 testes aprovados. O comando
   `serve` abre um visualizador web somente leitura das tentativas (resultados,
@@ -76,6 +76,12 @@ exemplos quando ajudarem a entender um critério.
   didáticos agora; manifesto, referências, defeitos e resultados depois da
   coleta. O código dos quatro projetos não é copiado.
 
+- **QP3 (16/11).** O autor decidiu explicitar uma terceira pergunta: se alguma
+  estratégia obtém suítes aprovadas, capazes de detectar os defeitos, com menor
+  consumo de tokens e menor custo. A medida é o esforço por suíte aprovada, em
+  tokens e, quando apurado, em custo (seção 6.4). A redação das perguntas foi
+  revisada pelo orientador na versão anterior: avisá-lo do acréscimo.
+
 Motivos e medições: [ANALISE_2026-11-15.md](ANALISE_2026-11-15.md).
 
 ## Pendências
@@ -84,7 +90,9 @@ Decisões e ajustes:
 
 1. Regra de repetição por falha de infraestrutura. O texto promete uma regra; o
    programa nunca repete uma tentativa.
-2. Citação de Arcuri e Briand na seção 6.4: conferir o artigo e ajustar a frase.
+2. Citação de Arcuri e Briand na seção 6.5: a frase foi reescrita em 16/11 para
+   citar o artigo pela necessidade de repetições, em redação afirmativa. Falta
+   reler o artigo para confirmar a formulação.
 3. Quadro "critério de aceitação → evidência" no capítulo do ContextLab.
 4. Cálculo de custo, totais por estratégia, categorias de cache e raciocínio e
    contraste R–L restrito. O visualizador já estima o custo por tarifas de API
