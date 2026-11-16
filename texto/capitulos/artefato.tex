@@ -57,6 +57,7 @@ Comando & Finalidade\\
 \texttt{contextlab NOME run} & Criar um lote, validar referências, congelar o plano, gerar e avaliar as entregas.\\
 \texttt{contextlab NOME runs} & Consultar as tentativas e suas situações em tabela.\\
 \texttt{contextlab NOME show ID --code} & Exibir resultados por caso, detalhes de falhas e código da entrega.\\
+\texttt{contextlab NOME serve} & Abrir uma página local, somente de leitura, para filtrar e explorar as tentativas.\\
 \texttt{contextlab NOME review ID} & Registrar a inspeção humana e reavaliar a mesma entrega.\\
 \bottomrule
 \end{tabularx}
@@ -212,6 +213,8 @@ Síntese & CSV e relatórios em JSON e Markdown, com resultados por tentativa e 
 \end{quadro}
 
 No fluxo por projeto, os lotes ficam em \texttt{projects/NOME/runs/}. \texttt{show} apresenta contagens, tabela dos casos e detalhes das falhas; \texttt{--code} acrescenta a entrega. Em testes parametrizados, cada conjunto de entradas aparece como um caso, sem aumentar o número de gerações.
+
+O comando \texttt{serve} apresenta os mesmos registros em uma página aberta no navegador. Ela reúne as tentativas em uma tabela com filtros por projeto, função, estratégia e situação, resume o consumo de \textit{tokens}, as consultas e o tempo de cada estratégia e permite abrir uma tentativa para examinar os casos de teste, a entrega, o contexto recebido e as consultas realizadas. A página é somente de leitura: não reavalia entregas nem registra decisões de revisão, que continuam a cargo do comando \texttt{review}. No fluxo por manifesto, o mesmo comando recebe o diretório de resultados.
 
 O instrumento registra tempos de preparação, geração e avaliação, consultas e \textit{tokens} de entrada e saída quando informados. Categorias adicionais, como cache e raciocínio, são preservadas nos dados de uso quando disponíveis. A análise monetária relacionará esses registros à modalidade de cobrança e às tarifas, conforme a Seção~\ref{sec:recursos-analise}. Campos indisponíveis permanecem ausentes, com sua causa identificada.
 

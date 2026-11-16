@@ -43,9 +43,19 @@ exemplos quando ajudarem a entender um critério.
   `6c5c474`). O TCC tem sete capítulos; o sexto, "Protocolo experimental", reúne
   execução, QP1, QP2, comparação, discussão e limitações. Resumo, capítulo 6 e
   considerações finais estão no futuro e serão reescritos com os resultados.
-- **ContextLab.** Funcional de ponta a ponta, com 173 testes aprovados. O fluxo
+- **ContextLab.** Funcional de ponta a ponta, com 181 testes aprovados. O comando
+  `serve` abre um visualizador web somente leitura das tentativas (resultados,
+  tokens, contexto, consultas e testes gerados) e exporta a página em um arquivo. O fluxo
   completo com Codex e Docker foi exercitado nos projetos didáticos (câmbio e
   OrçaAPI), que estão fora da amostra.
+- **Piloto didático de 16/11.** Lote `20261116-003341-b0cff9` no OrçaAPI, com
+  Codex 0.169.0, `gpt-6.1-sol`, Docker, duas funções, L/R/A e três repetições:
+  18 gerações, todas aprovadas após revisão registrada em nome do autor. Na
+  função de cálculo, as nove suítes detectaram os três defeitos controlados. Em
+  L, sem ver as políticas de desconto e frete, o agente as substituiu por
+  dublês em parte dos testes; em R e A usou as regras reais. Fora da amostra;
+  não é resultado do experimento. Os lotes de 02/11 foram arquivados em
+  `.build/orcaapi/runs-anteriores-2026-11-02/`.
 - **Amostra.** Os quatro projetos foram analisados estaticamente nas revisões
   fixadas. Nada foi instalado nem executado: faltam imagem de avaliação, testes
   de referência, defeitos e manifesto principal.
@@ -77,10 +87,16 @@ Decisões e ajustes:
 2. Citação de Arcuri e Briand na seção 6.4: conferir o artigo e ajustar a frase.
 3. Quadro "critério de aceitação → evidência" no capítulo do ContextLab.
 4. Cálculo de custo, totais por estratégia, categorias de cache e raciocínio e
-   contraste R–L restrito: script de análise ou acréscimo ao relatório.
+   contraste R–L restrito. O visualizador já estima o custo por tarifas de API
+   (`precos.json`), por tentativa e por estratégia, e o custo por suíte
+   aprovada; falta levar isso ao relatório exportado e tratar o R–L restrito.
 5. O enunciado diz "Python 3.11+"; a imagem de avaliação usa Python 3.12.
 6. Avisar o orientador da troca dos dois alvos do Fava.
 7. Publicar o repositório do ContextLab, que o TCC já cita, e escolher a licença.
+8. Critério de revisão para dublês de dependências. O protocolo proíbe simular a
+   função-alvo, mas não diz se substituir as dependências dela é aceitável. No
+   piloto de 16/11 isso ocorreu em L e as suítes foram aprovadas pela regra
+   atual. Decidir e registrar antes da coleta, pois afeta a comparação L–R.
 
 Questões de interpretação a resolver nas referências: tratamento de zero e de
 ausência de informação em `NutritionalValues.__add__`
