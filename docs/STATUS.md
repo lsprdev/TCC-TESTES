@@ -43,9 +43,10 @@ exemplos quando ajudarem a entender um critério.
   `6c5c474`). O TCC tem sete capítulos; o sexto, "Protocolo experimental", reúne
   execução, QP1, QP2, QP3, comparação, discussão e limitações (seções 6.1 a 6.7). Resumo, capítulo 6 e
   considerações finais estão no futuro e serão reescritos com os resultados.
-- **ContextLab.** Funcional de ponta a ponta, com 181 testes aprovados. O comando
+- **ContextLab.** Funcional de ponta a ponta, com 185 testes aprovados. O comando
   `serve` abre um visualizador web somente leitura das tentativas (resultados,
-  tokens, contexto, consultas e testes gerados) e exporta a página em um arquivo. O fluxo
+  tokens, custo estimado, contexto, consultas e testes gerados), traz a
+  documentação do instrumento com diagramas e exporta a página em um arquivo. O fluxo
   completo com Codex e Docker foi exercitado nos projetos didáticos (câmbio e
   OrçaAPI), que estão fora da amostra.
 - **Piloto didático de 16/11.** Lote `20261116-003341-b0cff9` no OrçaAPI, com
