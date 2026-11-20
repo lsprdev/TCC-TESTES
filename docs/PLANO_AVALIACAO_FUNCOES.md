@@ -1,6 +1,6 @@
 # Plano de avaliação das doze funções
 
-Atualizado em **15/11/2026** (troca de dois alvos do Fava; demais fichas de 22/10). Este documento reúne casos, justificativas e alterações
+Atualizado em **20/11/2026** (bump-my-version no lugar do wger; troca de dois alvos do Fava em 15/11; demais fichas de 22/10). Este documento reúne casos, justificativas e alterações
 candidatas para preparar a avaliação. A descrição acadêmica está no capítulo de
 [experimentos](../texto/capitulos/experimentos.tex).
 
@@ -46,7 +46,7 @@ artigo. A referência `barr2015` já integra a bibliografia do TCC.
 | Projeto | Versão | Revisão de consulta |
 |---|---|---|
 | Fava | 1.30.16 | [d8d426f9](https://github.com/beancount/fava/tree/d8d426f9cbf08ace852a4a319adb4b9dda853b69) |
-| wger | 2.7 | [65a1d405](https://github.com/wger-project/wger/tree/65a1d40595a632984f016d9e9de0c103c004d9c4) |
+| bump-my-version | 1.8.1 | [22dbc5c8](https://github.com/callowayproject/bump-my-version/tree/22dbc5c88dba0ce5552078b48278d96467264b6d) |
 | python-dotenv | 1.2.4 | [a565c2cc](https://github.com/theskumar/python-dotenv/tree/a565c2cc41599c48eabc6b7b7f5b826d43c5a6d7) |
 | python-stdnum | 2.2 | [52d31620](https://github.com/arthurdejong/python-stdnum/tree/52d316200c347b4f3d2b61a77ce746f3d28a3815) |
 
@@ -144,69 +144,78 @@ teste com objetos em memória e a presença de ramificações. As fichas
 anteriores permanecem no histórico Git. A ambiguidade da seleção por prefixo
 de contas deixa de afetar a amostra.
 
-## wger
+## bump-my-version
 
-### WGE-01 — IngredientData.sanity_checks
+Incluído em 20/11/2026, em substituição ao wger (motivos em
+[SUBSTITUICAO_WGER_2026-11-20.md](SUBSTITUICAO_WGER_2026-11-20.md)). A configuração
+padrão da ferramenta usa o padrão `(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)`,
+o formato `{major}.{minor}.{patch}` e o modelo de etiqueta `v{new_version}`. Nas
+partes numéricas, o valor opcional é o primeiro valor, `0` por padrão.
 
-**Alvo:** `wger/nutrition/dataclasses.py::IngredientData.sanity_checks`.
-[Código](https://github.com/wger-project/wger/blob/65a1d40595a632984f016d9e9de0c103c004d9c4/wger/nutrition/dataclasses.py#L74),
-[testes](https://github.com/wger-project/wger/blob/65a1d40595a632984f016d9e9de0c103c004d9c4/wger/nutrition/tests/test_dataclass.py)
-e [constantes](https://github.com/wger-project/wger/blob/65a1d40595a632984f016d9e9de0c103c004d9c4/wger/nutrition/consts.py).
+### BMV-01 — VersionConfig.parse
 
-- **Casos e expectativas:** dados coerentes retornam `None`; nome vazio,
-  nutriente acima de 100 e relações incompatíveis provocam `ValueError`.
-  Examinar gordura saturada versus gordura total, açúcar versus carboidratos,
-  soma dos macronutrientes, classificação nutricional e coerência da energia.
-  Conferir também truncamento dos campos de texto a 200 caracteres.
-- **Referência:** variar um limite por vez. Para proteína igual a 100, usar os
-  outros macronutrientes e fibra iguais a zero e energia igual a 400, mantendo
-  os demais atributos válidos. Assim, outra restrição não mascara a fronteira.
-- **Defeito candidato:** trocar `value > 100` por `value >= 100`.
-  A testemunha na fronteira deve ser aceita pelo original e rejeitada pelo alterado.
-- **Preparação:** os testes existentes usam valores numéricos compatíveis com as
-  tolerâncias do código. Não impor `Decimal` a todos os campos: há operações com
-  constantes de ponto flutuante. O estudo verifica as regras implementadas, sem
-  afirmar validade científica ou clínica dessas regras.
+**Alvo:** `bumpversion/versioning/version_config.py::VersionConfig.parse`.
+[Código](https://github.com/callowayproject/bump-my-version/blob/22dbc5c88dba0ce5552078b48278d96467264b6d/bumpversion/versioning/version_config.py#L67);
+depende de [`parse_version`](https://github.com/callowayproject/bump-my-version/blob/22dbc5c88dba0ce5552078b48278d96467264b6d/bumpversion/versioning/serialization.py#L16).
+[Testes](https://github.com/callowayproject/bump-my-version/blob/22dbc5c88dba0ce5552078b48278d96467264b6d/tests/test_versioning/test_version_config.py).
 
-### WGE-02 — BaseMealItem.get_nutritional_values
+- **Casos e expectativas:** `1.2.3` produz as partes 1, 2 e 3 e guarda a cadeia em
+  `original`. Com um grupo opcional no padrão (por exemplo, `-(?P<release>[a-z]+)`
+  opcional com valores `dev`, `rc`, `final` e valor opcional `final`), a ausência do
+  grupo resulta no valor opcional. Cadeia vazia ou que não corresponde ao padrão
+  retorna `None`; com `raise_error=True`, lança `BumpVersionError`. O padrão é
+  procurado em qualquer posição da cadeia (`re.search`), então `v1.2.3` também é
+  interpretada.
+- **Referência:** valores esperados escritos a partir do padrão e das partes
+  configuradas, sem chamar o alvo para produzi-los.
+- **Defeitos candidatos:** (1) inverter a condição do erro, lançando a exceção quando
+  `raise_error` é falso; a testemunha usa cadeia inválida e espera `None`. (2) Omitir
+  `version.original = version_string`; a testemunha confere `original`.
+- **Preparação:** `VersionConfig` exige ao menos uma parte em `part_configs`
+  (`VersionComponentSpec`, modelo Pydantic); sem partes, `VersionSpec` lança
+  `ValueError`. R acrescenta `parse_version`, que concentra a interpretação; L vê
+  apenas a chamada.
 
-**Alvo:** `wger/nutrition/helpers.py::BaseMealItem.get_nutritional_values`.
-[Código](https://github.com/wger-project/wger/blob/65a1d40595a632984f016d9e9de0c103c004d9c4/wger/nutrition/helpers.py#L42)
-e [testes dos cálculos](https://github.com/wger-project/wger/blob/65a1d40595a632984f016d9e9de0c103c004d9c4/wger/nutrition/tests/test_nutritional_calculations.py).
+### BMV-02 — serialize
 
-- **Casos e expectativas:** porções em gramas, conversão por unidade, quantidade
-  zero e campos opcionais ausentes. Dez gramas de proteína por 100 gramas, em uma
-  porção de 50 gramas, resultam em 5; duas unidades de 25 gramas resultam no mesmo.
-- **Referência:** cálculo proporcional conferido sem chamar o método para obter
-  o esperado. Usar valores decimais construídos a partir de texto quando aplicável.
-- **Defeito candidato:** retirar a divisão por 100 somente na atribuição da
-  proteína. A testemunha exige 5, enquanto a expressão alterada produz 500.
-- **Ponto a resolver:** os campos opcionais só são atribuídos quando o valor do
-  ingrediente é avaliado como verdadeiro. Um zero informado pode permanecer
-  `None` na saída. Distinguir isso de uma porção zero com nutriente não nulo.
-  Os testes consultados usam modelos e fixtures; não presumir que serão executáveis
-  sem adaptação no avaliador isolado.
+**Alvo:** `bumpversion/versioning/serialization.py::serialize`.
+[Código](https://github.com/callowayproject/bump-my-version/blob/22dbc5c88dba0ce5552078b48278d96467264b6d/bumpversion/versioning/serialization.py#L81);
+depende de [`labels_for_format`](https://github.com/callowayproject/bump-my-version/blob/22dbc5c88dba0ce5552078b48278d96467264b6d/bumpversion/utils.py#L51).
+[Testes](https://github.com/callowayproject/bump-my-version/blob/22dbc5c88dba0ce5552078b48278d96467264b6d/tests/test_versioning/test_serialization.py).
 
-### WGE-03 — NutritionalValues.__add__
+- **Casos e expectativas:** formatos que exigem partes ausentes do contexto são
+  descartados. Entre os restantes, a ordem de preferência é: contém todas as partes
+  obrigatórias, tem menos partes, aparece antes na lista. Com
+  `["{major}.{minor}.{patch}", "{major}.{minor}"]`, 1.2.0 resulta em `1.2` e 1.2.3 em
+  `1.2.3`. Sem formato utilizável, lança `FormattingError`. Valores do contexto
+  podem ser usados no formato, e o contexto recebido não é alterado.
+- **Referência:** cadeias esperadas deduzidas das regras acima para cada versão.
+- **Defeitos candidatos:** (1) ordenar `num_labels` de forma decrescente; 1.2.0
+  passa a sair `1.2.0`. (2) Retirar `has_required_components` da ordenação; 1.2.3
+  passa a sair `1.2`. (3) Usar o próprio `context` no lugar de `copy(context)`; a
+  testemunha confere que o dicionário do chamador não mudou.
+- **Preparação:** a versão pode ser criada por `VersionSpec.create_version` ou por
+  `VersionConfig.parse`; a cópia de `context` é rasa.
 
-**Alvo:** `wger/nutrition/helpers.py::NutritionalValues.__add__`.
-[Código](https://github.com/wger-project/wger/blob/65a1d40595a632984f016d9e9de0c103c004d9c4/wger/nutrition/helpers.py#L93)
-e [testes específicos](https://github.com/wger-project/wger/blob/65a1d40595a632984f016d9e9de0c103c004d9c4/wger/nutrition/tests/test_nutritional_values.py).
+### BMV-03 — SCMConfig.get_version_from_tag
 
-- **Casos e expectativas:** somar campos correspondentes; nos opcionais, conferir
-  dois valores positivos, um positivo e um ausente, e ambos ausentes. Preservar
-  os objetos de entrada e conferir o novo objeto retornado.
-- **Referência:** proteína 3 mais 2 resulta em 5; fibra ausente combinada com 4
-  resulta em 4; duas fibras ausentes permanecem ausentes. Não confundir ausência
-  de informação com quantidade zero.
-- **Defeito candidato:** trocar a soma da proteína por subtração. O par 3 e 2
-  diferencia o resultado esperado 5 do resultado alterado 1.
-- **Ponto a resolver:** a expressão dos campos opcionais usa condições de verdade
-  e `or`. A leitura indica que zero à esquerda e `None` à direita produzem um
-  resultado diferente da ordem inversa. Os testes consultados não cobrem esse par.
-  É uma questão de interpretação a investigar, não um defeito confirmado por
-  execução. Não pressupor comutatividade para todos os campos nem introduzir um
-  caso ambíguo como testemunha antes de fundamentar a expectativa.
+**Alvo:** `bumpversion/scm/models.py::SCMConfig.get_version_from_tag`.
+[Código](https://github.com/callowayproject/bump-my-version/blob/22dbc5c88dba0ce5552078b48278d96467264b6d/bumpversion/scm/models.py#L35);
+depende de [`extract_regex_flags`](https://github.com/callowayproject/bump-my-version/blob/22dbc5c88dba0ce5552078b48278d96467264b6d/bumpversion/utils.py#L21).
+[Testes](https://github.com/callowayproject/bump-my-version/blob/22dbc5c88dba0ce5552078b48278d96467264b6d/tests/test_scm/test_models.py).
+
+- **Casos e expectativas:** com `v{new_version}` e o padrão da configuração padrão, `v1.2.3` retorna
+  `1.2.3`; etiqueta sem a versão retorna `None`. O prefixo é escapado: com
+  `release.{new_version}`, `releaseX1.2.3` retorna `None`. Um padrão iniciado por
+  `(?x)` tem a marcação movida para o início da expressão completa, antes do prefixo,
+  e continua valendo. Barras invertidas duplicadas no padrão são reduzidas a uma.
+- **Referência:** versões esperadas escritas a partir do modelo e do padrão.
+- **Defeitos candidatos:** (1) retirar `re.escape` do prefixo; a testemunha é o caso
+  `releaseX1.2.3`. (2) Omitir as opções extraídas na expressão final; a testemunha
+  usa um padrão `(?x)` com espaços. (3) Tomar `parts[-1]` como prefixo; a testemunha
+  usa um modelo com sufixo, como `v{new_version}-final`.
+- **Preparação:** `SCMConfig` é um `dataclass` com oito campos obrigatórios, sem
+  Git. R acrescenta `extract_regex_flags`, necessário para entender o defeito (2).
 
 ## python-dotenv
 
@@ -329,7 +338,7 @@ e [testes dos diferentes grupos](https://github.com/arthurdejong/python-stdnum/b
 
 - Preparar ambientes e objetos nos quatro projetos; confirmar que os casos chamam
   os alvos reais e funcionam no avaliador do ContextLab.
-- Resolver as ambiguidades de prefixo no Fava e de zero/ausência no wger antes de
+- Resolver ambiguidades de interpretação antes de
   atribuir correção ou defeito aos casos afetados. Registrar exclusões e motivos.
 - Escrever os testes reservados, revisar suas expectativas e executá-los no
   original. Depois implementar cada alteração em cópia e validar sua testemunha.

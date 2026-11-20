@@ -52,7 +52,7 @@ O Codex recebe as mesmas doze funções em L/R/A, com modelo e configuração fi
 
 A pesquisa mantém DSR e caracteriza o programa como uma instanciação. O experimento controlado avalia estratégias de contexto, mantendo o agente como configuração controlada. Registra aprovação, cobertura focal, detecção de defeitos selecionados, parâmetros de pré-processamento, tempos, tokens de entrada/saída e custo monetário.
 
-A amostra descrita no TCC reúne as aplicações **Fava e wger** e as bibliotecas **python-dotenv e python-stdnum**, com três alvos por projeto. O estado da validação técnica e as pendências estão em [docs/STATUS.md](docs/STATUS.md).
+A amostra descrita no TCC reúne as aplicações **Fava** (web) e **bump-my-version** (linha de comando) e as bibliotecas **python-dotenv e python-stdnum**, com três alvos por projeto. O estado da validação técnica e as pendências estão em [docs/STATUS.md](docs/STATUS.md).
 
 ## Documentação de acompanhamento
 

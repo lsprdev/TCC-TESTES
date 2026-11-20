@@ -1,6 +1,6 @@
 # Situação e próximos marcos
 
-Atualizado em 15/11/2026. A narrativa das etapas anteriores está em
+Atualizado em 20/11/2026. A narrativa das etapas anteriores está em
 [historico/STATUS_ATE_2026-11-15.md](historico/STATUS_ATE_2026-11-15.md).
 
 ## Protocolo vigente
@@ -16,8 +16,8 @@ exploratórias, pareadas por função e limitadas à configuração avaliada.
 
 | Categoria | Projeto | Versão | Alvos |
 |---|---|---|---|
-| Aplicação | Fava | 1.30.16 | `calculate_budget`, `group_entries_by_account`, `find_insert_position` |
-| Aplicação | wger | 2.7 | `IngredientData.sanity_checks`, `BaseMealItem.get_nutritional_values`, `NutritionalValues.__add__` |
+| Aplicação (web) | Fava | 1.30.16 | `calculate_budget`, `group_entries_by_account`, `find_insert_position` |
+| Aplicação (linha de comando) | bump-my-version | 1.8.1 | `VersionConfig.parse`, `serialize`, `SCMConfig.get_version_from_tag` |
 | Biblioteca | python-dotenv | 1.2.4 | `parse_value`, `parse_variables`, `resolve_variables` |
 | Biblioteca | python-stdnum | 2.2 | `br.cpf.validate`, `isbn.validate`, `es.nif.validate` |
 
@@ -62,6 +62,15 @@ exemplos quando ajudarem a entender um critério.
   de referência, defeitos e manifesto principal.
 - **Coleta principal.** Não iniciada.
 
+## Decisões de 20/11/2026
+
+- O wger saiu da amostra e foi substituído pelo bump-my-version 1.8.1, uma
+  aplicação de linha de comando. O Fava continua como aplicação web. Os três
+  alvos novos têm R diferente de L, e a amostra passa a ter 10 de 12 alvos nessa
+  condição. Motivos, triagem de 14 candidatas e medições:
+  [SUBSTITUICAO_WGER_2026-11-20.md](SUBSTITUICAO_WGER_2026-11-20.md). TCC,
+  bibliografia e plano de avaliação foram atualizados.
+
 ## Decisões de 15/11/2026
 
 - Até três defeitos por função; a quantidade de cada função sai do piloto.
@@ -71,8 +80,8 @@ exemplos quando ajudarem a entender um critério.
   ultrapassá-los encerra a sessão. O encerramento em si não mudou.
 - No Fava, `calculate_budget_children` e `CounterInventory.reduce` deram lugar a
   `group_entries_by_account` e `find_insert_position`, porque nos dois primeiros
-  R coincidia com L. A amostra tem 8 de 12 alvos com R diferente de L; wger e
-  python-dotenv não oferecem substitutos isoláveis.
+  R coincidia com L. A amostra ficou com 8 de 12 alvos com R diferente de L
+  (10 de 12 após a troca do wger em 20/11).
 - Repositório público `github.com/lsprdev/contextlab`: instrumento e projetos
   didáticos agora; manifesto, referências, defeitos e resultados depois da
   coleta. O código dos quatro projetos não é copiado.
@@ -100,22 +109,19 @@ Decisões e ajustes:
    (`precos.json`), por tentativa e por estratégia, e o custo por suíte
    aprovada; falta levar isso ao relatório exportado e tratar o R–L restrito.
 5. O enunciado diz "Python 3.11+"; a imagem de avaliação usa Python 3.12.
-6. Avisar o orientador da troca dos dois alvos do Fava.
+6. Avisar o orientador da troca dos dois alvos do Fava e da substituição do wger
+   pelo bump-my-version.
 7. Publicar o repositório do ContextLab, que o TCC já cita, e escolher a licença.
 8. Critério de revisão para dublês de dependências. O protocolo proíbe simular a
    função-alvo, mas não diz se substituir as dependências dela é aceitável. No
    piloto de 16/11 isso ocorreu em L e as suítes foram aprovadas pela regra
    atual. Decidir e registrar antes da coleta, pois afeta a comparação L–R.
 
-Questões de interpretação a resolver nas referências: tratamento de zero e de
-ausência de informação em `NutritionalValues.__add__`
-([PLANO_AVALIACAO_FUNCOES.md](PLANO_AVALIACAO_FUNCOES.md)).
-
 ## Próximos marcos
 
 1. Montar a imagem Docker única com as dependências dos quatro projetos e
-   verificar que os doze alvos importam e executam nela. O wger é o maior risco:
-   importar qualquer módulo dele carrega a configuração do Celery.
+   verificar que os doze alvos importam e executam nela. O Fava é o projeto com
+   mais dependências (Beancount, Flask e outras).
 2. Escrever os testes de referência dos doze alvos.
 3. Implementar os defeitos e suas testemunhas.
 4. Escrever o manifesto principal, com os arquivos incluídos de cada projeto, e
@@ -135,6 +141,7 @@ ausência de informação em `NutritionalValues.__add__`
 | [PLANO_AVALIACAO_FUNCOES.md](PLANO_AVALIACAO_FUNCOES.md) | Casos, fontes e defeitos candidatos dos doze alvos |
 | [REGISTRO_EXPERIMENTAL.md](REGISTRO_EXPERIMENTAL.md) | Dados a preservar por tentativa |
 | [ANALISE_2026-11-15.md](ANALISE_2026-11-15.md) | Verificação do texto, das fontes e do instrumento; achados e decisões |
+| [SUBSTITUICAO_WGER_2026-11-20.md](SUBSTITUICAO_WGER_2026-11-20.md) | Troca do wger pelo bump-my-version: triagem e medições |
 | [REVISAO_PROTOCOLO_2026-10-18.md](REVISAO_PROTOCOLO_2026-10-18.md) | Decisão que definiu a matriz de 108 |
 | [historico/](historico/) | Etapas concluídas: seleção dos projetos, revisões do orientador, exercícios didáticos, verificações e justificativa das fontes |
 
