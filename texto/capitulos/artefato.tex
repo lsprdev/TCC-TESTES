@@ -23,7 +23,7 @@ $\downarrow$\\
 \fonte{Elaboração própria.}
 \end{figure}
 
-O preparador organiza os materiais; o adaptador comunica-se com o agente; o avaliador executa os testes; e o módulo de relatórios reúne as evidências. Essa separação permite aplicar os mesmos critérios às três estratégias. Os resultados da avaliação não retornam ao agente para corrigir a entrega.
+O preparador organiza os materiais, o adaptador comunica-se com o agente, o avaliador executa os testes e o módulo de relatórios reúne as evidências. Essa separação permite aplicar os mesmos critérios às três estratégias. Os resultados da avaliação não retornam ao agente para corrigir a entrega.
 
 A interface pode ser iniciada por \texttt{contextlab} ou \texttt{python -m contextlab}. Há um fluxo por nome de projeto para demonstrações e pilotos e um fluxo por manifesto para controlar explicitamente as etapas e reunir os quatro projetos da coleta principal. Ambos utilizam os mesmos componentes de preparação e avaliação.
 
@@ -33,12 +33,12 @@ O código-fonte do ContextLab, seus testes automatizados e a documentação de i
 \label{sec:comandos-contextlab}
 Um manifesto é o arquivo JSON que descreve o experimento: projetos, funções, agente, estratégias, repetições, limites e ambiente de avaliação. No fluxo por projeto, ele se chama \texttt{contextlab.json} e fica na pasta da aplicação. Por exemplo, o nome \texttt{cambio} identifica a pasta \texttt{projects/cambio/} e sua configuração.
 
-O manifesto referencia a função no código. O campo \texttt{path} indica o arquivo, \texttt{symbol} identifica a função ou o método e \texttt{import} informa seu caminho de importação. Não é necessário copiar a implementação para o JSON: o ContextLab lê o arquivo e localiza a definição selecionada. Os campos \texttt{conditions} e \texttt{repetitions} determinam as estratégias e suas repetições; \texttt{agents} registra o adaptador e o modelo.
+O manifesto referencia a função no código. O campo \texttt{path} indica o arquivo, \texttt{symbol} identifica a função ou o método e \texttt{import} informa seu caminho de importação. Não é necessário copiar a implementação para o JSON: o ContextLab lê o arquivo e localiza a definição selecionada. Os campos \texttt{conditions} e \texttt{repetitions} determinam as estratégias e suas repetições, e \texttt{agents} registra o adaptador e o modelo.
 
 Uma \textit{tentativa} combina projeto, alvo, agente, estratégia e repetição. Um \textit{lote} reúne o plano congelado e os registros de sua execução. Congelar significa preservar a configuração, a ordem, a identificação do ambiente e os hashes das fontes, permitindo verificar se os materiais continuam compatíveis com o experimento. Alterar o JSON editável configura lotes futuros, sem reescrever os já registrados.
 
 \subsection{Uso por projeto}
-O Quadro~\ref{qua:comandos-projeto} reúne os comandos principais. Nos exemplos, \texttt{NOME} representa o nome da pasta do projeto; \texttt{ID}, o identificador de uma tentativa exibido por \texttt{runs}. O código da aplicação deve existir antes do cadastro. O comando \texttt{create} encontra definições Python para seleção pelo operador, sem executar a aplicação, e grava a configuração inicial.
+O Quadro~\ref{qua:comandos-projeto} reúne os comandos principais. Nos exemplos, \texttt{NOME} representa o nome da pasta do projeto, e \texttt{ID}, o identificador de uma tentativa exibido por \texttt{runs}. O código da aplicação deve existir antes do cadastro. O comando \texttt{create} encontra definições Python para seleção pelo operador, sem executar a aplicação, e grava a configuração inicial.
 
 \begin{quadro}[htbp]
 \centering\small
@@ -64,7 +64,7 @@ Comando & Finalidade\\
 \fonte{Interface do ContextLab.}
 \end{quadro}
 
-A configuração é persistente e específica de cada projeto. Por exemplo, \texttt{contextlab cambio configure} altera apenas o cadastro do câmbio. Essa configuração vale para seus novos lotes até ser modificada. O comando \texttt{setup} prepara a imagem, mas não inicia a geração. Dependências próprias exigem uma receita de construção explícita; a opção \texttt{--dockerfile} informa essa receita quando a imagem configurada está ausente.
+A configuração é persistente e específica de cada projeto. Por exemplo, \texttt{contextlab cambio configure} altera apenas o cadastro do câmbio. Essa configuração vale para seus novos lotes até ser modificada. O comando \texttt{setup} prepara a imagem, mas não inicia a geração. Quando o projeto tem dependências próprias, é necessária uma receita de construção explícita, informada pela opção \texttt{--dockerfile} se a imagem configurada estiver ausente.
 
 O Código~\ref{cod:fluxo-projeto} exemplifica o acompanhamento de um piloto do câmbio, considerando o cadastro em modo \texttt{pilot}, modelo, autenticação e dependências previamente definidos. A consulta por \texttt{plan} permite conferir o plano antes de executá-lo.
 
@@ -81,14 +81,14 @@ contextlab cambio run --resume LOTE
 \end{lstlisting}
 \end{minipage}
 
-A opção \texttt{--max-runs 1} limita a chamada a uma tentativa ainda não registrada. Ela não reduz a matriz nem limita quantos casos de teste podem aparecer na entrega. Para continuar o mesmo lote, informa-se seu nome em \texttt{--resume LOTE}. A retomada conserva a ordem e pula tentativas já registradas, inclusive malsucedidas; não solicita uma nova resposta para substituir uma falha.
+A opção \texttt{--max-runs 1} limita a chamada a uma tentativa ainda não registrada. Ela não reduz a matriz nem limita quantos casos de teste podem aparecer na entrega. Para continuar o mesmo lote, informa-se seu nome em \texttt{--resume LOTE}. A retomada conserva a ordem e pula tentativas já registradas, inclusive as malsucedidas, sem solicitar uma nova resposta para substituir uma falha.
 
-A consulta \texttt{context} mostra o pacote inicial em L e R e os arquivos disponíveis para exploração em A. Projetos com vários alvos exigem \texttt{--target ID\_DO\_ALVO}. A opção \texttt{--condition} seleciona o contexto a inspecionar; as estratégias da execução continuam determinadas pelo manifesto.
+A consulta \texttt{context} mostra o pacote inicial em L e R e os arquivos disponíveis para exploração em A. Projetos com vários alvos exigem \texttt{--target ID\_DO\_ALVO}. A opção \texttt{--condition} apenas seleciona o contexto a inspecionar, pois as estratégias da execução continuam determinadas pelo manifesto.
 
 Os comandos \texttt{runs} e \texttt{show} apenas consultam registros. Já \texttt{review} executa novamente os testes preservados e registra as decisões do revisor. A diferença é importante para interpretar a situação \textit{aguardando revisão}, explicada na Seção~\ref{sec:avaliacao-contextlab}. A opção \texttt{--help} apresenta a sintaxe de cada comando.
 
 \subsection{Uso por manifesto na coleta principal}
-A coleta principal reúne os quatro projetos em um manifesto, para manter a ordem sorteada entre funções e estratégias. O nome de uma aplicação não aparece depois de \texttt{contextlab} nessa interface. O Quadro~\ref{qua:comandos-manifesto} apresenta suas etapas; os argumentos de saída identificam onde conservar cada evidência.
+A coleta principal reúne os quatro projetos em um manifesto, para manter a ordem sorteada entre funções e estratégias. O nome de uma aplicação não aparece depois de \texttt{contextlab} nessa interface. O Quadro~\ref{qua:comandos-manifesto} apresenta suas etapas, e os argumentos de saída identificam onde conservar cada evidência.
 
 \begin{quadro}[htbp]
 \centering\small
@@ -102,7 +102,7 @@ Comando & Papel no protocolo\\
 \texttt{doctor} & Verificar executável, versão e capacidades do adaptador.\\
 \texttt{prepare} & Gravar o contexto de um projeto, alvo e estratégia para inspeção.\\
 \texttt{validate} & Executar referências e testes testemunhas dos defeitos.\\
-\texttt{freeze} & Preservar configuração, fontes, ambiente e ordem; em \texttt{main}, exigir evidências de piloto, validação e revisão.\\
+\texttt{freeze} & Preservar configuração, fontes, ambiente e ordem e, em \texttt{main}, exigir evidências de piloto, validação e revisão.\\
 \texttt{run} & Executar o plano a partir do arquivo congelado.\\
 \texttt{review} & Registrar decisões do pesquisador e reavaliar a submissão preservada.\\
 \texttt{report} & Exportar resultados e sínteses, sem executar novamente os testes.\\
@@ -125,13 +125,13 @@ Os parâmetros completos estão documentados no repositório do instrumento, no 
 \label{sec:preparacao-repositorio}
 O ContextLab constrói uma \textit{visão preparada do repositório}: um conjunto de arquivos virtuais com os conteúdos que o agente pode consultar. O manifesto define candidatos à inclusão e exclusões adicionais. O preparador lê esses arquivos da revisão escolhida e aplica as mesmas regras antes de compor qualquer estratégia.
 
-São aceitos arquivos Python e documentos de texto nos formatos Markdown, reStructuredText e texto simples. Documentos exigem indicação explícita de caminho e inspeção do pesquisador. As regras bloqueiam diretórios e nomes reservados a testes, histórico Git, resultados e instruções para agentes, além de links simbólicos e caminhos que escapem do projeto. Verificações de conteúdo identificam padrões de testes e de credenciais; a seleção e a inspeção dos materiais complementam esses filtros.
+São aceitos arquivos Python e documentos de texto nos formatos Markdown, reStructuredText e texto simples. Documentos exigem indicação explícita de caminho e inspeção do pesquisador. As regras bloqueiam diretórios e nomes reservados a testes, histórico Git, resultados e instruções para agentes, além de links simbólicos e caminhos que escapem do projeto. Verificações de conteúdo identificam padrões de testes e de credenciais, e a seleção e a inspeção dos materiais complementam esses filtros.
 
 Exemplos no formato \textit{doctest} combinam comandos e resultados esperados em documentação ou \textit{docstrings}, textos associados a módulos, classes e funções. O preparador omite esses exemplos da visão de geração, preservando a documentação descritiva e a correspondência das linhas. Cada transformação registra sua versão, posição e quantidade de exemplos removidos, com hashes dos conteúdos original e preparado. Outros exemplos que revelem casos reservados são tratados pela curadoria dos materiais, sem pressupor reconhecimento automático de qualquer formato.
 
-A visão preparada é usada apenas para consulta durante a geração. O avaliador conserva separadamente a implementação original e os recursos necessários à execução, incluindo dados de produção definidos na configuração. Os testes de referência permanecem reservados à validação; não são apresentados ao agente nem incorporados à suíte gerada nas métricas. Dessa forma, uma transformação de documentação não reescreve o código de produção avaliado.
+A visão preparada é usada apenas para consulta durante a geração. O avaliador conserva separadamente a implementação original e os recursos necessários à execução, incluindo dados de produção definidos na configuração. Os testes de referência permanecem reservados à validação, sem serem apresentados ao agente nem incorporados à suíte gerada no cálculo das métricas. Dessa forma, uma transformação de documentação não reescreve o código de produção avaliado.
 
-O registro de preparação informa quais candidatos foram incluídos ou excluídos e por quê. L e R são derivados desses conteúdos, evitando reintroduzir exemplos removidos. A preparação controla o acesso durante o experimento; ela não elimina conhecimento adquirido pelo modelo antes da execução.
+O registro de preparação informa quais candidatos foram incluídos ou excluídos e por quê. L e R são derivados desses conteúdos, evitando reintroduzir exemplos removidos. A preparação controla o acesso durante o experimento, mas não elimina o conhecimento adquirido pelo modelo antes da execução.
 
 \section{Estratégias de seleção de contexto}
 Todas as estratégias recebem um enunciado comum com alvo, caminho de importação, versões de execução, formato da entrega e restrições. O enunciado informa também os limites de conteúdo e de consultas da sessão, descritos na Seção~\ref{sec:limites-preparacao}, e avisa que ultrapassá-los encerra a sessão sem entrega. Esse aviso é idêntico nas três estratégias, para que o esgotamento de um limite decorra das escolhas do agente e não do desconhecimento da regra. O enunciado não fornece os resultados esperados dos casos. O Quadro~\ref{qua:estrategias-contexto} distingue o material disponível e quem decide sua seleção.
@@ -152,14 +152,14 @@ Autônomo (A) & Visão preparada do repositório. O agente escolhe arquivos e tr
 \fonte{Definições operacionais deste trabalho.}
 \end{quadro}
 
-Os pacotes L e R entram integralmente no contexto inicial. As ferramentas permitem reler somente os materiais desses pacotes. Em A, o agente inicia com o enunciado e a identificação do alvo; o código é entregue conforme suas consultas. Assim, ter um arquivo disponível não significa que ele foi consultado. O termo \textit{autônomo} designa a escolha das leituras sob as restrições do experimento.
+Os pacotes L e R entram integralmente no contexto inicial. As ferramentas permitem reler somente os materiais desses pacotes. Em A, o agente inicia com o enunciado e a identificação do alvo, e o código é entregue conforme suas consultas. Assim, ter um arquivo disponível não significa que ele foi consultado. O termo \textit{autônomo} designa a escolha das leituras sob as restrições do experimento.
 
 \subsection{Recuperação por dependências diretas}
 O preparador usa a árvore de sintaxe abstrata (AST) de Python para identificar nomes, chamadas e importações \cite{pythonAST}. Um resolvedor relaciona referências a definições em módulos locais, sem executar o projeto. A AST não fornece, por si só, um grafo completo de chamadas nem resolve comportamento dinâmico.
 
-Dependência direta é uma definição do próprio projeto, externa ao arquivo focal, referenciada no corpo do alvo e associável estaticamente a uma declaração. O resolvedor considera funções, classes e declarações de constantes ou variáveis globais. Definições já presentes em L não são duplicadas; os tipos da assinatura integram L. Uma chamada \texttt{modulo.funcao()} com importação explícita pode ser resolvida. A origem de \texttt{obj.metodo()}, sem informação estática suficiente, permanece não resolvida.
+Dependência direta é uma definição do próprio projeto, externa ao arquivo focal, referenciada no corpo do alvo e associável estaticamente a uma declaração. O resolvedor considera funções, classes e declarações de constantes ou variáveis globais. Definições já presentes em L não são duplicadas, e os tipos da assinatura já integram L. Uma chamada \texttt{modulo.funcao()} com importação explícita pode ser resolvida. A origem de \texttt{obj.metodo()}, sem informação estática suficiente, permanece não resolvida.
 
-Bibliotecas externas não são copiadas para R; suas versões integram o ambiente de execução. O resolvedor respeita escopo e sombreamento de nomes e não trata corpos de definições aninhadas como parte do alvo. Ele não completa por suposição importações dinâmicas, importações com curingas ou referências ambíguas.
+Bibliotecas externas não são copiadas para R, pois suas versões integram o ambiente de execução. O resolvedor respeita escopo e sombreamento de nomes e não trata corpos de definições aninhadas como parte do alvo. Ele não completa por suposição importações dinâmicas, importações com curingas ou referências ambíguas.
 
 A construção de R segue quatro passos:
 \begin{enumerate}
@@ -181,20 +181,20 @@ A preparação registra raízes de módulos, normalização das quebras de linha
 
 \section{Geração e avaliação separadas}
 \label{sec:avaliacao-contextlab}
-O adaptador inicia o cliente Codex em uma sessão nova e fornece ferramentas restritas de listagem, leitura e busca sobre os arquivos virtuais. A configuração desabilita execução de comandos, navegação externa e integrações não previstas, e os registros permitem conferir as ferramentas utilizadas. O modo não interativo viabiliza a automação \cite{codexdocs2026}; as restrições dependem também da configuração do cliente \cite{codexConfig} e da verificação exigida pelo protocolo.
+O adaptador inicia o cliente Codex em uma sessão nova e fornece ferramentas restritas de listagem, leitura e busca sobre os arquivos virtuais. A configuração desabilita execução de comandos, navegação externa e integrações não previstas, e os registros permitem conferir as ferramentas utilizadas. O modo não interativo viabiliza a automação \cite{codexdocs2026}, e as restrições dependem também da configuração do cliente \cite{codexConfig} e da verificação exigida pelo protocolo.
 
-O modelo é acessado pelo serviço do provedor. O ContextLab e o cliente podem executar no ambiente virtual do pesquisador, enquanto Docker fornece o ambiente de avaliação dos testes. A imagem contém Python, o executor e as dependências fixadas; os contêineres usados na avaliação são temporários, sem acesso à rede e com limites de recursos. A imagem pode ser reutilizada em várias avaliações compatíveis, sem construir uma imagem por caso de teste.
+O modelo é acessado pelo serviço do provedor. O ContextLab e o cliente podem executar no ambiente virtual do pesquisador, enquanto Docker fornece o ambiente de avaliação dos testes. A imagem contém Python, o executor e as dependências fixadas, e os contêineres usados na avaliação são temporários, sem acesso à rede e com limites de recursos. A imagem pode ser reutilizada em várias avaliações compatíveis, sem construir uma imagem por caso de teste.
 
 O adaptador recolhe a resposta final, e o ContextLab preserva o arquivo entregue antes de avaliá-lo. Erros de sintaxe, importação, preparação e asserção recebem registros distintos. O avaliador verifica também se a produção foi preservada e se o corpo da função-alvo foi exercitado.
 
 Uma suíte que satisfaz as verificações automáticas fica \textit{aguardando revisão}. O pesquisador confere se há asserções comportamentais, se a função foi usada sem substituição por uma resposta simulada e se a implementação permaneceu intacta. O comando \texttt{review} registra responsável e decisões, reexecuta a mesma submissão e preserva a avaliação inicial. Essa reavaliação não constitui uma nova geração nem autoriza editar os testes.
 
-A aprovação exige os critérios automáticos e a revisão humana. Uma suíte com casos aprovados e um caso falho pode ser reprovada como conjunto; os resultados individuais explicam a causa, mas não equivalem a aprovações parciais de uma geração. A cobertura principal e a avaliação de defeitos consideram as suítes aprovadas. Na detecção de defeitos, a atribuição da falha ao comportamento alterado também é registrada.
+A aprovação exige os critérios automáticos e a revisão humana. Uma suíte com casos aprovados e um caso falho pode ser reprovada como conjunto. Nesse caso, os resultados individuais explicam a causa, mas não equivalem a aprovações parciais de uma geração. A cobertura principal e a avaliação de defeitos consideram as suítes aprovadas. Na detecção de defeitos, a atribuição da falha ao comportamento alterado também é registrada.
 
 A demonstração \texttt{demo} usa uma entrega autoral previamente escrita, carregada pelo adaptador \texttt{fixture}, sem chamada ao modelo. Somente essa modalidade admite avaliação local mediante \texttt{--trusted-local}. Os pilotos com Codex e a coleta principal utilizam Docker. Assim, uma demonstração verifica o fluxo do instrumento sem ser contabilizada como geração por IA.
 
 \section{Registros e relatórios}
-Os arquivos de saída preservam decisões e evidências em diferentes níveis. O Quadro~\ref{qua:registros-contextlab} resume suas finalidades; não é necessário consultar todos os arquivos para acompanhar uma tentativa pela CLI.
+Os arquivos de saída preservam decisões e evidências em diferentes níveis. O Quadro~\ref{qua:registros-contextlab} resume suas finalidades, e não é necessário consultar todos os arquivos para acompanhar uma tentativa pela CLI.
 
 \begin{quadro}[htbp]
 \centering\small
@@ -214,7 +214,7 @@ Síntese & CSV e relatórios em JSON e Markdown, com resultados por tentativa e 
 \fonte{Organização dos registros do ContextLab.}
 \end{quadro}
 
-No fluxo por projeto, os lotes ficam em \texttt{projects/NOME/runs/}. \texttt{show} apresenta contagens, tabela dos casos e detalhes das falhas; \texttt{--code} acrescenta a entrega. Em testes parametrizados, cada conjunto de entradas aparece como um caso, sem aumentar o número de gerações.
+No fluxo por projeto, os lotes ficam em \texttt{projects/NOME/runs/}. O comando \texttt{show} apresenta contagens, tabela dos casos e detalhes das falhas, e a opção \texttt{--code} acrescenta a entrega. Em testes parametrizados, cada conjunto de entradas aparece como um caso, sem aumentar o número de gerações.
 
 O comando \texttt{serve} apresenta os mesmos registros em uma página aberta no navegador. Ela reúne as tentativas em uma tabela com filtros por projeto, função, estratégia e situação, resume o consumo de \textit{tokens}, as consultas e o tempo de cada estratégia e permite abrir uma tentativa para examinar os casos de teste, a entrega, o contexto recebido e as consultas realizadas. A página é somente de leitura: não reavalia entregas nem registra decisões de revisão, que continuam a cargo do comando \texttt{review}. No fluxo por manifesto, o mesmo comando recebe o diretório de resultados.
 
@@ -224,13 +224,13 @@ O instrumento registra tempos de preparação, geração e avaliação, consulta
 \subsection{Câmbio: cálculo independente da interface}
 O projeto autoral de câmbio oferece uma CLI para consultar cotações e converter valores. Consulta e apresentação são separadas do cálculo: \texttt{converter\_para\_brl} recebe quantidade e cotação como entradas. Sua avaliação usa valores fixos e dispensa internet. Isso ilustra como testar uma regra de uma aplicação de terminal sem automatizar seu menu.
 
-Com quantidade igual a 1 e cotação fictícia de 5,125 reais, o arredondamento para centavos com metades para cima deve produzir 5,13. Arredondar para baixo produziria 5,12. Uma verificação de valor não negativo aceitaria ambos; uma verificação do valor esperado distinguiria os comportamentos. O exemplo explica a diferença entre execução, aprovação e detecção.
+Com quantidade igual a 1 e cotação fictícia de 5,125 reais, o arredondamento para centavos com metades para cima deve produzir 5,13. Arredondar para baixo produziria 5,12. Uma verificação de valor não negativo aceitaria ambos, enquanto uma verificação do valor esperado distinguiria os comportamentos. O exemplo explica a diferença entre execução, aprovação e detecção.
 
 \subsection{OrçaAPI: dependências locais e persistência}
 A OrçaAPI é uma aplicação autoral em FastAPI, com validação de dados por Pydantic e persistência em SQLite. A função \texttt{calcular\_orcamento} recebe um pedido validado, calcula o subtotal e utiliza políticas de desconto e frete definidas em outros módulos. Ela retorna os valores calculados, sem salvar o pedido. Essa organização permite ilustrar a informação adicional que dependências locais podem fornecer a R.
 
-A rota \texttt{criar\_orcamento} recebe a requisição, chama o cálculo e salva o resultado. Seu teste HTTP usa o cliente de testes da aplicação e um arquivo SQLite temporário, com dados controlados e regras reais. Dados preparados para o teste não significam banco simulado; o isolamento é obtido por uma base própria para cada caso.
+A rota \texttt{criar\_orcamento} recebe a requisição, chama o cálculo e salva o resultado. Seu teste HTTP usa o cliente de testes da aplicação e um arquivo SQLite temporário, com dados controlados e regras reais. Dados preparados para o teste não significam banco simulado, pois o isolamento é obtido por uma base própria para cada caso.
 
-O alvo de cálculo representa um teste de função; o alvo HTTP exercita também validação, rota e persistência. O ContextLab distingue esses contratos e exige uma verificação humana adicional do uso de HTTP. Esse recurso é destinado a demonstrações e pilotos. A coleta principal mantém testes unitários das doze funções selecionadas.
+O alvo de cálculo representa um teste de função, enquanto o alvo HTTP exercita também validação, rota e persistência. O ContextLab distingue esses contratos e exige uma verificação humana adicional do uso de HTTP. Esse recurso é destinado a demonstrações e pilotos. A coleta principal mantém testes unitários das doze funções selecionadas.
 
 Câmbio e OrçaAPI são externos à amostra principal. Seus exemplos explicam o funcionamento do instrumento e não fundamentam conclusões sobre a superioridade de uma estratégia.

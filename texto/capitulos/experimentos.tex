@@ -6,7 +6,7 @@ A avaliação experimental será realizada com quatro projetos Python e doze fun
 \section{Execução das tentativas e ocorrências}
 \label{sec:execucao-tentativas}
 
-\subsection{Geração e avaliação separadas}
+\subsection{Condições da geração e da avaliação}
 A avaliação relaciona três elementos: o comportamento esperado da função, as verificações presentes nos testes gerados e os defeitos que esses testes conseguem revelar. Para que essa relação seja comparável, as três estratégias usam os mesmos alvos e os mesmos critérios de avaliação.
 
 Uma \textit{trajetória} compreende a tentativa de geração e sua avaliação posterior. Cada trajetória terá uma sessão nova, com modelo e configuração fixados, e considerará no máximo uma submissão. A avaliação ocorrerá somente depois do encerramento da geração, de modo que nenhum erro de execução retorne ao agente para reparo.
@@ -44,7 +44,7 @@ Os testes de referência são casos revisados pelo pesquisador para verificar es
 
 A seleção de casos contempla situações usuais, limites relevantes e entradas inválidas, estas últimas quando a função prevê sua rejeição. Uma função que recebe objetos já preparados não será cobrada por validações atribuídas a outra parte do sistema. Da mesma forma, um analisador que preserva um trecho como texto não será considerado incorreto apenas por não lançar uma exceção. Essa distinção evita confundir uma expectativa inadequada do teste com um defeito do programa.
 
-Os cálculos usarão valores que facilitem a conferência. Algumas funções trabalham com \texttt{Decimal}, tipo de Python que representa números decimais de forma exata, sem os arredondamentos da representação binária. Nesses casos, as entradas serão construídas de modo a preservar a representação decimal. Quando houver comparação aproximada, a tolerância será justificada e definida antes da coleta. Variáveis de ambiente, datas, unidades e estado dos objetos também serão controlados, para que diferenças entre execuções não sejam confundidas com efeitos da estratégia.
+Os cálculos usarão valores que facilitem a conferência. Algumas funções trabalham com \texttt{Decimal}, tipo de Python que representa números decimais de forma exata, sem os arredondamentos da representação binária. Nesses casos, as entradas serão construídas de modo a preservar a representação decimal. Quando houver comparação aproximada, a tolerância será justificada e definida antes da coleta. Variáveis de ambiente, datas, moedas e estado dos objetos também serão controlados, para que diferenças entre execuções não sejam confundidas com efeitos da estratégia.
 
 Os testes gerados podem usar entradas diferentes das referências e não precisam reproduzir sua estrutura. As referências servem para verificar o ambiente e fundamentar os defeitos controlados, enquanto a suíte gerada é avaliada separadamente. Referências, resultados esperados e alterações reservadas à avaliação não serão fornecidos ao Codex.
 
