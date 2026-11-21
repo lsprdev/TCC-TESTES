@@ -15,8 +15,6 @@ texto/
 bibliografia/           Referências em BibTeX
 pdf/                    PDF gerado por make pdf (fora do Git)
 docs/                   Orientações, status e histórico do trabalho
-contextlab/             Instrumento experimental e seus testes
-projects/               Aplicações para aprender e usar o ContextLab
 vendor/                 Dependências LaTeX, licenças e ferramentas incluídas
 .build/                 Arquivos temporários e verificações locais (fora do Git)
 ```
@@ -65,14 +63,14 @@ A amostra descrita no TCC reúne as aplicações **Fava** (web) e **bump-my-vers
 
 Status, pendências e histórico ficam em `/docs`, fora da monografia. O texto acadêmico apresenta o estudo e seus procedimentos em redação pronta para o orientador, sem comentários sobre o andamento do trabalho. Essa [regra de redação](docs/STATUS.md#regra-de-redação-do-tcc) orienta as próximas revisões.
 
-Para entender os resultados do instrumento, consulte o [guia dos arquivos de saída](contextlab/docs/SAIDAS.md): ele explica cada registro, as cópias da entrega e a relação entre casos de teste e aprovação da suíte.
+Para entender os resultados do instrumento, consulte o [guia dos arquivos de saída](https://github.com/lsprdev/contextlab/blob/main/docs/SAIDAS.md): ele explica cada registro, as cópias da entrega e a relação entre casos de teste e aprovação da suíte.
 
-O segundo projeto de aprendizado é o [OrçaAPI](projects/orcamentos/README.md),
+O segundo projeto de aprendizado é o [OrçaAPI](https://github.com/lsprdev/contextlab/blob/main/projects/orcamentos/README.md),
 uma API de orçamentos com FastAPI e SQLite. Ele permite exercitar uma função
 com dependências locais e uma rota HTTP. A [preparação e as verificações](docs/historico/ORCAAPI.md)
 estão no histórico; esse exercício permanece fora da amostra principal.
 
-O instrumento está em [contextlab/](contextlab/README.md): CLI Python, estratégias L/R/A, adaptadores e avaliação separada. Comece pela aplicação [cambio](projects/cambio/README.md) e pelo [guia da primeira execução](contextlab/docs/PRIMEIRO_PROJETO.md). A [referência de comandos](contextlab/docs/COMANDOS.md) reúne todas as opções, exemplos e formas de uso. A interface permite consultar `contextlab cambio plan` e `contextlab cambio runs`; cada aplicação tem seu `contextlab.json`. Loja e Agenda são fixtures internas dos testes do instrumento.
+O instrumento fica em repositório próprio, [lsprdev/contextlab](https://github.com/lsprdev/contextlab), com licença MIT: CLI Python, estratégias L/R/A, adaptadores, avaliação separada e os projetos didáticos. Este repositório guarda só a monografia e o acompanhamento. Para usar o ContextLab, clone-o ao lado deste (`~/Code/contextlab`) e siga o README de lá. Comece pela aplicação [cambio](https://github.com/lsprdev/contextlab/blob/main/projects/cambio/README.md) e pelo [guia da primeira execução](https://github.com/lsprdev/contextlab/blob/main/docs/PRIMEIRO_PROJETO.md). A [referência de comandos](https://github.com/lsprdev/contextlab/blob/main/docs/COMANDOS.md) reúne todas as opções, exemplos e formas de uso. A interface permite consultar `contextlab cambio plan` e `contextlab cambio runs`; cada aplicação tem seu `contextlab.json`. Loja e Agenda são fixtures internas dos testes do instrumento.
 
 A monografia e a validação do ContextLab usam a matriz de 108 gerações, reunida em um manifesto com os quatro projetos. Na coleta principal, os blocos de função e repetição e as três estratégias dentro deles são sorteados com semente registrada. A avaliação de outros agentes fica para trabalhos futuros; o adaptador Claude permanece disponível para extensões do instrumento, fora da matriz atual. O experimento principal não foi executado. Câmbio é um exercício autoral externo à amostra, e suas demonstrações com testes fixos não são resultado do agente.
 

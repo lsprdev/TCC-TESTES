@@ -82,9 +82,12 @@ exemplos quando ajudarem a entender um critério.
   `group_entries_by_account` e `find_insert_position`, porque nos dois primeiros
   R coincidia com L. A amostra ficou com 8 de 12 alvos com R diferente de L
   (10 de 12 após a troca do wger em 20/11).
-- Repositório público `github.com/lsprdev/contextlab`: instrumento e projetos
-  didáticos agora; manifesto, referências, defeitos e resultados depois da
-  coleta. O código dos quatro projetos não é copiado.
+- Repositório público `github.com/lsprdev/contextlab` (MIT), publicado em
+  21/11 com o histórico do instrumento: código e projetos didáticos agora;
+  manifesto, referências, defeitos e resultados depois da coleta. O código dos
+  quatro projetos não é copiado. `contextlab/` e `projects/` saíram deste
+  repositório; alterações no instrumento são feitas só lá, e o TCC citará a
+  *tag* da versão usada na coleta.
 
 - **QP3 (16/11).** O autor decidiu explicitar uma terceira pergunta: se alguma
   estratégia obtém suítes aprovadas, capazes de detectar os defeitos, com menor
@@ -111,7 +114,8 @@ Decisões e ajustes:
 5. O enunciado diz "Python 3.11+"; a imagem de avaliação usa Python 3.12.
 6. Avisar o orientador da troca dos dois alvos do Fava e da substituição do wger
    pelo bump-my-version.
-7. Publicar o repositório do ContextLab, que o TCC já cita, e escolher a licença.
+7. Criar a *tag* do ContextLab usada na coleta e citá-la no TCC (repositório
+   publicado em 21/11, licença MIT).
 8. Critério de revisão para dublês de dependências. O protocolo proíbe simular a
    função-alvo, mas não diz se substituir as dependências dela é aceitável. No
    piloto de 16/11 isso ocorreu em L e as suítes foram aprovadas pela regra
@@ -145,5 +149,5 @@ Decisões e ajustes:
 | [REVISAO_PROTOCOLO_2026-10-18.md](REVISAO_PROTOCOLO_2026-10-18.md) | Decisão que definiu a matriz de 108 |
 | [historico/](historico/) | Etapas concluídas: seleção dos projetos, revisões do orientador, exercícios didáticos, verificações e justificativa das fontes |
 
-Registros locais de pilotos e verificações ficam fora do Git, em
-`projects/*/runs/`, `contextlab/runs/` e `.build/`.
+Registros locais de pilotos e verificações ficam fora do Git: `.build/` aqui e
+`runs/` e `projects/*/runs/` no clone `~/Code/contextlab`.

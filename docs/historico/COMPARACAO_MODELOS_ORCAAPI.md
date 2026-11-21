@@ -122,8 +122,9 @@ recebe um pedido já validado, cujos preços têm até duas casas. Esse caso
 exercita uma entrada fora do contrato. Sol usa entradas válidas e produz
 frações de centavo pelo desconto, o que corresponde ao uso da aplicação.
 
-Fontes: [código Luna/R](../../projects/orcamentos/runs/20261102-174143-7c4081/results/orcamentos__calcular_orcamento__codex__R__1/test_generated.py)
-e [código Sol/R](../../projects/orcamentos/runs/20261102-181902-a473e6/results/orcamentos__calcular_orcamento__codex__R__1/test_generated.py).
+Fontes: código Luna/R em `projects/orcamentos/runs/20261102-174143-7c4081/results/orcamentos__calcular_orcamento__codex__R__1/test_generated.py`
+e código Sol/R em `projects/orcamentos/runs/20261102-181902-a473e6/results/orcamentos__calcular_orcamento__codex__R__1/test_generated.py`,
+registros locais fora do Git, hoje no clone do repositório `lsprdev/contextlab`.
 
 ### 03 — Cálculo / A: mais situações relevantes com as políticas reais
 

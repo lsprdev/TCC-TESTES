@@ -58,5 +58,5 @@ entram nas métricas da suíte gerada e não precisam ser reproduzidos por ela.
 
 - [Situação e próximos marcos](STATUS.md)
 - [Protocolo de 108 gerações](REVISAO_PROTOCOLO_2026-10-18.md)
-- [Guia do ContextLab](../contextlab/README.md)
-- [Preparação de novos projetos](../contextlab/docs/NOVOS_PROJETOS.md)
+- [Guia do ContextLab](https://github.com/lsprdev/contextlab#readme)
+- [Preparação de novos projetos](https://github.com/lsprdev/contextlab/blob/main/docs/NOVOS_PROJETOS.md)

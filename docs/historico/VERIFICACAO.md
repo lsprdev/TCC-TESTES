@@ -63,7 +63,7 @@ principal nem chamam agentes reais.
 
 A revisão anterior está em [historico/VERIFICACAO_2026-10-11.md](VERIFICACAO_2026-10-11.md).
 Os registros do piloto e os limites operacionais estão em
-[contextlab/docs/VERIFICACAO.md](../../contextlab/docs/VERIFICACAO.md).
+[contextlab/docs/VERIFICACAO.md](https://github.com/lsprdev/contextlab/blob/main/docs/VERIFICACAO.md).
 
 ## Redação da seleção planejada — 18/10/2026
 
@@ -151,8 +151,8 @@ texto acadêmico foram substituídas na revisão editorial registrada a seguir.
   inspecionar plano/contexto e consultar tentativas em tabela, mantendo os
   comandos por manifesto para a matriz principal.
 - O README do ContextLab foi reduzido, e o conteúdo detalhado foi preservado em
-  [USO_POR_MANIFESTO.md](../../contextlab/docs/USO_POR_MANIFESTO.md). O
-  [primeiro tutorial](../../contextlab/docs/PRIMEIRO_PROJETO.md) explica função,
+  [USO_POR_MANIFESTO.md](https://github.com/lsprdev/contextlab/blob/main/docs/USO_POR_MANIFESTO.md). O
+  [primeiro tutorial](https://github.com/lsprdev/contextlab/blob/main/docs/PRIMEIRO_PROJETO.md) explica função,
   estratégias, JSON, execução e revisão. README geral, AGENTS e status foram atualizados.
 - Os exemplos internos passaram para `contextlab/tests/fixtures/`; o exemplo
   independente de loja foi arquivado em `docs/historico/exemplos/loja/`.
@@ -161,7 +161,7 @@ texto acadêmico foram substituídas na revisão editorial registrada a seguir.
 - **131 testes do ContextLab e 32 da aplicação passaram**. O menu foi exercitado
   em terminal, a integração HTTP real foi conferida para as duas moedas e uma
   entrega didática passou nos três testes, permanecendo com revisão pendente.
-  Detalhes e limites estão no [registro do instrumento](../../contextlab/docs/VERIFICACAO.md).
+  Detalhes e limites estão no [registro do instrumento](https://github.com/lsprdev/contextlab/blob/main/docs/VERIFICACAO.md).
 - O capítulo do artefato descreve a interface por projeto e usa a conversão de
   câmbio como exemplo de asserção comportamental. A matriz permanece em **108**,
   com os quatro projetos escolhidos; o exercício autoral está fora da amostra.

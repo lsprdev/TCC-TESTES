@@ -4,9 +4,8 @@
 
 - `TCC-IFC.tex` assembles the thesis; edit chapters in `texto/capitulos/`, with the abstract and thesis metadata elsewhere in `texto/`.
 - `bibliografia/referencias.bib` holds citations. `docs/STATUS.md` tracks current status, decisions, and next steps; concluded stages live in `docs/historico/`.
-- `contextlab/src/contextlab/` contains the experiment CLI, context preparation, adapters, and evaluation. Tests live in `contextlab/tests/`; internal fixture projects and manifests live in `contextlab/tests/fixtures/`.
-- `projects/cambio/` is the current teaching application, with its own `contextlab.json`. `projects/orcamentos/` is the second teaching application (FastAPI and SQLite). `vendor/` holds bundled LaTeX dependencies.
-- PDFs belong in `pdf/`, build intermediates in `.build/`, and new experiment outputs in `projects/*/runs/`. Historical outputs remain in `contextlab/runs/`; generated directories are ignored.
+- ContextLab (experiment CLI, tests, docs, and the teaching projects `cambio` and `orcamentos`) lives in its own public repository, `github.com/lsprdev/contextlab` (MIT), cloned locally at `~/Code/contextlab`. Make code changes there, never copy it back here. Experiment outputs (`runs/`, `projects/*/runs/`) stay in that clone, outside Git. The thesis cites a release tag of that repository.
+- `vendor/` holds bundled LaTeX dependencies. PDFs belong in `pdf/` and build intermediates in `.build/`.
 
 ## Build, Test, and Development Commands
 
@@ -17,13 +16,13 @@ From the repository root:
 
 A TeX installation with pdfLaTeX, BibTeX, required packages, and Portuguese hyphenation is necessary. Use `make pdf` so `latexmkrc` configures dependency paths.
 
-For ContextLab, use Python 3.11+:
+For ContextLab, use Python 3.11+ in the separate clone:
 
 ```bash
-cd contextlab
+cd ~/Code/contextlab
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+python -m pip install -e . -e ./projects/cambio
 python -m pytest -q
 python -m contextlab --help
 python -m contextlab cambio plan

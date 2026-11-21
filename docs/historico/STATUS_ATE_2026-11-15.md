@@ -41,10 +41,10 @@ A escrita deve ser acadêmica e compreensível: preferir frases diretas, explica
 ## Interface por projeto e tutorial de câmbio
 
 A aplicação autoral está em `projects/cambio/`, com menu de consulta de dólar/euro,
-conversão e modo sem internet. O guia [Primeiro projeto](../../contextlab/docs/PRIMEIRO_PROJETO.md)
+conversão e modo sem internet. O guia [Primeiro projeto](https://github.com/lsprdev/contextlab/blob/main/docs/PRIMEIRO_PROJETO.md)
 explica configuração, contexto, execução e revisão. O README do instrumento foi
 reduzido; o guia completo permanece em `contextlab/docs/USO_POR_MANIFESTO.md`.
-Uma [referência de comandos](../../contextlab/docs/COMANDOS.md) reúne a sintaxe de
+Uma [referência de comandos](https://github.com/lsprdev/contextlab/blob/main/docs/COMANDOS.md) reúne a sintaxe de
 ambas as interfaces, todas as opções, exemplos e as diferenças entre demonstração,
 piloto, avaliação local e Docker. Ela complementa o tutorial com consulta por comando.
 
@@ -73,7 +73,7 @@ validação antes de qualquer novo piloto de coleta.
 A verificação inicial de 01/11 aprovou 131 testes do instrumento e 32 da aplicação,
 conferiu as consultas reais e executou uma entrega didática com três testes.
 Ela permanece aguardando revisão e não constitui geração por IA. O registro
-detalhado está em [Verificação do ContextLab](../../contextlab/docs/VERIFICACAO.md).
+detalhado está em [Verificação do ContextLab](https://github.com/lsprdev/contextlab/blob/main/docs/VERIFICACAO.md).
 Após acrescentar `setup`, 143 testes do instrumento passaram; a construção e
 a reutilização da imagem foram verificadas com Docker real, sem geração por IA.
 A implementação anterior à inclusão de `setup` foi guardada localmente para
@@ -88,7 +88,7 @@ aprendizado fora da amostra principal, sem comparação entre estratégias.
 
 O `show` agora apresenta resumo, tabela por caso e detalhes das falhas.
 `--code` acrescenta a entrega; `--json` exibe a avaliação técnica. O
-[guia dos arquivos de saída](../../contextlab/docs/SAIDAS.md) explica a estrutura
+[guia dos arquivos de saída](https://github.com/lsprdev/contextlab/blob/main/docs/SAIDAS.md) explica a estrutura
 dos lotes e propõe uma ordem de leitura. Essa apresentação mantém o critério
 de aprovação e as métricas principais existentes; as contagens são diagnósticas.
 **151 testes do instrumento passaram** após a mudança, e os 89 arquivos das
@@ -140,7 +140,7 @@ A avaliação continua usando os arquivos originais. A suíte do instrumento
 passou com **171 testes**. A curadoria
 dos projetos deve conferir outros formatos de exemplos e as exclusões efetivas;
 o reconhecimento automático cobre a sintaxe de doctest. Veja o
-[registro da verificação](../../contextlab/docs/VERIFICACAO.md#remoção-de-doctests-da-visão-de-geração--02112026).
+[registro da verificação](https://github.com/lsprdev/contextlab/blob/main/docs/VERIFICACAO.md#remoção-de-doctests-da-visão-de-geração--02112026).
 
 ## Projetos escolhidos para preparação
 
@@ -169,6 +169,6 @@ A escrita pode avançar com essa seleção provisória antes de clonar ou instal
 
 ## Evidências preservadas
 
-O piloto Codex de 01/10 e suas seis trajetórias estão descritos em [contextlab/docs/VERIFICACAO.md](../../contextlab/docs/VERIFICACAO.md). Os arquivos locais em `contextlab/runs/` permanecem fora do Git. Como a implementação mudou, o piloto antigo não libera a nova coleta: será necessário validar a versão final e gerar novos locks, sem editar os registros antigos.
+O piloto Codex de 01/10 e suas seis trajetórias estão descritos em [contextlab/docs/VERIFICACAO.md](https://github.com/lsprdev/contextlab/blob/main/docs/VERIFICACAO.md). Os arquivos locais em `contextlab/runs/` permanecem fora do Git. Como a implementação mudou, o piloto antigo não libera a nova coleta: será necessário validar a versão final e gerar novos locks, sem editar os registros antigos.
 
 As decisões anteriores e as anotações originais do orientador continuam preservadas, com indicação de que seus números foram superados. As verificações da atualização estão em [VERIFICACAO.md](VERIFICACAO.md).

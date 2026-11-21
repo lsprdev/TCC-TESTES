@@ -78,7 +78,7 @@ Mostrar em um quadro três situações: reprovação automática, passagem nas v
 
 Explicar que uma suíte pode ter casos aprovados e ainda ser reprovada como conjunto. Os resultados por caso ajudam a investigar a falha; não substituem a aprovação da suíte nem representam várias gerações independentes. A revisão pode executar novamente a mesma submissão, preservada, sem pedir outra resposta ao agente.
 
-Apresentar registros por finalidade: configuração congelada, contexto e consultas, resposta e testes gerados, avaliação e revisão, síntese tabular. Um quadro de poucas linhas é suficiente; a árvore completa de arquivos permanece em [SAIDAS.md](../../contextlab/docs/SAIDAS.md).
+Apresentar registros por finalidade: configuração congelada, contexto e consultas, resposta e testes gerados, avaliação e revisão, síntese tabular. Um quadro de poucas linhas é suficiente; a árvore completa de arquivos permanece em [SAIDAS.md](https://github.com/lsprdev/contextlab/blob/main/docs/SAIDAS.md).
 
 ### 6. Exemplos autorais
 

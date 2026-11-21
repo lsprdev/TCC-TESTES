@@ -493,7 +493,7 @@ Renomear símbolos ou escolher código posterior a uma data também não é uma 
 
 1. A escolha para preparação foi definida: Fava, wger, python-dotenv e python-stdnum. Os demais candidatos permanecem como alternativas caso surjam impedimentos técnicos documentados.
 2. Para cada projeto escolhido, conferir documentação, histórico e três ou mais funções possíveis. Os nomes das fichas servem para começar essa inspeção.
-3. Validar tecnicamente instalação, referências, isolamento sem rede, preparação de L/R/A, tamanho do contexto e cobertura focal. Consultar o [guia de novos projetos do ContextLab](../../contextlab/docs/NOVOS_PROJETOS.md).
+3. Validar tecnicamente instalação, referências, isolamento sem rede, preparação de L/R/A, tamanho do contexto e cobertura focal. Consultar o [guia de novos projetos do ContextLab](https://github.com/lsprdev/contextlab/blob/main/docs/NOVOS_PROJETOS.md).
 4. Fechar a tabela de quatro projetos — duas bibliotecas e duas aplicações — e doze funções com commits, dependências, características e justificativas. A seleção não deve usar o desempenho observado do Codex como critério.
 5. Fazer o piloto de geração com **outros alvos**, revisar com o orientador e congelar a configuração antes das 108 tentativas principais.
 

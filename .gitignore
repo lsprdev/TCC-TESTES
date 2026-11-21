@@ -45,7 +45,6 @@ __pycache__/
 .coverage.*
 htmlcov/
 *.egg-info/
-/projects/*/runs/
 
 # Arquivos locais do sistema, editor e sessão
 .DS_Store
