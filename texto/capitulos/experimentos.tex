@@ -138,7 +138,7 @@ A avaliação executou uma alteração por vez. Uma suíte aprovada detecta o de
 
 \subsection{Resultados da QP1}
 \label{sec:resultados-qp1}
-Das 108 gerações, 85 produziram suítes aprovadas: 30 em L, 25 em R e 30 em A, o que corresponde a 83\%, 69\% e 83\% das tentativas de cada estratégia. A Tabela~\ref{tab:aprovacao-funcao} apresenta a aprovação por função. Quatro funções tiveram todas as suítes aprovadas nas três estratégias, enquanto as diferenças se concentraram em \texttt{group\_entries\_by\_account}, \texttt{find\_insert\_position} e \texttt{VersionConfig.parse}.
+Das 108 gerações, 85 produziram suítes aprovadas: 30 em L, 25 em R e 30 em A, o que corresponde a 83\%, 69\% e 83\% das tentativas de cada estratégia.\footnote{Os resultados também podem ser consultados, com gráficos interativos, na página Experimento do site do ContextLab (\url{https://contextlab.lspr.dev}). Os manifestos, os relatórios e o teste entregue em cada tentativa estão na pasta \texttt{experimento-tcc} do repositório público.} A Tabela~\ref{tab:aprovacao-funcao} apresenta a aprovação por função. Quatro funções tiveram todas as suítes aprovadas nas três estratégias, enquanto as diferenças se concentraram em \texttt{group\_entries\_by\_account}, \texttt{find\_insert\_position} e \texttt{VersionConfig.parse}.
 
 \begin{table}[htbp]
 \centering\small
@@ -262,7 +262,7 @@ Em \textit{tokens}, L teve o menor esforço em sete funções e R em quatro. Em 
 \label{sec:comparacao-estrategias}
 Os contrastes principais são L--A e R--A, calculados com o Codex nas mesmas funções. O contraste R--L examina o acréscimo de dependências diretas e é apresentado também de forma restrita aos alvos em que os dois pacotes diferem, conforme a Seção~\ref{sec:selecao-projetos}. A análise é descritiva e pareada por função, e a síntese dá peso igual às funções.
 
-As 108 trajetórias não são 108 casos independentes, pois há doze funções, em quatro projetos, avaliadas repetidamente. Como o resultado de um processo não determinístico varia entre execuções, sua avaliação requer repetições, conforme discutem \citeonline{arcuri2014} para algoritmos aleatorizados. As três repetições deste estudo mostram a variabilidade das respostas em cada função, e seu número foi definido pela viabilidade da coleta.
+As 108 trajetórias não são 108 casos independentes, pois há doze funções, em quatro projetos, avaliadas repetidamente. \citeonline{arcuri2014} mostram que algoritmos aleatorizados produzem resultados diferentes a cada execução sobre o mesmo problema e, por isso, recomendam executá-los muitas vezes em cada instância, com referência de mil execuções, ou justificar um número menor e informar o tempo total do estudo. A geração por um agente de programação também é não determinística, e as três repetições deste estudo mostram a variabilidade das respostas em cada função. Esse número foi definido pelo consumo do modelo em cada sessão e pela revisão humana exigida por cada suíte entregue. A execução das 108 trajetórias levou cerca de 1 hora e 40 minutos. Com três repetições, os resultados são analisados de forma descritiva, sem testes estatísticos.
 
 Na aprovação, a diferença média por função entre L e A foi nula. R ficou 13,9 pontos percentuais abaixo de L e também de A. Restrito aos dez alvos em que R acrescenta conteúdo a L, o contraste R--L foi de 16,7 pontos percentuais a menos para R. Nos \textit{tokens} de entrada, L e R consumiram em média cerca de 53 mil a menos que A por função, e a diferença entre R e L foi praticamente nula.
 
