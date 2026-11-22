@@ -79,6 +79,7 @@ contextlab cambio show ID --code
 contextlab cambio review ID
 contextlab cambio run --resume LOTE
 \end{lstlisting}
+\fonte{Elaboração própria a partir da interface do ContextLab.}
 \end{minipage}
 
 A opção \texttt{--max-runs 1} limita a chamada a uma tentativa ainda não registrada. Ela não reduz a matriz nem limita quantos casos de teste podem aparecer na entrega. Para continuar o mesmo lote, informa-se seu nome em \texttt{--resume LOTE}. A retomada conserva a ordem e pula tentativas já registradas, inclusive as malsucedidas, sem solicitar uma nova resposta para substituir uma falha. A única exceção é a tentativa interrompida por falha de infraestrutura, repetida uma vez com o registro original preservado, conforme a Seção~\ref{sec:ocorrencias}.
@@ -218,7 +219,7 @@ No fluxo por projeto, os lotes ficam em \texttt{projects/NOME/runs/}. O comando 
 
 O comando \texttt{serve} apresenta os mesmos registros em uma página aberta no navegador. Ela reúne as tentativas em uma tabela com filtros por projeto, função, estratégia e situação, resume o consumo de \textit{tokens}, as consultas e o tempo de cada estratégia e permite abrir uma tentativa para examinar os casos de teste, a entrega, o contexto recebido e as consultas realizadas. A página é somente de leitura: não reavalia entregas nem registra decisões de revisão, que continuam a cargo do comando \texttt{review}. No fluxo por manifesto, o mesmo comando recebe o diretório de resultados.
 
-O instrumento registra tempos de preparação, geração e avaliação, consultas e \textit{tokens} de entrada e saída quando informados. Categorias adicionais, como cache e raciocínio, são preservadas nos dados de uso quando disponíveis. A análise monetária relaciona esses registros à modalidade de cobrança e às tarifas, conforme a Seção~\ref{sec:recursos-analise}. Campos indisponíveis permanecem ausentes, com sua causa identificada.
+O instrumento registra tempos de preparação, geração e avaliação, consultas e \textit{tokens} de entrada e saída quando informados. Categorias adicionais, como \textit{cache} e raciocínio, são preservadas nos dados de uso quando disponíveis. A análise monetária relaciona esses registros à modalidade de cobrança e às tarifas, conforme a Seção~\ref{sec:recursos-analise}. Campos indisponíveis permanecem ausentes, com sua causa identificada.
 
 \section{Exemplos didáticos}
 \subsection{Câmbio: cálculo independente da interface}

@@ -9,6 +9,10 @@
 \usepackage{booktabs,longtable,array,tabularx}
 \usepackage{amsmath,amssymb,enumitem,listings,xurl,etoolbox,float,needspace}
 \usepackage[alf]{abntex2cite}
+% Usa nos quadros o mesmo separador das legendas de figuras e tabelas.
+\makeatletter
+\patchcmd{\floatc@plain}{#1:}{#1 --}{}{}
+\makeatother
 \floatstyle{plaintop}
 \newfloat{quadro}{htbp}{loq}
 \floatstyle{plain}
@@ -23,7 +27,7 @@
 \lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
  keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{gray!35},
  backgroundcolor=\color{fundocodigo},numbers=left,numberstyle=\tiny,
- numbersep=7pt,captionpos=b,tabsize=4,
+ numbersep=7pt,captionpos=t,tabsize=4,
  literate={á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1
  {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1
  {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1 {Á}{{\'A}}1 {É}{{\'E}}1
