@@ -175,7 +175,7 @@ A recuperação tem profundidade um: não segue novas dependências dos trechos 
 \label{sec:limites-preparacao}
 O limite de conteúdo é medido em caracteres. Ele inclui o texto do pacote inicial e as respostas das ferramentas, estas contadas na representação em JSON entregue ao agente. Leituras repetidas e respostas de erro também consomem o limite. O enunciado comum é registrado separadamente. Caracteres controlam a entrega de contexto, enquanto os \textit{tokens} informados pelo agente medem consumo segundo sua telemetria.
 
-O arquivo focal não é truncado. Em R, um trecho que não caiba é registrado como omitido, e o preparador examina o seguinte. Limites de consultas e duração complementam o limite de conteúdo. Na coleta principal, os valores serão calibrados no piloto e fixados para todas as estratégias, preservando o pacote L integral.
+O arquivo focal não é truncado. Em R, um trecho que não caiba é registrado como omitido, e o preparador examina o seguinte. Limites de consultas e duração complementam o limite de conteúdo. Na coleta principal, os valores foram calibrados no piloto e fixados para todas as estratégias, preservando o pacote L integral.
 
 A preparação registra raízes de módulos, normalização das quebras de linha, regras de transformação, tamanhos, referências e trechos selecionados. O contexto é construído e cronometrado em cada tentativa. A configuração congelada relaciona esses materiais às versões do instrumento, do projeto e do ambiente.
 
@@ -218,7 +218,7 @@ No fluxo por projeto, os lotes ficam em \texttt{projects/NOME/runs/}. O comando 
 
 O comando \texttt{serve} apresenta os mesmos registros em uma página aberta no navegador. Ela reúne as tentativas em uma tabela com filtros por projeto, função, estratégia e situação, resume o consumo de \textit{tokens}, as consultas e o tempo de cada estratégia e permite abrir uma tentativa para examinar os casos de teste, a entrega, o contexto recebido e as consultas realizadas. A página é somente de leitura: não reavalia entregas nem registra decisões de revisão, que continuam a cargo do comando \texttt{review}. No fluxo por manifesto, o mesmo comando recebe o diretório de resultados.
 
-O instrumento registra tempos de preparação, geração e avaliação, consultas e \textit{tokens} de entrada e saída quando informados. Categorias adicionais, como cache e raciocínio, são preservadas nos dados de uso quando disponíveis. A análise monetária relacionará esses registros à modalidade de cobrança e às tarifas, conforme a Seção~\ref{sec:recursos-analise}. Campos indisponíveis permanecem ausentes, com sua causa identificada.
+O instrumento registra tempos de preparação, geração e avaliação, consultas e \textit{tokens} de entrada e saída quando informados. Categorias adicionais, como cache e raciocínio, são preservadas nos dados de uso quando disponíveis. A análise monetária relaciona esses registros à modalidade de cobrança e às tarifas, conforme a Seção~\ref{sec:recursos-analise}. Campos indisponíveis permanecem ausentes, com sua causa identificada.
 
 \section{Exemplos didáticos}
 \subsection{Câmbio: cálculo independente da interface}
