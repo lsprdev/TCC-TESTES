@@ -39,9 +39,11 @@ cada decisão ligada ao objetivo do experimento.
   observáveis, nenhuma falha de infraestrutura e nenhuma repetição. Três
   tentativas de A atingiram o limite de contexto. A execução levou cerca de 1h40.
 - **Resultados.** Suítes aprovadas: L 30/36, R 25/36, A 30/36. Cobertura focal
-  de 100% e 132/132 defeitos detectados nas suítes aprovadas. Tokens de entrada
-  por tentativa: L 23,8 mil, R 23,7 mil, A 77,0 mil (mínimo). Custo estimado em
-  preço de API: US$ 4,47 no total; por suíte aprovada, L 0,044, R 0,054, A 0,060.
+  de 100% e detecção em 132/132 pares suíte–defeito. Média de tokens de entrada
+  por tentativa com medição: L 23,8 mil (36), R 23,7 mil (36), A 77,0 mil (33).
+  O custo estimado a preços de API para as 105 sessões medidas soma cerca de US$ 4,47,
+  piso para a coleta. Por suíte aprovada, L US$ 0,044, R US$ 0,054 e A pelo menos
+  US$ 0,060, em valores arredondados.
 - **Texto.** Capítulo 6 ("Avaliação experimental") com resultados da QP1 a QP3,
   comparação e discussão por função e por estratégia; resumo, abstract e
   considerações finais reescritos; capítulos no passado; capa como Trabalho de
