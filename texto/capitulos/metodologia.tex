@@ -1,7 +1,7 @@
 % !TeX root = ../../TCC-IFC.tex
 \chapter{Metodologia}
 \label{cap:metodologia}
-\section{Design Science Research}
+\section{\texorpdfstring{\textit{Design Science Research}}{Design Science Research}}
 O trabalho adota \textit{Design Science Research} (DSR), que orienta a construção e a avaliação de artefatos para problemas de Sistemas de Informação \cite{hevner2004}. O processo de Peffers et al. organiza identificação do problema, objetivos, desenvolvimento, demonstração, avaliação e comunicação \cite{peffers2007}. Neste estudo, os exemplos autorais demonstram o funcionamento do ContextLab; a avaliação experimental investiga os resultados das estratégias nos projetos selecionados.
 
 A distinção entre avaliação para aperfeiçoar o artefato e avaliação de seus resultados também orienta o piloto e a coleta principal. O estudo foi conduzido em ambiente controlado; não constitui uma implantação organizacional nem permite inferir benefícios nesse ambiente \cite{venable2016}.
@@ -15,7 +15,7 @@ O artefato deste trabalho é uma \textbf{instanciação}: o ContextLab, programa
 
 O que se oferece para reprodução por terceiros é o próprio instrumento e os registros que ele produz. O código do ContextLab, seus testes automatizados e a documentação de instalação e uso ficam em repositório público, indicado no Capítulo~\ref{cap:artefato}. Com esses materiais, outro pesquisador pode cadastrar um projeto Python, compor os contextos L, R e A para uma função, executar as gerações com suas próprias credenciais e avaliar as entregas no mesmo ambiente. O material do experimento, publicado no mesmo repositório, reúne o manifesto, o protocolo congelado com os \textit{hashes} dos arquivos, as revisões dos projetos, os testes gerados e os registros de avaliação de cada tentativa. Esses registros permitem recalcular as medidas e reavaliar cada entrega em um ambiente reconstruído. Os contextos entregues, os enunciados e os registros das sessões, que contêm código dos projetos, ficaram preservados no acervo local da coleta. As respostas do modelo, por outro lado, podem variar entre execuções, de modo que a reprodução alcança o procedimento e a conferência dos dados, e não a obtenção de testes idênticos.
 
-O autor realizou a validação técnica no piloto: reconstrução dos pacotes, conferência de integridade, tentativas de acesso a arquivos proibidos, separação do avaliador e recálculo das métricas. A integridade foi conferida por hashes, identificadores calculados a partir do conteúdo para detectar alterações. Os critérios e as evidências foram apresentados ao orientador para revisão metodológica antes da coleta.
+O autor realizou a validação técnica no piloto: reconstrução dos pacotes, conferência de integridade, tentativas de acesso a arquivos proibidos, separação do avaliador e recálculo das métricas. A integridade foi conferida por \textit{hashes}, identificadores calculados a partir do conteúdo para detectar alterações. Os critérios e as evidências foram apresentados ao orientador para revisão metodológica antes da coleta.
 
 A avaliação experimental foi executada pelo autor nos projetos selecionados. O Codex é o sistema avaliado, não um participante humano. A utilidade é examinada pela capacidade de produzir comparações auditáveis de qualidade e esforço; não depende de uma estratégia vencer as demais. Piloto formativo e avaliação final em laboratório complementam as etapas de DSR.
 
@@ -130,10 +130,10 @@ Arquivo e alvo & Comportamento de interesse \\
 \multicolumn{2}{l}{\textbf{python-stdnum}}\\*
 \nolinkurl{stdnum/br/cpf.py}\newline
 \nolinkurl{validate}
-& Normaliza e verifica formato, comprimento e dígitos verificadores de CPF. \\*
+& Normaliza e verifica formato, comprimento e dígitos verificadores do Cadastro de Pessoas Físicas (CPF). \\*
 \nolinkurl{stdnum/isbn.py}\newline
 \nolinkurl{validate}
-& Verifica ISBN de dez ou treze caracteres, recorrendo ao validador EAN no segundo caso. \\*
+& Verifica o \textit{International Standard Book Number} (ISBN) de dez ou treze caracteres, recorrendo ao validador do \textit{European Article Number} (EAN) no segundo caso. \\*
 \nolinkurl{stdnum/es/nif.py}\newline
 \nolinkurl{validate}
 & Verifica identificadores fiscais espanhóis, selecionando regras e validadores conforme o prefixo. \\

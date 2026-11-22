@@ -31,11 +31,11 @@ O código-fonte do ContextLab, seus testes automatizados e a documentação de i
 
 \section{Configuração e comandos}
 \label{sec:comandos-contextlab}
-Um manifesto é o arquivo JSON que descreve o experimento: projetos, funções, agente, estratégias, repetições, limites e ambiente de avaliação. No fluxo por projeto, ele se chama \texttt{contextlab.json} e fica na pasta da aplicação. Por exemplo, o nome \texttt{cambio} identifica a pasta \texttt{projects/cambio/} e sua configuração.
+Um manifesto é o arquivo \textit{JavaScript Object Notation} (JSON) que descreve o experimento: projetos, funções, agente, estratégias, repetições, limites e ambiente de avaliação. No fluxo por projeto, ele se chama \texttt{contextlab.json} e fica na pasta da aplicação. Por exemplo, o nome \texttt{cambio} identifica a pasta \texttt{projects/cambio/} e sua configuração.
 
 O manifesto referencia a função no código. O campo \texttt{path} indica o arquivo, \texttt{symbol} identifica a função ou o método e \texttt{import} informa seu caminho de importação. Não é necessário copiar a implementação para o JSON: o ContextLab lê o arquivo e localiza a definição selecionada. Os campos \texttt{conditions} e \texttt{repetitions} determinam as estratégias e suas repetições, e \texttt{agents} registra o adaptador e o modelo.
 
-Uma \textit{tentativa} combina projeto, alvo, agente, estratégia e repetição. Um \textit{lote} reúne o plano congelado e os registros de sua execução. Congelar significa preservar a configuração, a ordem, a identificação do ambiente e os hashes das fontes, permitindo verificar se os materiais continuam compatíveis com o experimento. Alterar o JSON editável configura lotes futuros, sem reescrever os já registrados.
+Uma \textit{tentativa} combina projeto, alvo, agente, estratégia e repetição. Um \textit{lote} reúne o plano congelado e os registros de sua execução. Congelar significa preservar a configuração, a ordem, a identificação do ambiente e os \textit{hashes} das fontes, permitindo verificar se os materiais continuam compatíveis com o experimento. Alterar o JSON editável configura lotes futuros, sem reescrever os já registrados.
 
 \subsection{Uso por projeto}
 O Quadro~\ref{qua:comandos-projeto} reúne os comandos principais. Nos exemplos, \texttt{NOME} representa o nome da pasta do projeto, e \texttt{ID}, o identificador de uma tentativa exibido por \texttt{runs}. O código da aplicação deve existir antes do cadastro. O comando \texttt{create} encontra definições Python para seleção pelo operador, sem executar a aplicação, e grava a configuração inicial.
@@ -81,7 +81,7 @@ contextlab cambio run --resume LOTE
 \end{lstlisting}
 \end{minipage}
 
-A opção \texttt{--max-runs 1} limita a chamada a uma tentativa ainda não registrada. Ela não reduz a matriz nem limita quantos casos de teste podem aparecer na entrega. Para continuar o mesmo lote, informa-se seu nome em \texttt{--resume LOTE}. A retomada conserva a ordem e pula tentativas já registradas, inclusive as malsucedidas, sem solicitar uma nova resposta para substituir uma falha.
+A opção \texttt{--max-runs 1} limita a chamada a uma tentativa ainda não registrada. Ela não reduz a matriz nem limita quantos casos de teste podem aparecer na entrega. Para continuar o mesmo lote, informa-se seu nome em \texttt{--resume LOTE}. A retomada conserva a ordem e pula tentativas já registradas, inclusive as malsucedidas, sem solicitar uma nova resposta para substituir uma falha. A única exceção é a tentativa interrompida por falha de infraestrutura, repetida uma vez com o registro original preservado, conforme a Seção~\ref{sec:ocorrencias}.
 
 A consulta \texttt{context} mostra o pacote inicial em L e R e os arquivos disponíveis para exploração em A. Projetos com vários alvos exigem \texttt{--target ID\_DO\_ALVO}. A opção \texttt{--condition} apenas seleciona o contexto a inspecionar, pois as estratégias da execução continuam determinadas pelo manifesto.
 
@@ -125,9 +125,9 @@ Os parâmetros completos estão documentados no repositório do instrumento, no 
 \label{sec:preparacao-repositorio}
 O ContextLab constrói uma \textit{visão preparada do repositório}: um conjunto de arquivos virtuais com os conteúdos que o agente pode consultar. O manifesto define candidatos à inclusão e exclusões adicionais. O preparador lê esses arquivos da revisão escolhida e aplica as mesmas regras antes de compor qualquer estratégia.
 
-São aceitos arquivos Python e documentos de texto nos formatos Markdown, reStructuredText e texto simples. Documentos exigem indicação explícita de caminho e inspeção do pesquisador. As regras bloqueiam diretórios e nomes reservados a testes, histórico Git, resultados e instruções para agentes, além de links simbólicos e caminhos que escapem do projeto. Verificações de conteúdo identificam padrões de testes e de credenciais, e a seleção e a inspeção dos materiais complementam esses filtros.
+São aceitos arquivos Python e documentos de texto nos formatos Markdown, reStructuredText e texto simples. Documentos exigem indicação explícita de caminho e inspeção do pesquisador. As regras bloqueiam diretórios e nomes reservados a testes, histórico Git, resultados e instruções para agentes, além de \textit{links} simbólicos e caminhos que escapem do projeto. Verificações de conteúdo identificam padrões de testes e de credenciais, e a seleção e a inspeção dos materiais complementam esses filtros.
 
-Exemplos no formato \textit{doctest} combinam comandos e resultados esperados em documentação ou \textit{docstrings}, textos associados a módulos, classes e funções. O preparador omite esses exemplos da visão de geração, preservando a documentação descritiva e a correspondência das linhas. Cada transformação registra sua versão, posição e quantidade de exemplos removidos, com hashes dos conteúdos original e preparado. Outros exemplos que revelem casos reservados são tratados pela curadoria dos materiais, sem pressupor reconhecimento automático de qualquer formato.
+Exemplos no formato \textit{doctest} combinam comandos e resultados esperados em documentação ou \textit{docstrings}, textos associados a módulos, classes e funções. O preparador omite esses exemplos da visão de geração, preservando a documentação descritiva e a correspondência das linhas. Cada transformação registra sua versão, posição e quantidade de exemplos removidos, com \textit{hashes} dos conteúdos original e preparado. Outros exemplos que revelem casos reservados são tratados pela curadoria dos materiais, sem pressupor reconhecimento automático de qualquer formato.
 
 A visão preparada é usada apenas para consulta durante a geração. O avaliador conserva separadamente a implementação original e os recursos necessários à execução, incluindo dados de produção definidos na configuração. Os testes de referência permanecem reservados à validação, sem serem apresentados ao agente nem incorporados à suíte gerada no cálculo das métricas. Dessa forma, uma transformação de documentação não reescreve o código de produção avaliado.
 
@@ -189,12 +189,12 @@ O adaptador recolhe a resposta final, e o ContextLab preserva o arquivo entregue
 
 Uma suíte que satisfaz as verificações automáticas fica \textit{aguardando revisão}. O pesquisador confere se há asserções comportamentais, se a função foi usada sem substituição por uma resposta simulada e se a implementação permaneceu intacta. O comando \texttt{review} registra responsável e decisões, reexecuta a mesma submissão e preserva a avaliação inicial. Essa reavaliação não constitui uma nova geração nem autoriza editar os testes.
 
-A aprovação exige os critérios automáticos e a revisão humana. Uma suíte com casos aprovados e um caso falho pode ser reprovada como conjunto. Nesse caso, os resultados individuais explicam a causa, mas não equivalem a aprovações parciais de uma geração. A cobertura principal e a avaliação de defeitos consideram as suítes aprovadas. Na detecção de defeitos, a atribuição da falha ao comportamento alterado também é registrada.
+A aprovação exige os critérios automáticos e a revisão humana. Uma suíte com casos aprovados e um caso falho é reprovada como conjunto. Nesse caso, os resultados individuais explicam a causa, mas não equivalem a aprovações parciais de uma geração. A cobertura principal e a avaliação de defeitos consideram as suítes aprovadas. Na detecção de defeitos, a atribuição da falha ao comportamento alterado também é registrada.
 
-A demonstração \texttt{demo} usa uma entrega autoral previamente escrita, carregada pelo adaptador \texttt{fixture}, sem chamada ao modelo. Somente essa modalidade admite avaliação local mediante \texttt{--trusted-local}. Os pilotos com Codex e a coleta principal utilizam Docker. Assim, uma demonstração verifica o fluxo do instrumento sem ser contabilizada como geração por IA.
+A demonstração \texttt{demo} usa uma entrega autoral previamente escrita, carregada pelo adaptador \texttt{fixture}, sem chamada ao modelo. Somente essa modalidade admite avaliação local mediante \texttt{--trusted-local}. Os pilotos com Codex e a coleta principal utilizam Docker. Assim, uma demonstração verifica o fluxo do instrumento sem ser contabilizada como geração por inteligência artificial (IA).
 
 \section{Registros e relatórios}
-Os arquivos de saída preservam decisões e evidências em diferentes níveis. O Quadro~\ref{qua:registros-contextlab} resume suas finalidades, e não é necessário consultar todos os arquivos para acompanhar uma tentativa pela CLI.
+Os arquivos de saída preservam decisões e evidências em diferentes níveis. O Quadro~\ref{qua:registros-contextlab} resume suas finalidades, e não é necessário consultar todos os arquivos para acompanhar uma tentativa pela interface de linha de comando (CLI).
 
 \begin{quadro}[htbp]
 \centering\small
@@ -204,11 +204,11 @@ Os arquivos de saída preservam decisões e evidências em diferentes níveis. O
 \toprule
 Grupo & Evidência conservada\\
 \midrule
-Protocolo congelado & Configuração, ordem, versões e hashes para identificar as condições da execução.\\
+Protocolo congelado & Configuração, ordem, versões e \textit{hashes} para identificar as condições da execução.\\
 Contexto e consultas & Materiais preparados, enunciado, transformações e leituras realizadas pelo agente.\\
 Entrega & Resposta final e arquivo de testes, preservados para avaliação e revisão.\\
 Avaliação e revisão & Resultados por caso, falhas, cobertura, defeitos e decisões do pesquisador.\\
-Síntese & CSV e relatórios em JSON e Markdown, com resultados por tentativa e agrupamentos por função e estratégia.\\
+Síntese & Arquivo \textit{Comma-Separated Values} (CSV) e relatórios em JSON e Markdown, com resultados por tentativa e agrupamentos por função e estratégia.\\
 \bottomrule
 \end{tabularx}
 \fonte{Organização dos registros do ContextLab.}
