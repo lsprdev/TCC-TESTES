@@ -103,8 +103,8 @@ Decisões e ajustes:
 
 1. Regra de repetição por falha de infraestrutura: decidida em 21/11 (uma
    repetição quando a falha não é atribuível ao agente, com motivo registrado e
-   registro original preservado; texto na seção 6.1.3). Falta implementar no
-   ContextLab, que hoje nunca repete.
+   registro original preservado; texto na seção 6.1.3). Implementada no
+   ContextLab em 22/11 (`run --resume`).
 2. Citação de Arcuri e Briand na seção 6.5: a frase foi reescrita em 16/11 para
    citar o artigo pela necessidade de repetições, em redação afirmativa. Falta
    reler o artigo para confirmar a formulação.
@@ -119,8 +119,8 @@ Decisões e ajustes:
 7. Criar a *tag* do ContextLab usada na coleta e citá-la no TCC (repositório
    publicado em 21/11, licença MIT).
 8. Dublês de dependências: decidido em 21/11 que são aceitos e marcados na
-   revisão, para análise separada (texto na seção 6.2.4). Falta o campo no
-   `review` do ContextLab. A função-alvo continua sem simulação.
+   revisão, para análise separada (texto na seção 6.2.4). Implementado em 22/11
+   como `--dependency-doubles` no `review`. A função-alvo continua sem simulação.
 
 ## Próximos marcos
 
