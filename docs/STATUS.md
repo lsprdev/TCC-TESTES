@@ -101,8 +101,10 @@ Motivos e medições: [ANALISE_2026-11-15.md](ANALISE_2026-11-15.md).
 
 Decisões e ajustes:
 
-1. Regra de repetição por falha de infraestrutura. O texto promete uma regra; o
-   programa nunca repete uma tentativa.
+1. Regra de repetição por falha de infraestrutura: decidida em 21/11 (uma
+   repetição quando a falha não é atribuível ao agente, com motivo registrado e
+   registro original preservado; texto na seção 6.1.3). Falta implementar no
+   ContextLab, que hoje nunca repete.
 2. Citação de Arcuri e Briand na seção 6.5: a frase foi reescrita em 16/11 para
    citar o artigo pela necessidade de repetições, em redação afirmativa. Falta
    reler o artigo para confirmar a formulação.
@@ -112,20 +114,20 @@ Decisões e ajustes:
    (`precos.json`), por tentativa e por estratégia, e o custo por suíte
    aprovada; falta levar isso ao relatório exportado e tratar o R–L restrito.
 5. O enunciado diz "Python 3.11+"; a imagem de avaliação usa Python 3.12.
-6. Avisar o orientador da troca dos dois alvos do Fava e da substituição do wger
-   pelo bump-my-version.
+6. Orientador avisado em 21/11 da QP3, da troca dos dois alvos do Fava e da
+   substituição do wger pelo bump-my-version.
 7. Criar a *tag* do ContextLab usada na coleta e citá-la no TCC (repositório
    publicado em 21/11, licença MIT).
-8. Critério de revisão para dublês de dependências. O protocolo proíbe simular a
-   função-alvo, mas não diz se substituir as dependências dela é aceitável. No
-   piloto de 16/11 isso ocorreu em L e as suítes foram aprovadas pela regra
-   atual. Decidir e registrar antes da coleta, pois afeta a comparação L–R.
+8. Dublês de dependências: decidido em 21/11 que são aceitos e marcados na
+   revisão, para análise separada (texto na seção 6.2.4). Falta o campo no
+   `review` do ContextLab. A função-alvo continua sem simulação.
 
 ## Próximos marcos
 
-1. Montar a imagem Docker única com as dependências dos quatro projetos e
-   verificar que os doze alvos importam e executam nela. O Fava é o projeto com
-   mais dependências (Beancount, Flask e outras).
+1. Imagem Docker única montada em 21/11 (`contextlab-tcc-avaliador:1`, Python
+   3.12.11, dependências com versões exatas). Os doze alvos importam e executam
+   nela sem rede, a partir dos clones nas revisões fixadas. Área de trabalho no
+   SSD externo: `/Volumes/SANDISK I/experimento-tcc/` (README próprio).
 2. Escrever os testes de referência dos doze alvos.
 3. Implementar os defeitos e suas testemunhas.
 4. Escrever o manifesto principal, com os arquivos incluídos de cada projeto, e
