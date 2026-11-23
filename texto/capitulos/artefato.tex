@@ -33,9 +33,35 @@ O código-fonte do ContextLab, seus testes automatizados e a documentação de i
 \label{sec:comandos-contextlab}
 Um manifesto é o arquivo \textit{JavaScript Object Notation} (JSON) que descreve o experimento: projetos, funções, agente, estratégias, repetições, limites e ambiente de avaliação. No fluxo por projeto, ele se chama \texttt{contextlab.json} e fica na pasta da aplicação. Por exemplo, o nome \texttt{cambio} identifica a pasta \texttt{projects/cambio/} e sua configuração.
 
-O manifesto referencia a função no código. O campo \texttt{path} indica o arquivo, \texttt{symbol} identifica a função ou o método e \texttt{import} informa seu caminho de importação. Não é necessário copiar a implementação para o JSON: o ContextLab lê o arquivo e localiza a definição selecionada. Os campos \texttt{conditions} e \texttt{repetitions} determinam as estratégias e suas repetições, e \texttt{agents} registra o adaptador e o modelo.
+O manifesto referencia a função no código, sem copiar sua implementação: o ContextLab lê o arquivo indicado e localiza a definição selecionada. O Código~\ref{cod:manifesto} mostra um trecho do manifesto da coleta principal. No alvo \texttt{isbn\_validate}, o campo \texttt{path} indica o arquivo, \texttt{symbol} identifica a função e \texttt{import} informa seu caminho de importação. Os campos \texttt{conditions} e \texttt{repetitions} determinam as estratégias e suas repetições, \texttt{limits} fixa os limites de contexto, consultas e tempo, e \texttt{agents} registra o adaptador e o modelo.
 
-Uma \textit{tentativa} combina projeto, alvo, agente, estratégia e repetição. Um \textit{lote} reúne o plano congelado e os registros de sua execução. Congelar significa preservar a configuração, a ordem, a identificação do ambiente e os \textit{hashes} das fontes, permitindo verificar se os materiais continuam compatíveis com o experimento. Alterar o JSON editável configura lotes futuros, sem reescrever os já registrados.
+\par\vspace{\intextsep}
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Trecho do manifesto da coleta principal, com campos omitidos},label={cod:manifesto},numbers=none]
+{
+  "conditions": ["L", "R", "A"],
+  "repetitions": 3,
+  "limits": {"context_chars": 30000, "tool_calls": 20,
+             "generation_seconds": 300, "evaluation_seconds": 60},
+  "agents": [{"id": "codex", "kind": "codex",
+              "model": "gpt-6.2-sol", "reasoning_effort": "medium"}],
+  "projects": [{
+    "id": "python_stdnum",
+    "targets": [{
+      "id": "isbn_validate",
+      "path": "stdnum/isbn.py",
+      "symbol": "validate",
+      "import": "stdnum.isbn:validate",
+      "defects": [...]
+    }]
+  }]
+}
+\end{lstlisting}
+\fonte{Elaboração própria a partir do arquivo \texttt{principal.json} do experimento.}
+\end{minipage}
+\par\vspace{\intextsep}
+
+Uma \textit{tentativa} combina projeto, alvo, agente, estratégia e repetição. Um \textit{lote} reúne o plano congelado e os registros de sua execução. Congelar significa preservar a configuração, a ordem, a identificação do ambiente e os \textit{hashes} das fontes, de modo que alterações posteriores no manifesto não modificam lotes já registrados e é possível verificar se os materiais continuam compatíveis com o experimento.
 
 \subsection{Uso por projeto}
 O Quadro~\ref{qua:comandos-projeto} reúne os comandos principais. Nos exemplos, \texttt{NOME} representa o nome da pasta do projeto, e \texttt{ID}, o identificador de uma tentativa exibido por \texttt{runs}. O código da aplicação deve existir antes do cadastro. O comando \texttt{create} encontra definições Python para seleção pelo operador, sem executar a aplicação, e grava a configuração inicial.
@@ -68,6 +94,7 @@ A configuração é persistente e específica de cada projeto. Por exemplo, \tex
 
 O Código~\ref{cod:fluxo-projeto} exemplifica o acompanhamento de um piloto do câmbio, considerando o cadastro em modo \texttt{pilot}, modelo, autenticação e dependências previamente definidos. A consulta por \texttt{plan} permite conferir o plano antes de executá-lo.
 
+\par\vspace{\intextsep}
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[caption={Consulta, execução e revisão de um piloto por projeto},label={cod:fluxo-projeto},numbers=none]
 contextlab cambio setup
@@ -81,6 +108,7 @@ contextlab cambio run --resume LOTE
 \end{lstlisting}
 \fonte{Elaboração própria a partir da interface do ContextLab.}
 \end{minipage}
+\par\vspace{\intextsep}
 
 A opção \texttt{--max-runs 1} limita a chamada a uma tentativa ainda não registrada. Ela não reduz a matriz nem limita quantos casos de teste podem aparecer na entrega. Para continuar o mesmo lote, informa-se seu nome em \texttt{--resume LOTE}. A retomada conserva a ordem e pula tentativas já registradas, inclusive as malsucedidas, sem solicitar uma nova resposta para substituir uma falha. A única exceção é a tentativa interrompida por falha de infraestrutura, repetida uma vez com o registro original preservado, conforme a Seção~\ref{sec:ocorrencias}.
 
@@ -112,7 +140,7 @@ Comando & Papel no protocolo\\
 \fonte{Interface do ContextLab.}
 \end{quadro}
 
-Por exemplo, \texttt{contextlab plan MANIFESTO.json} consulta a matriz, enquanto \texttt{contextlab run PROTOCOLO.lock.json --out RESULTADOS} executa o plano congelado. Os nomes em maiúsculas representam arquivos e diretórios definidos pelo operador.
+Por exemplo, \texttt{contextlab plan MANIFESTO.json} consulta a matriz, enquanto \texttt{contextlab run PROTOCOLO.lock.json --out RESULTADOS} executa o plano congelado.
 
 \begin{samepage}
 Para retomar a execução, reutilizam-se o arquivo congelado e o diretório de resultados, acrescentando \texttt{--resume} ao comando. No fluxo por manifesto, \texttt{--resume} não recebe argumentos: o arquivo e o diretório já identificam o lote.\par
@@ -174,7 +202,7 @@ A recuperação tem profundidade um: não segue novas dependências dos trechos 
 
 \subsection{Limites e registro da preparação}
 \label{sec:limites-preparacao}
-O limite de conteúdo é medido em caracteres. Ele inclui o texto do pacote inicial e as respostas das ferramentas, estas contadas na representação em JSON entregue ao agente. Leituras repetidas e respostas de erro também consomem o limite. O enunciado comum é registrado separadamente. Caracteres controlam a entrega de contexto, enquanto os \textit{tokens} informados pelo agente medem consumo segundo sua telemetria.
+As três estratégias operam sob o mesmo limite de conteúdo, de modo que a comparação reflita a escolha do material entregue ou consultado, e não a possibilidade de ler o projeto sem restrição. O limite também restringe a duração e o custo de cada sessão, prática semelhante ao orçamento de \textit{tokens} adotado pelo ChatUniTest \cite{chen2024chatunitest}. O limite de conteúdo é medido em caracteres. Ele inclui o texto do pacote inicial e as respostas das ferramentas, estas contadas na representação em JSON entregue ao agente. Leituras repetidas e respostas de erro também consomem o limite. O enunciado comum é registrado separadamente. Caracteres controlam a entrega de contexto, enquanto os \textit{tokens} informados pelo agente medem consumo segundo sua telemetria.
 
 O arquivo focal não é truncado. Em R, um trecho que não caiba é registrado como omitido, e o preparador examina o seguinte. Limites de consultas e duração complementam o limite de conteúdo. Na coleta principal, os valores foram calibrados no piloto e fixados para todas as estratégias, preservando o pacote L integral.
 
