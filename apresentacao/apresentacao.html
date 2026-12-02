@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seleção de contexto na geração de testes unitários — TCC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arsenal:wght@400;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+  overflow: hidden;
+  padding: var(--slide-padding);
+}
+
+/* ===========================================
+   TEMA — Identidade Visual IFC
+   Cores do Manual de Identidade Visual do IFC:
+   verde #2F9E41 (Pantone 362 C), vermelho #C90C0F (Pantone 187 C),
+   preto #1E1E1E. Tipografia: Open Sans (institucional) e
+   Arsenal (tipografia principal da marca dos cursos).
+   =========================================== */
+:root {
+  --green: #2F9E41;
+  --green-dark: #23782F;      /* verde escurecido p/ texto pequeno sobre branco (AA) */
+  --green-deep: #1B5E26;
+  --green-tint: #EAF5EC;
+  --red: #C90C0F;
+  --ink: #1E1E1E;
+  --ink-soft: #4A4F4B;
+  --line: #D9E2DB;
+  --paper: #FFFFFF;
+  --paper-2: #F5F8F5;
+
+  --font-head: 'Arsenal', 'Open Sans', sans-serif;
+  --font-body: 'Open Sans', system-ui, sans-serif;
+
+  /* Unidade proporcional 16:9: o layout cabe tanto na largura quanto na altura */
+  --u: min(1vw, 1.7778vh);
+
+  --title-size: clamp(1.5rem, calc(var(--u) * 4.8), 6rem);
+  --h2-size: clamp(1.2rem, calc(var(--u) * 3.4), 4rem);
+  --h3-size: clamp(0.95rem, calc(var(--u) * 2.05), 2.4rem);
+  --body-size: clamp(0.8rem, calc(var(--u) * 1.65), 1.9rem);
+  --small-size: clamp(0.68rem, calc(var(--u) * 1.25), 1.45rem);
+
+  --slide-padding: clamp(1rem, calc(var(--u) * 5), 6rem);
+  --content-gap: clamp(0.5rem, calc(var(--u) * 2), 2.4rem);
+  --element-gap: clamp(0.25rem, calc(var(--u) * 1), 1.2rem);
+
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; object-fit: contain; display: block; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ---------- Estrutura comum dos slides de conteúdo ---------- */
+.slide { background: var(--paper); }
+.slide.alt { background: var(--paper-2); }
+
+/* barra institucional lateral: eco das colunas do símbolo IF */
+.slide:not(.cover):not(.section):not(.thanks)::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: calc(var(--u) * 0.6); background: var(--green);
+}
+
+.topbar {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: calc(var(--u) * 2) var(--slide-padding) 0;
+  font-size: var(--small-size); color: var(--ink-soft);
+  letter-spacing: .08em; text-transform: uppercase; font-weight: 600;
+}
+.topbar .sec { display: flex; align-items: center; gap: .6em; color: var(--green-dark); }
+.topbar .sec::before {
+  content: ""; width: .7em; height: .7em; border-radius: 50%; background: var(--red);
+}
+.footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 var(--slide-padding) calc(var(--u) * 1.6);
+  font-size: var(--small-size); color: var(--ink-soft);
+}
+.footer img { height: clamp(22px, calc(var(--u) * 3), 48px); width: auto; }
+.footer .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.eyebrow {
+  font-size: var(--small-size); font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--green-dark); margin-bottom: var(--element-gap);
+}
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.08; }
+h2 { font-size: var(--h2-size); color: var(--ink); margin-bottom: var(--content-gap); max-width: 30ch; }
+h2 .hl { color: var(--green); }
+h3 { font-size: var(--h3-size); color: var(--ink); margin-bottom: .35em; }
+p, li { font-size: var(--body-size); line-height: 1.5; }
+.lead { font-size: calc(var(--body-size) * 1.12); color: var(--ink-soft); max-width: 62ch; }
+.muted { color: var(--ink-soft); }
+.small { font-size: var(--small-size); }
+.source { font-size: var(--small-size); color: var(--ink-soft); margin-top: var(--content-gap); }
+
+.bullets { list-style: none; display: flex; flex-direction: column; gap: clamp(0.4rem, calc(var(--u)*1.1), 1.2rem); }
+.bullets li { position: relative; padding-left: 1.4em; }
+.bullets li::before {
+  content: ""; position: absolute; left: 0; top: .55em;
+  width: .55em; height: .55em; background: var(--green); border-radius: 2px;
+}
+
+.cols { display: grid; gap: var(--content-gap); grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: calc(var(--u) * .8);
+  padding: calc(var(--u) * 2.2);
+}
+.alt .card { background: var(--paper); }
+.card.accent { border-top: calc(var(--u)*.45) solid var(--green); }
+.card.red { border-top: calc(var(--u)*.45) solid var(--red); }
+.tag {
+  display: inline-block; font-size: var(--small-size); font-weight: 700;
+  padding: .25em .7em; border-radius: 99px; background: var(--green-tint); color: var(--green-deep);
+  margin-bottom: .7em; letter-spacing: .03em;
+}
+.tag.red { background: #FBE7E7; color: #9E0A0C; }
+
+.bignum {
+  font-family: var(--font-head); font-weight: 700; color: var(--green);
+  font-size: clamp(2.2rem, calc(var(--u)*7), 8rem); line-height: .9;
+}
+
+/* ---------- CAPA ---------- */
+.cover { background: var(--paper); }
+.cover .slide-content { justify-content: space-between; padding-top: calc(var(--u)*4); padding-bottom: calc(var(--u)*4); }
+.cover .logos { display: flex; justify-content: space-between; align-items: center; gap: var(--content-gap); }
+.cover .logos .ifc { height: clamp(36px, calc(var(--u)*6), 110px); width: auto; }
+.cover .logos .bsi { height: clamp(34px, calc(var(--u)*5.4), 100px); width: auto; }
+.cover .titleblock { max-width: 72%; position: relative; z-index: 2; }
+.cover h1 { font-size: var(--title-size); color: var(--ink); margin: var(--element-gap) 0 var(--content-gap); }
+.cover h1 .hl { color: var(--green); }
+.cover .meta { display: flex; gap: calc(var(--u)*4); flex-wrap: wrap; font-size: var(--body-size); }
+.cover .meta div span { display: block; font-size: var(--small-size); color: var(--ink-soft); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+.cover .meta div strong { font-weight: 600; }
+
+/* grade de quadrados: abstração do símbolo do Instituto Federal */
+.if-grid {
+  position: absolute; right: calc(var(--u)*5); top: 50%; transform: translateY(-50%);
+  display: grid; grid-template-columns: repeat(3, calc(var(--u)*5.6)); gap: calc(var(--u)*1.1);
+  z-index: 1;
+}
+.if-grid i { aspect-ratio: 1; background: var(--green); border-radius: calc(var(--u)*.9); opacity: .95; }
+.if-grid i.o { background: var(--red); border-radius: 50%; }
+.if-grid i.e { background: transparent; }
+.if-grid i.t { background: var(--green-tint); }
+
+/* ---------- SUBCAPAS DE SEÇÃO ---------- */
+.section { background: var(--green); color: #fff; }
+.section .slide-content { justify-content: center; }
+.section .num {
+  font-family: var(--font-head); font-weight: 700; line-height: .8;
+  font-size: clamp(4rem, calc(var(--u)*22), 24rem); color: rgba(255,255,255,.18);
+  position: absolute; right: calc(var(--u)*4); bottom: calc(var(--u)*1); letter-spacing: -.02em;
+}
+.section .kicker { font-size: var(--body-size); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; display: flex; align-items: center; gap: .7em; }
+.section .kicker::before { content: ""; width: .85em; height: .85em; background: var(--red); border-radius: 50%; box-shadow: 0 0 0 .2em rgba(255,255,255,.9); }
+.section h2 { color: #fff; font-size: var(--title-size); margin: var(--element-gap) 0 var(--content-gap); max-width: 18ch; }
+.section p { color: rgba(255,255,255,.92); max-width: 50ch; font-size: calc(var(--body-size)*1.1); }
+.section .bsi-w { position: absolute; left: var(--slide-padding); bottom: calc(var(--u)*3); height: clamp(34px, calc(var(--u)*5.5), 96px); width: auto; opacity: .95; }
+.section .squares { position: absolute; top: calc(var(--u)*4); right: calc(var(--u)*5); display: grid; grid-template-columns: repeat(2, calc(var(--u)*2.4)); gap: calc(var(--u)*.6); }
+.section .squares i { aspect-ratio: 1; background: rgba(255,255,255,.28); border-radius: calc(var(--u)*.35); }
+.section .squares i:first-child { background: var(--red); border-radius: 50%; }
+
+/* ---------- AGENDA ---------- */
+.agenda-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--element-gap) var(--content-gap); counter-reset: ag; }
+.agenda-list li {
+  counter-increment: ag; display: flex; align-items: center; gap: calc(var(--u)*1.6);
+  padding: calc(var(--u)*1.3) calc(var(--u)*1.6); border-radius: calc(var(--u)*.7);
+  background: var(--paper); border: 1px solid var(--line); font-weight: 600;
+}
+.agenda-list li::before {
+  content: counter(ag, decimal-leading-zero);
+  font-family: var(--font-head); font-weight: 700; color: var(--green);
+  font-size: calc(var(--body-size)*1.7); min-width: 1.6em;
+}
+.agenda-list li small { display: block; font-weight: 400; color: var(--ink-soft); font-size: var(--small-size); }
+
+/* ---------- OBJETIVO ---------- */
+.question {
+  font-family: var(--font-head); font-weight: 700; font-size: calc(var(--h2-size)*.92); line-height: 1.2;
+  border-left: calc(var(--u)*.5) solid var(--red); padding-left: calc(var(--u)*2.4); max-width: 34ch;
+  margin-bottom: var(--content-gap);
+}
+
+/* ---------- Tabela comparativa ---------- */
+table.cmp { width: 100%; border-collapse: collapse; font-size: var(--body-size); }
+table.cmp th, table.cmp td { text-align: left; padding: calc(var(--u)*.85) calc(var(--u)*1.2); vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.35; }
+table.cmp thead th { font-family: var(--font-head); font-size: var(--h3-size); color: var(--green-dark); border-bottom: 2px solid var(--green); }
+table.cmp tbody th { font-size: var(--small-size); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); width: 16%; font-weight: 700; padding-top: calc(var(--u)*1.05); }
+
+/* ---------- Gráfico de pontos (x de 4 avaliadores) ---------- */
+.dotchart { display: flex; flex-direction: column; gap: calc(var(--u)*1.4); }
+.dc-row { display: grid; grid-template-columns: 16% 1fr; gap: var(--content-gap); align-items: center; padding-bottom: calc(var(--u)*1.2); border-bottom: 1px solid var(--line); }
+.dc-row:last-child { border-bottom: 0; }
+.dc-plat { font-family: var(--font-head); font-weight: 700; font-size: var(--h3-size); }
+.dc-plat small { display: block; font-family: var(--font-body); font-weight: 400; font-size: var(--small-size); color: var(--ink-soft); }
+.dc-items { display: grid; grid-template-columns: 1fr 1fr; gap: var(--content-gap); }
+.dc-item { display: flex; align-items: center; gap: calc(var(--u)*1.2); font-size: var(--body-size); line-height: 1.3; }
+.dots { display: flex; gap: calc(var(--u)*.4); flex-shrink: 0; }
+.dots b { width: calc(var(--u)*1.35); height: calc(var(--u)*1.35); border-radius: 50%; border: 2px solid currentColor; }
+.dots b.f { background: currentColor; }
+.pos .dots { color: var(--green); }
+.neg .dots { color: var(--red); }
+.dc-item .frac { font-weight: 800; font-variant-numeric: tabular-nums; min-width: 2.2em; }
+.pos .frac { color: var(--green-dark); }
+.neg .frac { color: #9E0A0C; }
+.legend { display: flex; gap: calc(var(--u)*3); font-size: var(--small-size); color: var(--ink-soft); margin-top: var(--element-gap); }
+.legend span { display: inline-flex; align-items: center; gap: .5em; }
+.legend i { width: .9em; height: .9em; border-radius: 50%; display: inline-block; }
+
+/* ---------- Diagrama 3 níveis ---------- */
+.layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; align-items: stretch; }
+.layer { padding: calc(var(--u)*2.4); border: 1px solid var(--line); background: var(--paper); position: relative; }
+.layer + .layer { border-left: 0; }
+.layer:nth-child(1) { border-top: calc(var(--u)*.5) solid #7CC48A; border-radius: calc(var(--u)*.8) 0 0 calc(var(--u)*.8); }
+.layer:nth-child(2) { border-top: calc(var(--u)*.5) solid var(--green); }
+.layer:nth-child(3) { border-top: calc(var(--u)*.5) solid var(--green-deep); border-radius: 0 calc(var(--u)*.8) calc(var(--u)*.8) 0; }
+.layer .lvl { font-size: var(--small-size); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.layer h3 { margin-top: .4em; }
+.layer .ref { margin-top: var(--element-gap); font-size: var(--small-size); color: var(--green-dark); font-weight: 700; }
+
+/* ---------- Eixos ---------- */
+.axis-head { display: flex; align-items: baseline; gap: calc(var(--u)*1.8); margin-bottom: var(--content-gap); }
+.axis-head .bignum { font-size: clamp(2rem, calc(var(--u)*5.5), 6rem); }
+.axis-head h2 { margin: 0; }
+.insight {
+  background: var(--green-tint); border-radius: calc(var(--u)*.8); padding: calc(var(--u)*1.8) calc(var(--u)*2.2);
+  display: flex; gap: calc(var(--u)*1.6); align-items: flex-start; margin-top: var(--content-gap);
+}
+.insight .ic { font-family: var(--font-head); font-weight: 700; color: #fff; background: var(--green); border-radius: 50%; width: 1.8em; height: 1.8em; display: grid; place-items: center; flex-shrink: 0; font-size: var(--body-size); }
+.insight p { color: var(--green-deep); }
+
+/* 3 operações de controle */
+.ops { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--element-gap); }
+.op { border: 1px solid var(--line); border-radius: calc(var(--u)*.8); padding: calc(var(--u)*1.6); background: var(--paper); }
+.op .verb { font-family: var(--font-head); font-weight: 700; font-size: var(--h3-size); color: var(--green-dark); }
+.op p { font-size: var(--small-size); margin-top: .3em; color: var(--ink-soft); line-height: 1.45; }
+
+/* Fluência x verificabilidade */
+.vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--content-gap); align-items: stretch; }
+.vs .mid { display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: var(--h2-size); color: var(--red); }
+
+/* ---------- Prioridades ---------- */
+.prio { counter-reset: pr; }
+.prio .card { position: relative; padding-top: calc(var(--u)*3.2); }
+.prio .card::before {
+  counter-increment: pr; content: counter(pr);
+  position: absolute; top: calc(var(--u)*-1.8); left: calc(var(--u)*2.2);
+  width: calc(var(--u)*3.6); height: calc(var(--u)*3.6); border-radius: 50%;
+  background: var(--green); color: #fff; font-family: var(--font-head); font-weight: 700;
+  display: grid; place-items: center; font-size: var(--h3-size);
+}
+
+/* ---------- Referências ---------- */
+.refs { list-style: none; display: flex; flex-direction: column; gap: calc(var(--u)*.85); }
+.refs li { font-size: calc(var(--small-size)*1.04); line-height: 1.4; padding-left: 1.1em; text-indent: -1.1em; }
+.refs a { color: var(--green-dark); text-decoration: none; }
+
+/* ---------- AGRADECIMENTO ---------- */
+.thanks { background: var(--green-deep); color: #fff; }
+.thanks .slide-content { align-items: flex-start; justify-content: center; }
+.thanks h2 { color: #fff; font-size: calc(var(--title-size)*1.35); margin-bottom: var(--element-gap); }
+.thanks p { color: rgba(255,255,255,.9); font-size: calc(var(--body-size)*1.15); }
+.thanks .people { display: flex; gap: calc(var(--u)*5); margin-top: calc(var(--content-gap)*1.5); }
+.thanks .people span { display: block; font-size: var(--small-size); text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.75); }
+.thanks .people strong { font-size: var(--body-size); font-weight: 600; }
+.thanks .logo-box { position: absolute; right: var(--slide-padding); bottom: calc(var(--u)*3); background: #fff; padding: calc(var(--u)*1.2) calc(var(--u)*1.6); border-radius: calc(var(--u)*.6); display: flex; align-items: center; gap: calc(var(--u)*2.4); }
+.thanks .logo-box img { height: clamp(26px, calc(var(--u)*4), 72px); width: auto; }
+.thanks .bigq { position: absolute; right: calc(var(--u)*5); top: calc(var(--u)*4); font-family: var(--font-head); font-weight: 700; font-size: clamp(5rem, calc(var(--u)*26), 28rem); line-height: .8; color: rgba(255,255,255,.1); }
+
+/* ---------- Reveal ---------- */
+.reveal { opacity: 0; transform: translateY(calc(var(--u)*1.6)); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+.slide.visible .reveal:nth-child(2) { transition-delay: .08s; }
+.slide.visible .reveal:nth-child(3) { transition-delay: .16s; }
+.slide.visible .reveal:nth-child(4) { transition-delay: .24s; }
+.slide.visible .reveal:nth-child(5) { transition-delay: .32s; }
+.slide.visible .reveal:nth-child(6) { transition-delay: .40s; }
+.if-grid i { transform: scale(.6); opacity: 0; transition: transform .5s var(--ease), opacity .5s var(--ease); }
+.slide.visible .if-grid i { transform: none; opacity: .95; }
+.slide.visible .if-grid i:nth-child(2) { transition-delay: .05s } .slide.visible .if-grid i:nth-child(3) { transition-delay: .1s }
+.slide.visible .if-grid i:nth-child(4) { transition-delay: .15s } .slide.visible .if-grid i:nth-child(5) { transition-delay: .2s }
+.slide.visible .if-grid i:nth-child(6) { transition-delay: .25s } .slide.visible .if-grid i:nth-child(7) { transition-delay: .3s }
+.slide.visible .if-grid i:nth-child(8) { transition-delay: .35s } .slide.visible .if-grid i:nth-child(9) { transition-delay: .4s }
+.slide.visible .if-grid i:nth-child(10) { transition-delay: .45s } .slide.visible .if-grid i:nth-child(11) { transition-delay: .5s }
+.slide.visible .if-grid i:nth-child(12) { transition-delay: .55s }
+
+/* ---------- Navegação / UI ---------- */
+.progress { position: fixed; top: 0; left: 0; height: 4px; background: var(--red); z-index: 50; transition: width .3s var(--ease); width: 0; }
+.counter {
+  position: fixed; right: 14px; bottom: 12px; z-index: 50; font-size: 12px; color: var(--ink-soft);
+  background: rgba(255,255,255,.85); border: 1px solid var(--line); padding: 3px 9px; border-radius: 99px;
+  font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s;
+}
+body:hover .counter { opacity: 1; }
+.notes-panel {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60;
+  width: min(900px, 92vw); max-height: 34vh; overflow: auto; background: rgba(30,30,30,.94); color: #fff;
+  font-size: 15px; line-height: 1.5; padding: 14px 18px; border-radius: 10px; display: none;
+}
+.notes-panel.on { display: block; }
+.notes-panel b { color: #8fd49b; }
+aside.notes { display: none; }
+.skip-hint { position: fixed; left: 14px; bottom: 12px; z-index: 50; font-size: 12px; color: var(--ink-soft); background: rgba(255,255,255,.85); border: 1px solid var(--line); padding: 3px 9px; border-radius: 99px; opacity: 0; transition: opacity .3s; }
+body:hover .skip-hint { opacity: 1; }
+
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* ===========================================
+   REVISÃO DE DESIGN (ui-ux-pro-max + frontend-design)
+   - rótulos em caixa normal (sem CAIXA ALTA espaçada)
+   - colunas delimitadas por fio superior em vez de cards idênticos
+   - texto de apoio no tamanho de corpo (legível em projetor)
+   - texto branco sobre verde IFC (3,45:1) apenas em tamanho grande/negrito
+   =========================================== */
+.topbar, .eyebrow, .section .kicker, .cover .meta div span, table.cmp tbody th,
+.layer .lvl, .thanks .people span {
+  text-transform: none; letter-spacing: .01em;
+}
+.topbar { font-size: var(--small-size); font-weight: 600; }
+.eyebrow { font-size: var(--body-size); font-weight: 700; }
+table.cmp tbody th { font-size: var(--body-size); color: var(--ink); width: 15%; }
+.cover .meta div span { font-size: var(--small-size); font-weight: 600; }
+
+/* colunas com fio: a hierarquia vem do fio, não da caixa */
+.card, .alt .card {
+  background: transparent; border: 0; border-radius: 0;
+  border-top: 2px solid var(--line); padding: calc(var(--u)*1.6) 0 0;
+}
+.card.accent { border-top: calc(var(--u)*.4) solid var(--green); }
+.card.red { border-top: calc(var(--u)*.4) solid var(--red); }
+.tag, .tag.red {
+  display: block; background: none; padding: 0; border-radius: 0;
+  font-family: var(--font-head); font-size: var(--h3-size); font-weight: 700;
+  color: var(--ink); letter-spacing: 0; margin-bottom: .4em;
+}
+.card p.small, .layer p.small, .op p, .cols .bullets.small li { font-size: var(--body-size); line-height: 1.45; }
+.op { background: transparent; border: 0; border-left: calc(var(--u)*.4) solid var(--green); border-radius: 0; padding: calc(var(--u)*.4) 0 calc(var(--u)*.4) calc(var(--u)*1.6); }
+.layer { background: transparent; border: 0; border-top: calc(var(--u)*.5) solid; padding: calc(var(--u)*1.6) calc(var(--u)*2.4) 0 0; border-radius: 0 !important; }
+.layer + .layer { border-left: 0; }
+
+/* bloco de implicação: fio lateral, sem ícone */
+.insight { background: var(--green-tint); border-left: calc(var(--u)*.5) solid var(--green); border-radius: 0; }
+
+/* agenda: linhas com fio em vez de caixas */
+.agenda-list li { background: transparent; border: 0; border-top: 2px solid var(--line); border-radius: 0; padding: calc(var(--u)*1.3) 0; font-size: calc(var(--body-size)*1.08); }
+.agenda-list li small { font-size: var(--body-size); }
+
+/* subcapas: texto branco só em tamanho grande ou negrito (WCAG AA texto grande) */
+.section .kicker { font-weight: 700; font-size: calc(var(--body-size)*1.1); }
+.section p { font-size: max(24px, calc(var(--body-size)*1.25)); }
+
+
+/* ---------- Responsivo ---------- */
+@media (max-height: 700px) {
+  :root { --slide-padding: clamp(0.75rem, calc(var(--u)*4), 2rem); }
+}
+@media (max-height: 600px) {
+  :root { --body-size: clamp(0.66rem, calc(var(--u) * 1.4), 0.95rem); }
+  .decorative { display: none; }
+}
+@media (max-height: 500px) {
+  :root { --slide-padding: clamp(0.4rem, calc(var(--u)*3), 1rem); }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .cols, .agenda-list, .layers, .ops, .dc-items { grid-template-columns: 1fr !important; }
+  .vs { grid-template-columns: 1fr; }
+  .vs .mid { display: none; }
+  .if-grid { display: none; }
+  .cover .titleblock { max-width: 100%; }
+  .layer + .layer { border-left: 1px solid var(--line); border-top-width: calc(var(--u)*.5); }
+  .dc-row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; transition-delay: 0s !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Impressão / PDF (1 slide por página, 16:9) ---------- */
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+  :root { --u: 16px; }
+  html { scroll-snap-type: none; }
+  html, body { height: auto; overflow: visible; background: #fff; }
+  .slide { width: 1600px; height: 900px; page-break-after: always; break-after: page; }
+  .reveal, .if-grid i { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .progress, .counter, .notes-panel, .skip-hint { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ===========================================
+   COMPONENTES DESTA APRESENTAÇÃO
+   =========================================== */
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+.cover h1 { font-size: calc(var(--title-size)*.82); max-width: 26ch; }
+
+/* estratégias L, R e A */
+.strat { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--content-gap); }
+.strat .s { border-top: calc(var(--u)*.45) solid var(--green); padding-top: calc(var(--u)*1.4); }
+.strat .s:nth-child(2) { border-top-color: var(--green-deep); }
+.strat .s:nth-child(3) { border-top-color: var(--red); }
+.strat .letter { font-family: var(--font-head); font-weight: 700; font-size: clamp(2.2rem, calc(var(--u)*6.5), 7.5rem); line-height: .9; color: var(--green); }
+.strat .s:nth-child(2) .letter { color: var(--green-deep); }
+.strat .s:nth-child(3) .letter { color: var(--red); }
+.strat h3 { margin-top: .3em; }
+.strat p { color: var(--ink-soft); }
+.strat .who { margin-top: var(--element-gap); font-size: var(--small-size); font-weight: 700; color: var(--ink); }
+
+/* fluxo do ContextLab */
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: calc(var(--u)*1.2); counter-reset: fl; }
+.flow .st { position: relative; border-top: calc(var(--u)*.45) solid var(--green); padding-top: calc(var(--u)*1.3); counter-increment: fl; }
+.flow .st::before { content: counter(fl); font-family: var(--font-head); font-weight: 700; color: var(--green); font-size: var(--h2-size); line-height: 1; display: block; margin-bottom: .2em; }
+.flow .st h3 { font-size: calc(var(--h3-size)*.92); }
+.flow .st p { font-size: var(--body-size); color: var(--ink-soft); line-height: 1.4; }
+.flow .st.red { border-top-color: var(--red); } .flow .st.red::before { color: var(--red); }
+
+/* números grandes por estratégia */
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--content-gap); }
+.kpi { border-top: 2px solid var(--line); padding-top: calc(var(--u)*1.4); }
+.kpi .lab { font-family: var(--font-head); font-weight: 700; font-size: var(--h3-size); }
+.kpi .bignum { margin: .15em 0 .1em; }
+.kpi.low .bignum { color: var(--red); }
+.kpi p { color: var(--ink-soft); }
+
+/* barras horizontais simples */
+.bars { display: flex; flex-direction: column; gap: calc(var(--u)*1.1); }
+.bar { display: grid; grid-template-columns: 1.4em 1fr 4.6em; align-items: center; gap: calc(var(--u)*1.2); font-size: var(--body-size); }
+.bar b { font-family: var(--font-head); font-size: var(--h3-size); }
+.bar .track { height: calc(var(--u)*2.4); background: var(--paper-2); border-radius: calc(var(--u)*.3); overflow: hidden; }
+.alt .bar .track { background: #fff; }
+.bar .fill { height: 100%; background: var(--green); border-radius: calc(var(--u)*.3); width: 0; transition: width 1s var(--ease) .2s; }
+.bar .fill.r { background: var(--red); }
+.slide.visible .bar .fill { width: var(--w); }
+.bar .val { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.bar-title { font-family: var(--font-head); font-weight: 700; font-size: var(--h3-size); margin-bottom: var(--element-gap); }
+
+/* tabela de resultados por função */
+table.cmp td.c, table.cmp th.c { text-align: center; font-variant-numeric: tabular-nums; }
+table.cmp td.win { color: var(--green-dark); font-weight: 800; }
+table.cmp td.zero { color: #9E0A0C; font-weight: 800; }
+table.cmp.tight th, table.cmp.tight td { padding-top: calc(var(--u)*.6); padding-bottom: calc(var(--u)*.6); }
+table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
+
+/* questão e perguntas operacionais */
+.qps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--content-gap); counter-reset: qp; }
+.qps li { counter-increment: qp; border-top: 2px solid var(--line); padding-top: calc(var(--u)*1.2); }
+.qps li::before { content: "QP" counter(qp); display: block; font-family: var(--font-head); font-weight: 700; color: var(--green); font-size: var(--h3-size); margin-bottom: .2em; }
+
+/* chips de tecnologia */
+.tech { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--content-gap) calc(var(--content-gap)*1.2); }
+.tech .t { border-left: calc(var(--u)*.4) solid var(--green); padding-left: calc(var(--u)*1.6); }
+.tech .t h3 { margin-bottom: .2em; }
+.tech .t p { color: var(--ink-soft); line-height: 1.4; }
+.tech .t.red { border-left-color: var(--red); }
+
+.formula { font-family: var(--font-head); font-weight: 700; font-size: var(--h2-size); color: var(--ink); letter-spacing: .01em; }
+.formula span { color: var(--green); }
+.formula small { display: block; font-family: var(--font-body); font-weight: 400; font-size: var(--body-size); color: var(--ink-soft); margin-top: .3em; letter-spacing: 0; }
+
+.links { display: flex; flex-direction: column; gap: var(--element-gap); margin-top: var(--content-gap); }
+.links div { font-size: var(--body-size); }
+.links strong { color: var(--green-dark); }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .strat, .flow, .kpis, .qps, .tech { grid-template-columns: 1fr !important; }
+  .flow .st::after { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<main id="deck">
+
+<!-- ============ CAPA ============ -->
+<section class="slide cover" aria-label="Capa">
+  <div class="slide-content">
+    <div class="logos reveal">
+      <img class="ifc" src="assets/ifc-araquari.png" alt="Instituto Federal Catarinense — Campus Araquari">
+      <img class="bsi" src="assets/bsi-cor.png" alt="Bacharelado em Sistemas de Informação">
+    </div>
+    <div class="titleblock">
+      <p class="eyebrow reveal">Trabalho de Conclusão de Curso</p>
+      <h1 class="reveal">Seleção de contexto na geração de testes unitários por agentes de programação: <span class="hl">uma avaliação experimental</span></h1>
+      <div class="meta reveal">
+        <div><span>Autor</span><strong>Gabriel Lopes Pereira</strong></div>
+        <div><span>Orientador</span><strong>Prof. Dr. Fabio Longo de Moura</strong></div>
+        <div><span>Local e data</span><strong>Araquari, dezembro de 2026</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="if-grid decorative" aria-hidden="true">
+    <i class="o"></i><i></i><i></i>
+    <i></i><i></i><i class="e"></i>
+    <i></i><i></i><i></i>
+    <i></i><i></i><i class="e"></i>
+  </div>
+  <aside class="notes">Cumprimentar a banca. Frase de abertura: agentes de programação já escrevem testes; a pergunta do trabalho é quanto e qual código eles precisam ver para fazer isso bem, e quanto isso custa.</aside>
+</section>
+
+<!-- ============ AGENDA ============ -->
+<section class="slide alt" aria-label="Agenda">
+  <div class="topbar"><span class="sec">Agenda</span><span>Seleção de contexto na geração de testes</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Agenda</h2>
+    <ol class="agenda-list reveal">
+      <li><div>Problema<small>Contexto, agentes e a questão de pesquisa</small></div></li>
+      <li><div>Relevância e objetivos<small>Por que comparar e o que se pretendia</small></div></li>
+      <li><div>Solução proposta<small>DSR, estratégias L, R e A e o ContextLab</small></div></li>
+      <li><div>Tecnologias<small>O que sustenta o instrumento e a avaliação</small></div></li>
+      <li><div>Resultados<small>Qualidade, esforço e a relação entre os dois</small></div></li>
+      <li><div>Recomendações e conclusão<small>O que fazer a partir dos resultados</small></div></li>
+    </ol>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+</section>
+
+<!-- ============ SEÇÃO 1 ============ -->
+<section class="slide section" aria-label="Seção 1 — Problema">
+  <div class="squares decorative" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="slide-content">
+    <p class="kicker reveal">Seção 1</p>
+    <h2 class="reveal">Problema</h2>
+    <p class="reveal">O que o agente precisa ver para testar uma função?</p>
+  </div>
+  <span class="num" aria-hidden="true">01</span>
+  <img class="bsi-w" src="assets/bsi-branco.png" alt="">
+</section>
+
+<!-- ============ CONTEXTO ============ -->
+<section class="slide" aria-label="Agentes e contexto">
+  <div class="topbar"><span class="sec">Problema</span><span>Contexto</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Para testar uma função, o agente precisa de <span class="hl">contexto</span></h2>
+    <div class="cols reveal" style="--n:2">
+      <div class="card accent">
+        <span class="tag">Agente de programação</span>
+        <ul class="bullets">
+          <li>Modelo de linguagem que lê código, consulta arquivos e escreve código</li>
+          <li>Neste trabalho: o <strong>Codex</strong>, da OpenAI</li>
+          <li>Tarefa: escrever testes unitários para uma função Python (o <strong>alvo</strong>)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">O que o teste exige saber</span>
+        <ul class="bullets">
+          <li>Como <strong>chamar</strong> a função</li>
+          <li>Como <strong>preparar as entradas</strong> (objetos, configurações)</li>
+          <li>Qual <strong>resultado esperar</strong></li>
+          <li>Parte disso está <strong>em outros arquivos</strong> do projeto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Explicar o termo contexto: o material que o agente tem à disposição ao escrever o teste. Dar um exemplo: uma função que recebe um objeto definido em outro arquivo; sem ver esse arquivo, o agente não sabe construir a entrada.</aside>
+</section>
+
+<!-- ============ DUAS FORMAS ============ -->
+<section class="slide alt" aria-label="Duas formas de fornecer contexto">
+  <div class="topbar"><span class="sec">Problema</span><span>Duas formas de fornecer contexto</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Entregar o contexto pronto ou deixar o agente procurar?</h2>
+    <div class="vs reveal">
+      <div class="card accent">
+        <span class="tag">Contexto preparado</span>
+        <ul class="bullets">
+          <li>Alguém (ou uma ferramenta) escolhe o material e entrega junto do pedido</li>
+          <li>Exige regras de seleção e processamento</li>
+          <li>Acrescentar dependências <strong>triplicou os <em>tokens</em></strong> de entrada, com pouco ganho de cobertura em projetos públicos (Ferrer; Chicano, 2026)</li>
+        </ul>
+      </div>
+      <div class="mid" aria-label="ou">?</div>
+      <div class="card red">
+        <span class="tag red">Exploração pelo agente</span>
+        <ul class="bullets">
+          <li>O agente lista, lê e busca o que julgar necessário</li>
+          <li>Cada consulta acrescenta uma interação e mais conteúdo à sessão (Altmayer Pizzorno; Berger, 2025)</li>
+          <li>Pode deixar de ler o que importa ou ler o que não ajuda</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">As duas abordagens têm custo. A pergunta não é só "qual gera teste melhor", mas "qual gera teste bom gastando menos". Token = unidade de texto que o modelo processa; é a base da cobrança.</aside>
+</section>
+
+<!-- ============ QUESTÃO ============ -->
+<section class="slide" aria-label="Questão de pesquisa">
+  <div class="topbar"><span class="sec">Problema</span><span>Questão de pesquisa</span></div>
+  <div class="slide-content">
+    <p class="eyebrow reveal">Questão de pesquisa</p>
+    <p class="question reveal">O contexto preparado oferece vantagem mensurável frente à seleção feita pelo próprio agente?</p>
+    <ol class="qps reveal">
+      <li><p><strong>Qualidade:</strong> execução, aprovação, cobertura da função e detecção de defeitos</p></li>
+      <li><p><strong>Esforço:</strong> tempos, <em>tokens</em> de entrada e saída e custo monetário</p></li>
+      <li><p><strong>Os dois juntos:</strong> alguma estratégia entrega testes bons gastando menos?</p></li>
+    </ol>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Questão completa do texto: em quatro projetos Python, como o contexto preparado, local ou ampliado por dependências diretas, se compara à exploração autônoma do repositório pelo Codex. A QP3 existe porque economia só vale se a qualidade for equivalente.</aside>
+</section>
+
+<!-- ============ SEÇÃO 2 ============ -->
+<section class="slide section" aria-label="Seção 2 — Relevância e objetivos">
+  <div class="squares decorative" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="slide-content">
+    <p class="kicker reveal">Seção 2</p>
+    <h2 class="reveal">Relevância e objetivos</h2>
+    <p class="reveal">Gerar um arquivo de teste não é o mesmo que gerar um bom teste.</p>
+  </div>
+  <span class="num" aria-hidden="true">02</span>
+  <img class="bsi-w" src="assets/bsi-branco.png" alt="">
+</section>
+
+<!-- ============ JUSTIFICATIVA ============ -->
+<section class="slide" aria-label="Justificativa">
+  <div class="topbar"><span class="sec">Relevância</span><span>Justificativa</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Por que esse problema importa</h2>
+    <div class="cols reveal" style="--n:3">
+      <div class="card accent">
+        <span class="tag">Teste gerado ≠ teste útil</span>
+        <p class="small">O teste precisa saber o resultado certo para cada entrada: o <strong>problema do oráculo</strong> (Barr <em>et al.</em>, 2015).</p>
+      </div>
+      <div class="card accent">
+        <span class="tag">Cobertura não basta</span>
+        <p class="small">Executar todo o código não garante revelar defeitos (Inozemtseva; Holmes, 2014). Por isso o estudo mede também a <strong>detecção de defeitos</strong>.</p>
+      </div>
+      <div class="card red">
+        <span class="tag red">Contexto custa</span>
+        <p class="small">Cada <em>token</em> é cobrado. Escolher bem o contexto afeta o <strong>custo</strong> de usar agentes no dia a dia.</p>
+      </div>
+    </div>
+    <div class="insight reveal"><p>Comparar as estratégias <strong>nas mesmas funções</strong>, com <strong>um único agente</strong>, isola o efeito da seleção de contexto.</p></div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Por isso o trabalho separa executar, aprovar e ser útil. Mesmas funções reduzem a influência das diferenças entre alvos; um só agente concentra a comparação na seleção do contexto.</aside>
+</section>
+
+<!-- ============ TRABALHOS RELACIONADOS ============ -->
+<section class="slide alt" aria-label="Trabalhos relacionados">
+  <div class="topbar"><span class="sec">Relevância</span><span>Trabalhos relacionados</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">O que a literatura já fez e o que faltava</h2>
+    <div class="cols reveal" style="--n:2">
+      <div class="card">
+        <span class="tag">Sete trabalhos analisados</span>
+        <ul class="bullets small">
+          <li><strong>TestPilot, ChatUniTest, CATGen:</strong> contexto preparado e ciclos de reparo</li>
+          <li><strong>CoverUp:</strong> o modelo consulta definições sob demanda, em Python</li>
+          <li><strong>MultiFileTest, Yang <em>et al.</em>:</strong> dependências entre arquivos e variações de contexto</li>
+          <li><strong>Ferrer e Chicano:</strong> recuperação de dependências e custo em <em>tokens</em></li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <span class="tag">Contribuição deste TCC</span>
+        <ul class="bullets small">
+          <li>Comparar contexto preparado <strong>com a escolha feita pelo próprio agente</strong></li>
+          <li>Nos <strong>mesmos alvos</strong>, com uma entrega e sem reparo</li>
+          <li>Qualidade e esforço medidos <strong>juntos</strong></li>
+          <li>Um instrumento público para repetir a comparação: o <strong>ContextLab</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">As diferenças são de recorte, não de superioridade das ferramentas. Ferrer e Chicano compararam variações de contexto preparado; este trabalho acrescenta a alternativa em que o agente decide o que ler.</aside>
+</section>
+
+<!-- ============ OBJETIVOS ============ -->
+<section class="slide" aria-label="Objetivos">
+  <div class="topbar"><span class="sec">Objetivos</span><span>Geral e específicos</span></div>
+  <div class="slide-content">
+    <p class="eyebrow reveal">Objetivo geral</p>
+    <p class="question reveal" style="max-width:44ch">Desenvolver e avaliar um artefato que compare contexto preparado e exploração autônoma na geração de testes unitários para funções Python.</p>
+    <div class="card accent reveal">
+      <span class="tag">Objetivos específicos</span>
+      <ul class="bullets small" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--element-gap) var(--content-gap)">
+        <li>Implementar as estratégias L, R e A com critérios explícitos de seleção</li>
+        <li>Registrar aprovação, cobertura, detecção de defeitos, tempos, <em>tokens</em> e custo</li>
+        <li>Automatizar sessões independentes do Codex e a avaliação posterior</li>
+        <li>Comparar por função e relacionar a qualidade ao esforço</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">O artefato é uma instanciação: um programa executável, o ContextLab. Os objetivos específicos mapeiam as partes do instrumento: preparar, gerar, avaliar e analisar.</aside>
+</section>
+
+<!-- ============ SEÇÃO 3 ============ -->
+<section class="slide section" aria-label="Seção 3 — Solução proposta">
+  <div class="squares decorative" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="slide-content">
+    <p class="kicker reveal">Seção 3</p>
+    <h2 class="reveal">Solução proposta</h2>
+    <p class="reveal">Três estratégias, um instrumento e um experimento controlado.</p>
+  </div>
+  <span class="num" aria-hidden="true">03</span>
+  <img class="bsi-w" src="assets/bsi-branco.png" alt="">
+</section>
+
+<!-- ============ METODOLOGIA ============ -->
+<section class="slide" aria-label="Metodologia">
+  <div class="topbar"><span class="sec">Solução proposta</span><span>Metodologia</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Dois problemas, dois métodos que se completam</h2>
+    <div class="cols reveal" style="--n:2">
+      <div class="card accent">
+        <span class="tag">Problema de design</span>
+        <p>Como construir um instrumento <strong>auditável</strong>, que aplique as estratégias nas mesmas condições?</p>
+        <ul class="bullets small" style="margin-top:var(--element-gap)">
+          <li><strong><em>Design Science Research</em></strong> (Hevner <em>et al.</em>, 2004; Peffers <em>et al.</em>, 2007)</li>
+          <li>Artefato do tipo <strong>instanciação</strong>: o ContextLab</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <span class="tag red">Problema científico</span>
+        <p>Como as estratégias se comparam em <strong>qualidade</strong> e <strong>esforço</strong>?</p>
+        <ul class="bullets small" style="margin-top:var(--element-gap)">
+          <li><strong>Experimento controlado</strong> em Engenharia de Software (Kitchenham <em>et al.</em>, 2002)</li>
+          <li>Executado com o próprio ContextLab</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">DSR orienta a construção e avaliação do artefato: problema, objetivos, desenvolvimento, demonstração, avaliação e comunicação. Piloto para aperfeiçoar o instrumento; coleta principal para avaliar os resultados. O Codex é o sistema avaliado, não um participante humano.</aside>
+</section>
+
+<!-- ============ ESTRATÉGIAS ============ -->
+<section class="slide alt" aria-label="Estratégias L, R e A">
+  <div class="topbar"><span class="sec">Solução proposta</span><span>Estratégias de contexto</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Três formas de selecionar o contexto</h2>
+    <div class="strat reveal">
+      <div class="s">
+        <div class="letter">L</div>
+        <h3>Local</h3>
+        <p>Arquivo da função e os tipos necessários à assinatura.</p>
+        <p class="who">Material entregue pronto</p>
+      </div>
+      <div class="s">
+        <div class="letter">R</div>
+        <h3>Recuperado</h3>
+        <p>L + definições do projeto que a função usa diretamente, encontradas por análise estática.</p>
+        <p class="who">Material entregue pronto</p>
+      </div>
+      <div class="s">
+        <div class="letter">A</div>
+        <h3>Autônomo</h3>
+        <p>Nada pronto: o agente lista, lê e busca numa visão preparada do repositório.</p>
+        <p class="who">O agente escolhe o que ler</p>
+      </div>
+    </div>
+    <p class="source reveal">Nas três: mesmo enunciado, mesmo limite de 30 mil caracteres de conteúdo, sem testes existentes e sem executar o código durante a geração.</p>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">R tem profundidade um: pega o que a função chama, sem seguir as dependências das dependências. Em 10 das 12 funções, R acrescentou material a L; nas outras 2 os pacotes coincidem. "Autônomo" quer dizer que o agente escolhe as leituras, sempre dentro das restrições do experimento.</aside>
+</section>
+
+<!-- ============ CONTEXTLAB ============ -->
+<section class="slide" aria-label="ContextLab">
+  <div class="topbar"><span class="sec">Solução proposta</span><span>O artefato</span></div>
+  <div class="slide-content">
+    <h2 class="reveal"><span class="hl">ContextLab:</span> uma tentativa do início ao fim</h2>
+    <div class="flow reveal">
+      <div class="st"><h3>Configurar</h3><p>Projeto, função-alvo, estratégia e limites</p></div>
+      <div class="st"><h3>Preparar</h3><p>Seleciona o material permitido e monta L, R ou A</p></div>
+      <div class="st"><h3>Gerar</h3><p>Sessão nova do Codex; uma única entrega</p></div>
+      <div class="st"><h3>Avaliar</h3><p>Executa a suíte em Docker, isolado e sem rede</p></div>
+      <div class="st red"><h3>Revisar</h3><p>Revisão humana, cobertura, defeitos e relatórios</p></div>
+    </div>
+    <div class="insight reveal"><p>Geração e avaliação são <strong>separadas</strong>: os erros não voltam ao agente. Tudo fica registrado (contexto, consultas, entrega, decisões), e o lote é <strong>congelado</strong> com <em>hashes</em>.</p></div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Programa Python de linha de comando. Sem retorno de erros, o resultado reflete o contexto recebido: com reparo, o agente compensaria a falta de informação corrigindo o teste. Congelar = guardar configuração e hashes para detectar qualquer alteração posterior.</aside>
+</section>
+
+<!-- ============ CRITÉRIOS ============ -->
+<section class="slide alt" aria-label="Como a qualidade foi medida">
+  <div class="topbar"><span class="sec">Solução proposta</span><span>Critérios de qualidade</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Como a qualidade dos testes foi medida</h2>
+    <div class="ops reveal" style="grid-template-columns:repeat(4,1fr)">
+      <div class="op"><div class="verb">Execução</div><p>Ao menos um teste começou a rodar</p></div>
+      <div class="op"><div class="verb">Aprovação</div><p>Passa no código original, exercita a função e é aceita na revisão humana</p></div>
+      <div class="op"><div class="verb">Cobertura</div><p>Linhas e ramificações da função exercitadas</p></div>
+      <div class="op"><div class="verb">Detecção</div><p>Defeitos controlados que a suíte revela</p></div>
+    </div>
+    <div class="insight reveal"><p><strong>Defeito controlado:</strong> alteração proposital que quebra a regra da função. Cada um tem uma <strong>testemunha</strong>, um teste de referência que passa no original e falha na versão alterada. Foram 20 defeitos, de 1 a 3 por função.</p></div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">A aprovação é por suíte: um caso que falha reprova a entrega inteira. Na revisão humana: há asserções de comportamento? a função foi usada de verdade, sem mock dela mesma? o código de produção ficou intacto? Dublês de dependências foram aceitos e marcados.</aside>
+</section>
+
+<!-- ============ DESENHO ============ -->
+<section class="slide" aria-label="Desenho experimental">
+  <div class="topbar"><span class="sec">Solução proposta</span><span>Desenho experimental</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">108 tentativas de geração</h2>
+    <p class="formula reveal">4 projetos × 3 funções × 1 agente × 3 estratégias × 3 repetições = <span>108</span><small>9 por função, 27 por projeto e 36 por estratégia</small></p>
+    <div class="cols reveal" style="--n:3; margin-top:var(--content-gap)">
+      <div class="card accent"><span class="tag">Controles</span><p class="small">Codex com modelo e configuração fixados; sessões novas; protocolo congelado antes da coleta</p></div>
+      <div class="card accent"><span class="tag">Ordem sorteada</span><p class="small">Blocos de função e repetição, e as estratégias dentro de cada bloco, com semente registrada</p></div>
+      <div class="card accent"><span class="tag">Uma entrega</span><p class="small">No máximo uma submissão por tentativa, sem retorno de erros para reparo</p></div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Uma tentativa pode ter vários casos de teste: 108 não é o número de testes. Piloto com alvos fora da amostra definiu os limites (o maior uso no piloto foi 14,7 mil caracteres; o limite ficou em 30 mil). Execução sequencial, cerca de 1h40 no total, sem contar a revisão humana. Análise descritiva, sem testes estatísticos.</aside>
+</section>
+
+<!-- ============ PROJETOS ============ -->
+<section class="slide alt" aria-label="Projetos da amostra">
+  <div class="topbar"><span class="sec">Solução proposta</span><span>Amostra</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Quatro projetos Python públicos, doze funções</h2>
+    <table class="cmp reveal">
+      <thead><tr><th>Projeto</th><th>Tipo</th><th>O que as funções fazem</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fava</strong> 1.30.16</td><td>Aplicação <em>web</em></td><td>Orçamento, agrupamento e inserção de registros contábeis (Beancount)</td></tr>
+        <tr><td><strong>bump-my-version</strong> 1.8.1</td><td>Linha de comando</td><td>Interpretar, escrever e extrair versões de <em>software</em></td></tr>
+        <tr><td><strong>python-dotenv</strong> 1.2.4</td><td>Biblioteca</td><td>Ler valores de configuração e resolver variáveis</td></tr>
+        <tr><td><strong>python-stdnum</strong> 2.2</td><td>Biblioteca</td><td>Validar CPF, ISBN e NIF espanhol</td></tr>
+      </tbody>
+    </table>
+    <p class="source reveal">Critérios: projeto público, licença compatível, versão fixada e instalação reproduzível; funções executáveis sem serviços externos e com comportamento verificável.</p>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Seleção intencional, não aleatória. Os alvos das aplicações são funções internas: não foram testadas rotas HTTP nem comandos de terminal. Nenhuma função foi escolhida pelo desempenho do Codex.</aside>
+</section>
+
+<!-- ============ SEÇÃO 4 ============ -->
+<section class="slide section" aria-label="Seção 4 — Tecnologias">
+  <div class="squares decorative" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="slide-content">
+    <p class="kicker reveal">Seção 4</p>
+    <h2 class="reveal">Tecnologias</h2>
+    <p class="reveal">O que sustenta o ContextLab e a avaliação.</p>
+  </div>
+  <span class="num" aria-hidden="true">04</span>
+  <img class="bsi-w" src="assets/bsi-branco.png" alt="">
+</section>
+
+<!-- ============ TECNOLOGIAS ============ -->
+<section class="slide" aria-label="Tecnologias utilizadas">
+  <div class="topbar"><span class="sec">Tecnologias</span><span>Pilha do instrumento</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Tecnologias utilizadas</h2>
+    <div class="tech reveal">
+      <div class="t"><h3>Python</h3><p>Linguagem do ContextLab (CLI) e dos projetos avaliados</p></div>
+      <div class="t"><h3>AST do Python</h3><p>Análise estática para listar funções e recuperar dependências em R</p></div>
+      <div class="t red"><h3>Codex CLI</h3><p>Agente em modo não interativo, com ferramentas restritas de listar, ler e buscar</p></div>
+      <div class="t"><h3>Docker</h3><p>Avaliador isolado, sem rede, com dependências fixadas</p></div>
+      <div class="t"><h3>pytest e coverage</h3><p>Execução dos testes e cobertura de linhas e ramificações da função</p></div>
+      <div class="t"><h3>JSON, CSV e <em>hashes</em> SHA-256</h3><p>Manifesto, registros, relatórios e congelamento do protocolo</p></div>
+    </div>
+    <p class="source reveal">Código, documentação e resultados no GitHub (licença MIT); site com tutorial e página do experimento: <strong>contextlab.lspr.dev</strong></p>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">O modelo é acessado pelo serviço da OpenAI; o ContextLab e o cliente rodam na máquina do pesquisador. Contêineres temporários, com limite de recursos. O comando serve abre uma página com as tentativas, o contexto entregue e as consultas. Mencionar o tutorial: qualquer pessoa pode aplicar a um projeto Python próprio.</aside>
+</section>
+
+<!-- ============ SEÇÃO 5 ============ -->
+<section class="slide section" aria-label="Seção 5 — Resultados">
+  <div class="squares decorative" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="slide-content">
+    <p class="kicker reveal">Seção 5</p>
+    <h2 class="reveal">Resultados</h2>
+    <p class="reveal">Qualidade, esforço e a relação entre os dois.</p>
+  </div>
+  <span class="num" aria-hidden="true">05</span>
+  <img class="bsi-w" src="assets/bsi-branco.png" alt="">
+</section>
+
+<!-- ============ APROVAÇÃO ============ -->
+<section class="slide" aria-label="Aprovação por estratégia">
+  <div class="topbar"><span class="sec">Resultados</span><span>QP1 · Qualidade</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Suítes aprovadas, de 36 tentativas por estratégia</h2>
+    <div class="kpis reveal">
+      <div class="kpi"><div class="lab">L · Local</div><div class="bignum">30</div><p><strong>83%</strong> aprovadas</p></div>
+      <div class="kpi low"><div class="lab">R · Recuperado</div><div class="bignum">25</div><p><strong>69%</strong> aprovadas</p></div>
+      <div class="kpi"><div class="lab">A · Autônomo</div><div class="bignum">30</div><p><strong>83%</strong> aprovadas</p></div>
+    </div>
+    <div class="insight reveal"><p>Todas as 108 gerações foram registradas, sem falhas de infraestrutura; 105 entregaram um arquivo de teste. Nenhuma suíte foi reprovada na revisão humana: todas as reprovações vieram dos critérios automáticos.</p></div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Ao menos um teste começou a executar em 33 tentativas de L, 35 de R e 32 de A. Das 23 sem aprovação: 20 suítes reprovadas e 3 sem entrega (todas em A, por limite de contexto). L: erros ao construir entradas. R: erros de preparação e 4 expectativas incorretas. A: 3 limites, 1 erro de sintaxe, 2 asserções.</aside>
+</section>
+
+<!-- ============ QUALIDADE DAS APROVADAS ============ -->
+<section class="slide alt" aria-label="Qualidade das suítes aprovadas">
+  <div class="topbar"><span class="sec">Resultados</span><span>QP1 · Cobertura e defeitos</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Toda suíte aprovada foi completa</h2>
+    <div class="cols reveal" style="--n:3">
+      <div class="card accent"><div class="bignum">100%</div><h3>Cobertura da função</h3><p class="small muted">Todas as linhas e, onde havia, todas as ramificações</p></div>
+      <div class="card accent"><div class="bignum">132</div><h3>Pares suíte × defeito</h3><p class="small muted">Todos detectados, com a falha atribuída à alteração</p></div>
+      <div class="card accent"><div class="bignum">3</div><h3>Suítes com dublês</h3><p class="small muted">Todas em L, em <code>group_entries_by_account</code></p></div>
+    </div>
+    <div class="insight reveal"><p>Como cobertura e detecção chegaram ao máximo, o que separou as estratégias foi <strong>a taxa de aprovação</strong>: conseguir preparar entradas válidas e escrever expectativas corretas.</p></div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Em 115 pares o defeito apareceu só por falha de asserção; em 16 houve asserção e erro em casos diferentes; em 1, só por erro de execução. Os dublês substituíram uma função auxiliar de outro arquivo, ausente do pacote L.</aside>
+</section>
+
+<!-- ============ ONDE DIFERIRAM ============ -->
+<section class="slide" aria-label="Funções que concentraram as diferenças">
+  <div class="topbar"><span class="sec">Resultados</span><span>QP1 · Por função</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">As diferenças se concentraram em três funções</h2>
+    <table class="cmp tight reveal">
+      <thead><tr><th>Função</th><th>Por que é difícil</th><th class="c">L</th><th class="c">R</th><th class="c">A</th></tr></thead>
+      <tbody>
+        <tr><td><code>find_insert_position</code><br><span class="muted small">Fava</span></td><td>Entradas são registros do Beancount, definidos em outro lugar</td><td class="c zero">0</td><td class="c">1</td><td class="c win">3</td></tr>
+        <tr><td><code>VersionConfig.parse</code><br><span class="muted small">bump-my-version</span></td><td>A regra que barra a entrada está no construtor de outra classe</td><td class="c zero">0</td><td class="c zero">0</td><td class="c win">1</td></tr>
+        <tr><td><code>group_entries_by_account</code><br><span class="muted small">Fava</span></td><td>Função auxiliar em outro arquivo</td><td class="c win">3</td><td class="c zero">0</td><td class="c win">3</td></tr>
+        <tr class="total"><td colspan="2">Demais 9 funções</td><td class="c">27/27</td><td class="c">24/27</td><td class="c">23/27</td></tr>
+      </tbody>
+    </table>
+    <p class="source reveal">Suítes aprovadas em 3 repetições por função e estratégia.</p>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">find_insert_position: L e R tentaram instanciar classes abstratas; a única aprovação de R usou o analisador do Beancount; A leu o arquivo das classes e usou os tipos certos. VersionConfig.parse: L e R criaram a configuração sem partes de versão. group_entries: L usou dublês e passou; R manteve a função real, mas com objetos simulados que ela não aceita.</aside>
+</section>
+
+<!-- ============ ESFORÇO ============ -->
+<section class="slide alt" aria-label="Esforço por estratégia">
+  <div class="topbar"><span class="sec">Resultados</span><span>QP2 · Esforço</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">A exploração custou mais <em>tokens</em>, mas o <em>cache</em> reduziu a diferença</h2>
+    <div class="cols reveal" style="--n:2">
+      <div>
+        <p class="bar-title">Tokens de entrada por tentativa</p>
+        <div class="bars">
+          <div class="bar"><b>L</b><div class="track"><div class="fill" style="--w:31%"></div></div><span class="val">23,8 mil</span></div>
+          <div class="bar"><b>R</b><div class="track"><div class="fill" style="--w:31%"></div></div><span class="val">23,7 mil</span></div>
+          <div class="bar"><b>A</b><div class="track"><div class="fill r" style="--w:100%"></div></div><span class="val">77,0 mil</span></div>
+        </div>
+        <p class="source">A ≈ <strong>3,2×</strong> L ou R</p>
+      </div>
+      <div>
+        <p class="bar-title">Custo estimado por tentativa (US$)</p>
+        <div class="bars">
+          <div class="bar"><b>L</b><div class="track"><div class="fill" style="--w:67%"></div></div><span class="val">0,037</span></div>
+          <div class="bar"><b>R</b><div class="track"><div class="fill" style="--w:67%"></div></div><span class="val">0,037</span></div>
+          <div class="bar"><b>A</b><div class="track"><div class="fill r" style="--w:100%"></div></div><span class="val">0,055</span></div>
+        </div>
+        <p class="source">A ≈ <strong>1,5×</strong> L ou R, com 83% da entrada em <em>cache</em></p>
+      </div>
+    </div>
+    <div class="insight reveal"><p>Consultas por tentativa: <strong>1,9</strong> em L, <strong>1,8</strong> em R e <strong>7,8</strong> em A. Tempo médio de geração parecido: de <strong>50 a 57 s</strong>.</p></div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Tokens de A medidos nas 33 sessões com consumo registrado; as 3 que estouraram o limite terminaram antes de informar o consumo. Cache: parte da entrada já processada é cobrada a um vigésimo do preço. Tokens de saída quase iguais nas três (cerca de 2,1 mil). Soma dos custos das 105 sessões com consumo conhecido: cerca de US$ 4,47.</aside>
+</section>
+
+<!-- ============ QUALIDADE x ESFORÇO ============ -->
+<section class="slide" aria-label="Qualidade e esforço">
+  <div class="topbar"><span class="sec">Resultados</span><span>QP3 · Qualidade × esforço</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Esforço por suíte aprovada</h2>
+    <p class="lead reveal">Total consumido, incluindo tentativas reprovadas, dividido pelo número de suítes aprovadas.</p>
+    <div class="cols reveal" style="--n:3; margin-top:var(--content-gap)">
+      <div class="card accent">
+        <span class="tag">L foi a mais eficiente</span>
+        <p class="small">Menor esforço na maioria das funções: <strong>7</strong> em <em>tokens</em> e <strong>8</strong> em custo, sem perder qualidade</p>
+      </div>
+      <div class="card accent">
+        <span class="tag">A compensou quando faltava material</span>
+        <p class="small">Menor custo por suíte em <code>find_insert_position</code> e única aprovada em <code>VersionConfig.parse</code></p>
+      </div>
+      <div class="card red">
+        <span class="tag red">R não superou L</span>
+        <p class="small">Mais material em 10 das 12 funções e menos aprovações: 25 contra 30</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Na média das doze funções: L 28,6 mil tokens e US$ 0,044 por suíte aprovada; R 34,1 mil e US$ 0,054; A pelo menos 84,7 mil e US$ 0,060. O cache explica por que A ganha em custo em find_insert_position mesmo gastando mais tokens. Não há estratégia superior em todas as funções.</aside>
+</section>
+
+<!-- ============ INTERPRETAÇÃO ============ -->
+<section class="slide alt" aria-label="Interpretação dos resultados">
+  <div class="topbar"><span class="sec">Resultados</span><span>Discussão</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Mais contexto não resultou, por si só, em mais aprovações</h2>
+    <div class="strat reveal">
+      <div class="s">
+        <div class="letter">L</div>
+        <p>Resultado estável: cada função teve 3 aprovações ou nenhuma. Falhou só quando as entradas dependiam de objetos de outros arquivos.</p>
+      </div>
+      <div class="s">
+        <div class="letter">R</div>
+        <p>Ler as dependências levou a casos de borda mais detalhados e a <strong>expectativas incorretas</strong>. Em <code>isbn.validate</code>, 53 de 55 casos passaram, e a suíte foi reprovada.</p>
+      </div>
+      <div class="s">
+        <div class="letter">A</div>
+        <p>Ajudou quando encontrou o que faltava para montar as entradas. Custou mais, e 3 sessões atingiram o limite de contexto.</p>
+      </div>
+    </div>
+    <div class="insight reveal"><p>O efeito do contexto depende do <strong>conteúdo consultado</strong> e de <strong>como o agente o utiliza</strong>. O resultado é compatível com Ferrer e Chicano (2026): em projetos públicos, recuperar dependências trouxe benefício restrito.</p></div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Variabilidade apareceu em R e A, as estratégias que acrescentam material: quatro funções com repetições divergentes em cada uma. Em isbn.validate, A repetiu o mesmo erro de R ao ler os auxiliares, e L, que não os via, aprovou as três.</aside>
+</section>
+
+<!-- ============ SEÇÃO 6 ============ -->
+<section class="slide section" aria-label="Seção 6 — Recomendações e conclusão">
+  <div class="squares decorative" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="slide-content">
+    <p class="kicker reveal">Seção 6</p>
+    <h2 class="reveal">Recomendações e conclusão</h2>
+    <p class="reveal">O que fazer a partir dos resultados.</p>
+  </div>
+  <span class="num" aria-hidden="true">06</span>
+  <img class="bsi-w" src="assets/bsi-branco.png" alt="">
+</section>
+
+<!-- ============ RECOMENDAÇÕES ============ -->
+<section class="slide" aria-label="Recomendações">
+  <div class="topbar"><span class="sec">Recomendações</span><span>A partir dos resultados</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Recomendações para gerar testes com agentes</h2>
+    <div class="cols prio reveal" style="--n:2; row-gap: calc(var(--content-gap)*1.6); margin-top: calc(var(--u)*1.5)">
+      <div class="card"><h3>Começar pelo contexto local</h3><p class="small muted">Foi suficiente na maior parte da amostra e teve o menor esforço por suíte aprovada.</p></div>
+      <div class="card"><h3>Liberar a exploração quando as entradas vêm de outros arquivos</h3><p class="small muted">Objetos e regras definidos fora do arquivo da função foram onde A fez diferença.</p></div>
+      <div class="card"><h3>Recuperar como construir os parâmetros</h3><p class="small muted">Só as funções chamadas não bastaram; construtores e funções de criação de objetos fizeram falta.</p></div>
+      <div class="card"><h3>Avaliar além do “passou”</h3><p class="small muted">Revisão humana, cobertura da função e defeitos controlados, considerando o <em>cache</em> ao estimar o custo.</p></div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Ligar cada recomendação a um resultado: 1) L com 83% e menor esforço; 2) find_insert_position e VersionConfig.parse; 3) falhas de L e R ao construir entradas; 4) testes que passam podem não verificar nada útil, e o custo real depende do cache. Valem para a amostra e a configuração avaliadas.</aside>
+</section>
+
+<!-- ============ ALCANCE E TRABALHOS FUTUROS ============ -->
+<section class="slide alt" aria-label="Alcance e trabalhos futuros">
+  <div class="topbar"><span class="sec">Recomendações</span><span>Alcance e próximos passos</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">Alcance dos resultados e trabalhos futuros</h2>
+    <div class="cols reveal" style="--n:2">
+      <div class="card">
+        <span class="tag">Alcance</span>
+        <ul class="bullets small">
+          <li>Doze funções pequenas de projetos públicos</li>
+          <li>Uma configuração do Codex</li>
+          <li>Dependências diretas e uma submissão por tentativa</li>
+          <li>Cobertura e detecção no máximo em todas as aprovadas</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <span class="tag">Trabalhos futuros</span>
+        <ul class="bullets small">
+          <li>Repetir com outros agentes, como o Claude Code</li>
+          <li>Estender R aos construtores dos parâmetros</li>
+          <li>Funções maiores e defeitos mais sutis</li>
+          <li>Projetos privados ou posteriores ao treinamento do modelo</li>
+          <li>Testes HTTP e de persistência</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Projetos públicos podem ser conhecidos pelo modelo. Como todas as aprovadas atingiram cobertura e detecção completas, essas medidas não diferenciaram as estratégias; funções maiores e defeitos mais sutis permitiriam isso. Outros agentes exigem registrar versões, modelos e configurações.</aside>
+</section>
+
+<!-- ============ CONCLUSÃO ============ -->
+<section class="slide" aria-label="Conclusão">
+  <div class="topbar"><span class="sec">Conclusão</span><span>Resposta à questão de pesquisa</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">O contexto local bastou na maioria dos casos; a exploração valeu quando faltava material</h2>
+    <div class="cols reveal" style="--n:3">
+      <div class="card accent">
+        <span class="tag">O instrumento</span>
+        <p class="small">O ContextLab executou as 108 tentativas sem falhas de infraestrutura e produziu comparações <strong>auditáveis</strong> de qualidade e esforço.</p>
+      </div>
+      <div class="card accent">
+        <span class="tag">A resposta</span>
+        <p class="small">O contexto preparado local teve a mesma aprovação de A (83%) com cerca de um terço dos <em>tokens</em>. A recuperação de dependências diretas não melhorou a aprovação.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Disponível</span>
+        <p class="small">Código, dados do experimento e tutorial públicos para repetir a comparação em outros projetos Python.</p>
+      </div>
+    </div>
+    <div class="links reveal">
+      <div><strong>Repositório:</strong> github.com/lsprdev/contextlab</div>
+      <div><strong>Site e tutorial:</strong> contextlab.lspr.dev</div>
+    </div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Retomar a pergunta do slide da questão de pesquisa e respondê-la em uma frase. Lembrar que a utilidade do instrumento não dependia de uma estratégia vencer: dependia de produzir comparações verificáveis.</aside>
+</section>
+
+<!-- ============ REFERÊNCIAS ============ -->
+<section class="slide alt" aria-label="Referências">
+  <div class="topbar"><span class="sec">Referências</span><span>ABNT NBR 6023</span></div>
+  <div class="slide-content">
+    <h2 class="reveal" style="margin-bottom:calc(var(--u)*1.6)">Referências</h2>
+    <ul class="refs reveal">
+      <li>ALTMAYER PIZZORNO, J.; BERGER, E. D. CoverUp: effective high coverage test generation for Python. <em>Proceedings of the ACM on Software Engineering</em>, v. 2, n. FSE, p. 2897–2919, 2025. <a href="https://doi.org/10.1145/3729398">doi.org/10.1145/3729398</a></li>
+      <li>BARR, E. T. <em>et al.</em> The oracle problem in software testing: a survey. <em>IEEE Transactions on Software Engineering</em>, v. 41, n. 5, p. 507–525, 2015. <a href="https://doi.org/10.1109/TSE.2014.2372785">doi.org/10.1109/TSE.2014.2372785</a></li>
+      <li>FERRER, J.; CHICANO, F. Optimizing context and cost in LLM-based unit test generation: a study on external dependency retrieval strategies. <em>Expert Systems</em>, v. 43, n. 10, e70401, 2026. <a href="https://doi.org/10.1111/exsy.70401">doi.org/10.1111/exsy.70401</a></li>
+      <li>HEVNER, A. R. <em>et al.</em> Design science in information systems research. <em>MIS Quarterly</em>, v. 28, n. 1, p. 75–105, 2004. <a href="https://doi.org/10.2307/25148625">doi.org/10.2307/25148625</a></li>
+      <li>INOZEMTSEVA, L.; HOLMES, R. Coverage is not strongly correlated with test suite effectiveness. In: INTERNATIONAL CONFERENCE ON SOFTWARE ENGINEERING, 36., 2014. <em>Proceedings</em> […]. New York: ACM, 2014. p. 435–445. <a href="https://doi.org/10.1145/2568225.2568271">doi.org/10.1145/2568225.2568271</a></li>
+      <li>KITCHENHAM, B. A. <em>et al.</em> Preliminary guidelines for empirical research in software engineering. <em>IEEE Transactions on Software Engineering</em>, v. 28, n. 8, p. 721–734, 2002. <a href="https://doi.org/10.1109/TSE.2002.1027796">doi.org/10.1109/TSE.2002.1027796</a></li>
+      <li>PEFFERS, K. <em>et al.</em> A design science research methodology for information systems research. <em>Journal of Management Information Systems</em>, v. 24, n. 3, p. 45–77, 2007. <a href="https://doi.org/10.2753/MIS0742-1222240302">doi.org/10.2753/MIS0742-1222240302</a></li>
+    </ul>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+</section>
+
+<!-- ============ AGRADECIMENTO ============ -->
+<section class="slide thanks" aria-label="Agradecimento">
+  <span class="bigq" aria-hidden="true">?</span>
+  <div class="slide-content">
+    <p class="kicker reveal">Perguntas e debate</p>
+    <h2 class="reveal">Obrigado!</h2>
+    <p class="reveal">Agradeço a atenção. Fico à disposição para perguntas.</p>
+    <div class="people reveal">
+      <div><span>Autor</span><strong>Gabriel Lopes Pereira</strong></div>
+      <div><span>Orientador</span><strong>Prof. Dr. Fabio Longo de Moura</strong></div>
+    </div>
+  </div>
+  <div class="logo-box">
+    <img src="assets/ifc-araquari.png" alt="Instituto Federal Catarinense — Campus Araquari">
+    <img src="assets/bsi-cor.png" alt="Bacharelado em Sistemas de Informação">
+  </div>
+</section>
+
+</main>
+
+<div class="counter" aria-live="polite"></div>
+<div class="skip-hint">Setas: navegar. N: notas. F: tela cheia.</div>
+<div class="notes-panel" role="note"></div>
+
+<script>
+/* ===========================================
+   Controlador da apresentação
+   Teclado (setas, espaço, PageUp/Down, Home/End), roda do mouse,
+   toque (swipe), barra de progresso, contador e notas do apresentador (N).
+   =========================================== */
+class Presentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.current = 0;
+    this.progress = document.querySelector('.progress');
+    this.counter = document.querySelector('.counter');
+    this.notes = document.querySelector('.notes-panel');
+    this.wheelLock = false;
+    this.observe();
+    this.bind();
+    this.number();
+    this.update();
+  }
+  number() {
+    // numera o rodapé de cada slide automaticamente
+    this.slides.forEach((sl, i) => { const n = sl.querySelector('.footer .num'); if (n) n.textContent = String(i + 1).padStart(2, '0'); });
+  }
+  observe() {
+    // Intersection Observer: ativa animações de entrada e sincroniza o índice
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          this.current = this.slides.indexOf(e.target);
+          this.update();
+        }
+      });
+    }, { threshold: 0.55 });
+    this.slides.forEach(s => io.observe(s));
+  }
+  go(i) {
+    this.current = Math.max(0, Math.min(this.slides.length - 1, i));
+    this.slides[this.current].scrollIntoView({ behavior: 'smooth' });
+    this.update();
+  }
+  next() { this.go(this.current + 1); }
+  prev() { this.go(this.current - 1); }
+  update() {
+    const n = this.slides.length;
+    this.progress.style.width = ((this.current + 1) / n * 100) + '%';
+    this.counter.textContent = (this.current + 1) + ' / ' + n;
+    const note = this.slides[this.current].querySelector('aside.notes');
+    this.notes.innerHTML = note ? '<b>Notas do slide ' + (this.current + 1) + ':</b> ' + note.innerHTML : '<b>Sem notas para este slide.</b>';
+  }
+  bind() {
+    document.addEventListener('keydown', e => {
+      if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); this.next(); }
+      else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); this.prev(); }
+      else if (e.key === 'Home') { e.preventDefault(); this.go(0); }
+      else if (e.key === 'End') { e.preventDefault(); this.go(this.slides.length - 1); }
+      else if (e.key === 'n' || e.key === 'N') { this.notes.classList.toggle('on'); }
+      else if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+    });
+    window.addEventListener('wheel', e => {
+      e.preventDefault();
+      if (this.wheelLock || Math.abs(e.deltaY) < 12) return;
+      this.wheelLock = true;
+      e.deltaY > 0 ? this.next() : this.prev();
+      setTimeout(() => this.wheelLock = false, 750);
+    }, { passive: false });
+    let y0 = null;
+    window.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchend', e => {
+      if (y0 === null) return;
+      const dy = y0 - e.changedTouches[0].clientY;
+      if (Math.abs(dy) > 50) dy > 0 ? this.next() : this.prev();
+      y0 = null;
+    }, { passive: true });
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  window.deck = new Presentation();
+  document.querySelector('.slide').classList.add('visible');
+});
+</script>
+</body>
+</html>
