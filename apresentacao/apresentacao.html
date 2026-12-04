@@ -518,7 +518,6 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
       <div class="meta reveal">
         <div><span>Autor</span><strong>Gabriel Lopes Pereira</strong></div>
         <div><span>Orientador</span><strong>Prof. Dr. Fabio Longo de Moura</strong></div>
-        <div><span>Local e data</span><strong>Araquari, dezembro de 2026</strong></div>
       </div>
     </div>
   </div>
@@ -528,7 +527,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <i></i><i></i><i></i>
     <i></i><i></i><i class="e"></i>
   </div>
-  <aside class="notes">Cumprimentar a banca. Frase de abertura: agentes de programação já escrevem testes; a pergunta do trabalho é quanto e qual código eles precisam ver para fazer isso bem, e quanto isso custa.</aside>
+  <aside class="notes">Cumprimentar a banca. Para abrir: agentes de programação já escrevem testes. A pergunta do trabalho é quanto código eles precisam ver para fazer isso bem, e quanto isso custa.</aside>
 </section>
 
 <!-- ============ AGENDA ============ -->
@@ -537,12 +536,12 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <h2 class="reveal">Agenda</h2>
     <ol class="agenda-list reveal">
-      <li><div>Problema<small>Contexto, agentes e a questão de pesquisa</small></div></li>
+      <li><div>Problema<small>Motivação, contexto e a questão de pesquisa</small></div></li>
       <li><div>Relevância e objetivos<small>Por que comparar e o que se pretendia</small></div></li>
       <li><div>Solução proposta<small>DSR, estratégias L, R e A e o ContextLab</small></div></li>
-      <li><div>Tecnologias<small>O que sustenta o instrumento e a avaliação</small></div></li>
+      <li><div>Tecnologias<small>O que foi usado para construir e avaliar</small></div></li>
       <li><div>Resultados<small>Qualidade, esforço e a relação entre os dois</small></div></li>
-      <li><div>Recomendações e conclusão<small>O que fazer a partir dos resultados</small></div></li>
+      <li><div>Recomendações e conclusão<small>O que fazer com os resultados e a resposta final</small></div></li>
     </ol>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
@@ -554,14 +553,43 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <p class="kicker reveal">Seção 1</p>
     <h2 class="reveal">Problema</h2>
-    <p class="reveal">O que o agente precisa ver para testar uma função?</p>
+    <p class="reveal">Quanto código o agente precisa ler para testar uma função, e quanto isso custa?</p>
   </div>
   <span class="num" aria-hidden="true">01</span>
   <img class="bsi-w" src="assets/bsi-branco.png" alt="">
 </section>
 
+<!-- ============ MOTIVAÇÃO ============ -->
+<section class="slide" aria-label="De onde veio a ideia">
+  <div class="topbar"><span class="sec">Problema</span><span>Motivação</span></div>
+  <div class="slide-content">
+    <h2 class="reveal">E quando os <em>tokens</em> deixarem de ser <span class="hl">baratos</span>?</h2>
+    <div class="cols reveal" style="--n:2">
+      <div class="card accent">
+        <span class="tag">Hoje</span>
+        <ul class="bullets">
+          <li>Usar agentes de programação é barato</li>
+          <li>Deixar o agente explorar o repositório inteiro parece não ter custo</li>
+          <li>Na assinatura, não se paga por cada pedido</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <span class="tag red">Mas</span>
+        <ul class="bullets">
+          <li>Cada arquivo lido e cada consulta viram <strong><em>tokens</em> de entrada</strong></li>
+          <li>Na API, a cobrança é <strong>por <em>token</em></strong></li>
+          <li>Quanto mais o agente explora, mais ele gasta</li>
+        </ul>
+      </div>
+    </div>
+    <div class="insight reveal"><p>Se isso ficar caro, dá para chegar a um resultado parecido <strong>gastando menos</strong>?</p></div>
+  </div>
+  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
+  <aside class="notes">Explicar rápido: token é um pedaço de texto que o modelo lê ou escreve, e é por ele que se paga. Contar como a ideia surgiu: hoje é barato, então é fácil deixar o agente ler tudo. A pergunta foi: e se isso ficar caro? Não dizer que os preços vão subir. É só a pergunta que me motivou, e ela leva à QP3: testes bons gastando menos.</aside>
+</section>
+
 <!-- ============ CONTEXTO ============ -->
-<section class="slide" aria-label="Agentes e contexto">
+<section class="slide alt" aria-label="Agentes e contexto">
   <div class="topbar"><span class="sec">Problema</span><span>Contexto</span></div>
   <div class="slide-content">
     <h2 class="reveal">Para testar uma função, o agente precisa de <span class="hl">contexto</span></h2>
@@ -569,13 +597,13 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
       <div class="card accent">
         <span class="tag">Agente de programação</span>
         <ul class="bullets">
-          <li>Modelo de linguagem que lê código, consulta arquivos e escreve código</li>
+          <li>Inteligência artificial que lê arquivos e escreve código</li>
           <li>Neste trabalho: o <strong>Codex</strong>, da OpenAI</li>
           <li>Tarefa: escrever testes unitários para uma função Python (o <strong>alvo</strong>)</li>
         </ul>
       </div>
       <div class="card">
-        <span class="tag">O que o teste exige saber</span>
+        <span class="tag">O que é preciso saber para testar</span>
         <ul class="bullets">
           <li>Como <strong>chamar</strong> a função</li>
           <li>Como <strong>preparar as entradas</strong> (objetos, configurações)</li>
@@ -586,52 +614,52 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Explicar o termo contexto: o material que o agente tem à disposição ao escrever o teste. Dar um exemplo: uma função que recebe um objeto definido em outro arquivo; sem ver esse arquivo, o agente não sabe construir a entrada.</aside>
+  <aside class="notes">Explicar o que é contexto: tudo o que o agente tem na mão para escrever o teste. Exemplo: uma função recebe um objeto criado em outro arquivo. Se o agente não vê esse arquivo, ele não sabe montar a entrada.</aside>
 </section>
 
 <!-- ============ DUAS FORMAS ============ -->
-<section class="slide alt" aria-label="Duas formas de fornecer contexto">
-  <div class="topbar"><span class="sec">Problema</span><span>Duas formas de fornecer contexto</span></div>
+<section class="slide" aria-label="Duas formas de fornecer contexto">
+  <div class="topbar"><span class="sec">Problema</span><span>Duas formas de dar contexto</span></div>
   <div class="slide-content">
-    <h2 class="reveal">Entregar o contexto pronto ou deixar o agente procurar?</h2>
+    <h2 class="reveal">Duas formas de dar <span class="hl">contexto</span> ao agente</h2>
     <div class="vs reveal">
       <div class="card accent">
         <span class="tag">Contexto preparado</span>
         <ul class="bullets">
           <li>Alguém (ou uma ferramenta) escolhe o material e entrega junto do pedido</li>
-          <li>Exige regras de seleção e processamento</li>
-          <li>Acrescentar dependências <strong>triplicou os <em>tokens</em></strong> de entrada, com pouco ganho de cobertura em projetos públicos (Ferrer; Chicano, 2026)</li>
+          <li>É preciso definir regras do que entra</li>
+          <li>Em outro estudo, incluir mais arquivos <strong>triplicou os <em>tokens</em></strong> e melhorou pouco os testes em projetos públicos (Ferrer; Chicano, 2026)</li>
         </ul>
       </div>
       <div class="mid" aria-label="ou">?</div>
       <div class="card red">
         <span class="tag red">Exploração pelo agente</span>
         <ul class="bullets">
-          <li>O agente lista, lê e busca o que julgar necessário</li>
-          <li>Cada consulta acrescenta uma interação e mais conteúdo à sessão (Altmayer Pizzorno; Berger, 2025)</li>
+          <li>O agente procura e lê o que achar necessário</li>
+          <li>Cada consulta é mais uma rodada de conversa e mais texto para o modelo (Altmayer Pizzorno; Berger, 2025)</li>
           <li>Pode deixar de ler o que importa ou ler o que não ajuda</li>
         </ul>
       </div>
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">As duas abordagens têm custo. A pergunta não é só "qual gera teste melhor", mas "qual gera teste bom gastando menos". Token = unidade de texto que o modelo processa; é a base da cobrança.</aside>
+  <aside class="notes">Os dois jeitos têm custo. A pergunta não é só qual gera o melhor teste, mas qual gera um teste bom gastando menos.</aside>
 </section>
 
 <!-- ============ QUESTÃO ============ -->
-<section class="slide" aria-label="Questão de pesquisa">
+<section class="slide alt" aria-label="Questão de pesquisa">
   <div class="topbar"><span class="sec">Problema</span><span>Questão de pesquisa</span></div>
   <div class="slide-content">
     <p class="eyebrow reveal">Questão de pesquisa</p>
-    <p class="question reveal">O contexto preparado oferece vantagem mensurável frente à seleção feita pelo próprio agente?</p>
+    <p class="question reveal">Entregar o contexto pronto é melhor do que deixar o próprio agente escolher o que ler?</p>
     <ol class="qps reveal">
-      <li><p><strong>Qualidade:</strong> execução, aprovação, cobertura da função e detecção de defeitos</p></li>
-      <li><p><strong>Esforço:</strong> tempos, <em>tokens</em> de entrada e saída e custo monetário</p></li>
+      <li><p><strong>Qualidade:</strong> os testes rodam, são aprovados, cobrem a função e encontram defeitos?</p></li>
+      <li><p><strong>Esforço:</strong> quanto tempo, quantos <em>tokens</em> e quanto dinheiro cada estratégia gasta?</p></li>
       <li><p><strong>Os dois juntos:</strong> alguma estratégia entrega testes bons gastando menos?</p></li>
     </ol>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Questão completa do texto: em quatro projetos Python, como o contexto preparado, local ou ampliado por dependências diretas, se compara à exploração autônoma do repositório pelo Codex. A QP3 existe porque economia só vale se a qualidade for equivalente.</aside>
+  <aside class="notes">Se perguntarem a versão do texto: o contexto preparado oferece vantagem mensurável frente à seleção feita pelo próprio agente? A QP3 existe porque gastar menos só vale se a qualidade for a mesma.</aside>
 </section>
 
 <!-- ============ SEÇÃO 2 ============ -->
@@ -640,7 +668,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <p class="kicker reveal">Seção 2</p>
     <h2 class="reveal">Relevância e objetivos</h2>
-    <p class="reveal">Gerar um arquivo de teste não é o mesmo que gerar um bom teste.</p>
+    <p class="reveal">Por que comparar e o que o trabalho se propôs a fazer.</p>
   </div>
   <span class="num" aria-hidden="true">02</span>
   <img class="bsi-w" src="assets/bsi-branco.png" alt="">
@@ -654,51 +682,51 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <div class="cols reveal" style="--n:3">
       <div class="card accent">
         <span class="tag">Teste gerado ≠ teste útil</span>
-        <p class="small">O teste precisa saber o resultado certo para cada entrada: o <strong>problema do oráculo</strong> (Barr <em>et al.</em>, 2015).</p>
+        <p class="small">O teste precisa saber qual é o resultado certo. Isso é chamado de <strong>problema do oráculo</strong> (Barr <em>et al.</em>, 2015).</p>
       </div>
       <div class="card accent">
         <span class="tag">Cobertura não basta</span>
-        <p class="small">Executar todo o código não garante revelar defeitos (Inozemtseva; Holmes, 2014). Por isso o estudo mede também a <strong>detecção de defeitos</strong>.</p>
+        <p class="small">Passar por todas as linhas não garante achar defeitos (Inozemtseva; Holmes, 2014). Por isso medimos também se os testes <strong>encontram defeitos</strong>.</p>
       </div>
       <div class="card red">
-        <span class="tag red">Contexto custa</span>
-        <p class="small">Cada <em>token</em> é cobrado. Escolher bem o contexto afeta o <strong>custo</strong> de usar agentes no dia a dia.</p>
+        <span class="tag red">Uma escolha sem dados</span>
+        <p class="small">Quem usa agentes escolhe entre <strong>entregar os arquivos</strong> ou <strong>deixar o agente procurar</strong>, sem dados para comparar as duas opções.</p>
       </div>
     </div>
-    <div class="insight reveal"><p>Comparar as estratégias <strong>nas mesmas funções</strong>, com <strong>um único agente</strong>, isola o efeito da seleção de contexto.</p></div>
+    <div class="insight reveal"><p>Por isso o trabalho mede <strong>qualidade</strong> (o teste é bom?) e <strong>esforço</strong> (quanto custou?) juntos.</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Por isso o trabalho separa executar, aprovar e ser útil. Mesmas funções reduzem a influência das diferenças entre alvos; um só agente concentra a comparação na seleção do contexto.</aside>
+  <aside class="notes">Os dois primeiros cards mostram por que não basta o teste passar: ele precisa esperar o resultado certo e encontrar defeitos. O terceiro é a lacuna prática: hoje se escolhe entre entregar os arquivos ou deixar o agente procurar sem saber qual funciona melhor nem quanto custa cada uma. Por isso o trabalho separa o teste rodar, ser aprovado e ser útil, e mede o gasto junto.</aside>
 </section>
 
 <!-- ============ TRABALHOS RELACIONADOS ============ -->
 <section class="slide alt" aria-label="Trabalhos relacionados">
   <div class="topbar"><span class="sec">Relevância</span><span>Trabalhos relacionados</span></div>
   <div class="slide-content">
-    <h2 class="reveal">O que a literatura já fez e o que faltava</h2>
+    <h2 class="reveal">O que já foi feito e o que faltava</h2>
     <div class="cols reveal" style="--n:2">
       <div class="card">
         <span class="tag">Sete trabalhos analisados</span>
         <ul class="bullets small">
-          <li><strong>TestPilot, ChatUniTest, CATGen:</strong> contexto preparado e ciclos de reparo</li>
-          <li><strong>CoverUp:</strong> o modelo consulta definições sob demanda, em Python</li>
-          <li><strong>MultiFileTest, Yang <em>et al.</em>:</strong> dependências entre arquivos e variações de contexto</li>
-          <li><strong>Ferrer e Chicano:</strong> recuperação de dependências e custo em <em>tokens</em></li>
+          <li><strong>TestPilot, ChatUniTest, CATGen:</strong> contexto pronto e várias rodadas de correção</li>
+          <li><strong>CoverUp:</strong> o modelo pede o código de que precisa, em Python</li>
+          <li><strong>MultiFileTest, Yang <em>et al.</em>:</strong> testes que dependem de vários arquivos e contextos diferentes</li>
+          <li><strong>Ferrer e Chicano:</strong> incluir dependências e o custo em <em>tokens</em></li>
         </ul>
       </div>
       <div class="card accent">
         <span class="tag">Contribuição deste TCC</span>
         <ul class="bullets small">
-          <li>Comparar contexto preparado <strong>com a escolha feita pelo próprio agente</strong></li>
-          <li>Nos <strong>mesmos alvos</strong>, com uma entrega e sem reparo</li>
+          <li>Comparar contexto pronto <strong>com o agente escolhendo sozinho</strong></li>
+          <li>Nas <strong>mesmas funções</strong>, com uma só entrega e sem correção</li>
           <li>Qualidade e esforço medidos <strong>juntos</strong></li>
-          <li>Um instrumento público para repetir a comparação: o <strong>ContextLab</strong></li>
+          <li>Uma ferramenta pública para repetir a comparação: o <strong>ContextLab</strong></li>
         </ul>
       </div>
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">As diferenças são de recorte, não de superioridade das ferramentas. Ferrer e Chicano compararam variações de contexto preparado; este trabalho acrescenta a alternativa em que o agente decide o que ler.</aside>
+  <aside class="notes">Os outros trabalhos não são piores, só olharam outra coisa. Ferrer e Chicano compararam jeitos diferentes de montar o contexto pronto. Este trabalho acrescenta o caso em que o próprio agente decide o que ler.</aside>
 </section>
 
 <!-- ============ OBJETIVOS ============ -->
@@ -706,19 +734,19 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="topbar"><span class="sec">Objetivos</span><span>Geral e específicos</span></div>
   <div class="slide-content">
     <p class="eyebrow reveal">Objetivo geral</p>
-    <p class="question reveal" style="max-width:44ch">Desenvolver e avaliar um artefato que compare contexto preparado e exploração autônoma na geração de testes unitários para funções Python.</p>
+    <p class="question reveal" style="max-width:44ch">Criar e avaliar uma ferramenta que compare o contexto pronto com o agente explorando sozinho, na hora de gerar testes para funções Python.</p>
     <div class="card accent reveal">
       <span class="tag">Objetivos específicos</span>
       <ul class="bullets small" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--element-gap) var(--content-gap)">
-        <li>Implementar as estratégias L, R e A com critérios explícitos de seleção</li>
+        <li>Implementar as estratégias L, R e A com regras claras do que entra</li>
         <li>Registrar aprovação, cobertura, detecção de defeitos, tempos, <em>tokens</em> e custo</li>
-        <li>Automatizar sessões independentes do Codex e a avaliação posterior</li>
-        <li>Comparar por função e relacionar a qualidade ao esforço</li>
+        <li>Rodar o Codex e avaliar os testes de forma automática</li>
+        <li>Comparar função por função e ver se qualidade e custo andam juntos</li>
       </ul>
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">O artefato é uma instanciação: um programa executável, o ContextLab. Os objetivos específicos mapeiam as partes do instrumento: preparar, gerar, avaliar e analisar.</aside>
+  <aside class="notes">Na linguagem do método, a ferramenta é o artefato: um programa que roda de verdade, o ContextLab. Cada objetivo é uma parte dele: preparar, gerar, avaliar e analisar.</aside>
 </section>
 
 <!-- ============ SEÇÃO 3 ============ -->
@@ -727,7 +755,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <p class="kicker reveal">Seção 3</p>
     <h2 class="reveal">Solução proposta</h2>
-    <p class="reveal">Três estratégias, um instrumento e um experimento controlado.</p>
+    <p class="reveal">Três estratégias, uma ferramenta e um experimento.</p>
   </div>
   <span class="num" aria-hidden="true">03</span>
   <img class="bsi-w" src="assets/bsi-branco.png" alt="">
@@ -740,16 +768,16 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <h2 class="reveal">Dois problemas, dois métodos que se completam</h2>
     <div class="cols reveal" style="--n:2">
       <div class="card accent">
-        <span class="tag">Problema de design</span>
-        <p>Como construir um instrumento <strong>auditável</strong>, que aplique as estratégias nas mesmas condições?</p>
+        <span class="tag">Construir a ferramenta</span>
+        <p>Como construir uma ferramenta que trate as três estratégias <strong>do mesmo jeito</strong> e deixe <strong>tudo registrado</strong>?</p>
         <ul class="bullets small" style="margin-top:var(--element-gap)">
           <li><strong><em>Design Science Research</em></strong> (Hevner <em>et al.</em>, 2004; Peffers <em>et al.</em>, 2007)</li>
-          <li>Artefato do tipo <strong>instanciação</strong>: o ContextLab</li>
+          <li>O resultado é um programa: o <strong>ContextLab</strong></li>
         </ul>
       </div>
       <div class="card red">
-        <span class="tag red">Problema científico</span>
-        <p>Como as estratégias se comparam em <strong>qualidade</strong> e <strong>esforço</strong>?</p>
+        <span class="tag red">Comparar as estratégias</span>
+        <p>Qual estratégia gera <strong>testes melhores</strong> e <strong>gasta menos</strong>?</p>
         <ul class="bullets small" style="margin-top:var(--element-gap)">
           <li><strong>Experimento controlado</strong> em Engenharia de Software (Kitchenham <em>et al.</em>, 2002)</li>
           <li>Executado com o próprio ContextLab</li>
@@ -758,7 +786,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">DSR orienta a construção e avaliação do artefato: problema, objetivos, desenvolvimento, demonstração, avaliação e comunicação. Piloto para aperfeiçoar o instrumento; coleta principal para avaliar os resultados. O Codex é o sistema avaliado, não um participante humano.</aside>
+  <aside class="notes">DSR é o método para construir e avaliar a ferramenta, em etapas: problema, objetivos, desenvolvimento, demonstração, avaliação e comunicação. Primeiro um teste piloto para ajustar a ferramenta, depois a coleta de verdade. O Codex é o que está sendo avaliado, não uma pessoa.</aside>
 </section>
 
 <!-- ============ ESTRATÉGIAS ============ -->
@@ -770,44 +798,44 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
       <div class="s">
         <div class="letter">L</div>
         <h3>Local</h3>
-        <p>Arquivo da função e os tipos necessários à assinatura.</p>
+        <p>O arquivo da função e os tipos dos parâmetros.</p>
         <p class="who">Material entregue pronto</p>
       </div>
       <div class="s">
         <div class="letter">R</div>
         <h3>Recuperado</h3>
-        <p>L + definições do projeto que a função usa diretamente, encontradas por análise estática.</p>
+        <p>L + o código do projeto que a função chama diretamente.</p>
         <p class="who">Material entregue pronto</p>
       </div>
       <div class="s">
         <div class="letter">A</div>
         <h3>Autônomo</h3>
-        <p>Nada pronto: o agente lista, lê e busca numa visão preparada do repositório.</p>
+        <p>Nada pronto: o agente procura e lê no repositório por conta própria.</p>
         <p class="who">O agente escolhe o que ler</p>
       </div>
     </div>
-    <p class="source reveal">Nas três: mesmo enunciado, mesmo limite de 30 mil caracteres de conteúdo, sem testes existentes e sem executar o código durante a geração.</p>
+    <p class="source reveal">Nas três: mesmo pedido, mesmo limite de 30 mil caracteres, sem os testes do projeto e sem rodar código durante a geração.</p>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">R tem profundidade um: pega o que a função chama, sem seguir as dependências das dependências. Em 10 das 12 funções, R acrescentou material a L; nas outras 2 os pacotes coincidem. "Autônomo" quer dizer que o agente escolhe as leituras, sempre dentro das restrições do experimento.</aside>
+  <aside class="notes">R vai só um nível: pega o que a função chama, mas não o que essas funções chamam. Em 10 das 12 funções, R trouxe mais código que L; nas outras 2, ficou igual. Autônomo quer dizer que o agente escolhe o que ler, mas sempre dentro das regras do experimento.</aside>
 </section>
 
 <!-- ============ CONTEXTLAB ============ -->
 <section class="slide" aria-label="ContextLab">
-  <div class="topbar"><span class="sec">Solução proposta</span><span>O artefato</span></div>
+  <div class="topbar"><span class="sec">Solução proposta</span><span>A ferramenta</span></div>
   <div class="slide-content">
     <h2 class="reveal"><span class="hl">ContextLab:</span> uma tentativa do início ao fim</h2>
     <div class="flow reveal">
-      <div class="st"><h3>Configurar</h3><p>Projeto, função-alvo, estratégia e limites</p></div>
-      <div class="st"><h3>Preparar</h3><p>Seleciona o material permitido e monta L, R ou A</p></div>
+      <div class="st"><h3>Configurar</h3><p>Projeto, função, estratégia e limites</p></div>
+      <div class="st"><h3>Preparar</h3><p>Separa o material e monta L, R ou A</p></div>
       <div class="st"><h3>Gerar</h3><p>Sessão nova do Codex; uma única entrega</p></div>
-      <div class="st"><h3>Avaliar</h3><p>Executa a suíte em Docker, isolado e sem rede</p></div>
+      <div class="st"><h3>Avaliar</h3><p>Roda os testes no Docker, sem internet</p></div>
       <div class="st red"><h3>Revisar</h3><p>Revisão humana, cobertura, defeitos e relatórios</p></div>
     </div>
-    <div class="insight reveal"><p>Geração e avaliação são <strong>separadas</strong>: os erros não voltam ao agente. Tudo fica registrado (contexto, consultas, entrega, decisões), e o lote é <strong>congelado</strong> com <em>hashes</em>.</p></div>
+    <div class="insight reveal"><p>Gerar e avaliar são etapas <strong>separadas</strong>: o agente não vê os próprios erros. Tudo fica registrado, e a configuração é <strong>travada</strong> com <em>hashes</em> para não mudar depois.</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Programa Python de linha de comando. Sem retorno de erros, o resultado reflete o contexto recebido: com reparo, o agente compensaria a falta de informação corrigindo o teste. Congelar = guardar configuração e hashes para detectar qualquer alteração posterior.</aside>
+  <aside class="notes">É um programa Python usado pelo terminal. O agente não vê os erros porque, se visse, poderia corrigir o teste e esconder a falta de contexto. Travar a configuração com hashes serve para perceber qualquer mudança depois.</aside>
 </section>
 
 <!-- ============ CRITÉRIOS ============ -->
@@ -817,14 +845,14 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <h2 class="reveal">Como a qualidade dos testes foi medida</h2>
     <div class="ops reveal" style="grid-template-columns:repeat(4,1fr)">
       <div class="op"><div class="verb">Execução</div><p>Ao menos um teste começou a rodar</p></div>
-      <div class="op"><div class="verb">Aprovação</div><p>Passa no código original, exercita a função e é aceita na revisão humana</p></div>
-      <div class="op"><div class="verb">Cobertura</div><p>Linhas e ramificações da função exercitadas</p></div>
-      <div class="op"><div class="verb">Detecção</div><p>Defeitos controlados que a suíte revela</p></div>
+      <div class="op"><div class="verb">Aprovação</div><p>Passa no código original, usa a função de verdade e é aceita na revisão humana</p></div>
+      <div class="op"><div class="verb">Cobertura</div><p>Quantas linhas e caminhos da função os testes percorrem</p></div>
+      <div class="op"><div class="verb">Detecção</div><p>Quantos defeitos colocados de propósito os testes encontram</p></div>
     </div>
-    <div class="insight reveal"><p><strong>Defeito controlado:</strong> alteração proposital que quebra a regra da função. Cada um tem uma <strong>testemunha</strong>, um teste de referência que passa no original e falha na versão alterada. Foram 20 defeitos, de 1 a 3 por função.</p></div>
+    <div class="insight reveal"><p><strong>Defeito controlado:</strong> uma mudança feita de propósito que quebra a função. Para cada um existe um teste de referência que prova que dá para encontrá-lo. Foram 20 defeitos, de 1 a 3 por função.</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">A aprovação é por suíte: um caso que falha reprova a entrega inteira. Na revisão humana: há asserções de comportamento? a função foi usada de verdade, sem mock dela mesma? o código de produção ficou intacto? Dublês de dependências foram aceitos e marcados.</aside>
+  <aside class="notes">A aprovação vale para o arquivo inteiro: se um teste falha, a entrega toda é reprovada. Na revisão humana eu conferi: o teste verifica alguma coisa de verdade? Usa a função real? Não mexeu no código do projeto? Simulações de outras partes (dublês) foram aceitas e marcadas.</aside>
 </section>
 
 <!-- ============ DESENHO ============ -->
@@ -834,13 +862,13 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <h2 class="reveal">108 tentativas de geração</h2>
     <p class="formula reveal">4 projetos × 3 funções × 1 agente × 3 estratégias × 3 repetições = <span>108</span><small>9 por função, 27 por projeto e 36 por estratégia</small></p>
     <div class="cols reveal" style="--n:3; margin-top:var(--content-gap)">
-      <div class="card accent"><span class="tag">Controles</span><p class="small">Codex com modelo e configuração fixados; sessões novas; protocolo congelado antes da coleta</p></div>
-      <div class="card accent"><span class="tag">Ordem sorteada</span><p class="small">Blocos de função e repetição, e as estratégias dentro de cada bloco, com semente registrada</p></div>
-      <div class="card accent"><span class="tag">Uma entrega</span><p class="small">No máximo uma submissão por tentativa, sem retorno de erros para reparo</p></div>
+      <div class="card accent"><span class="tag">Controles</span><p class="small">Mesmo modelo e configuração do Codex; sessão nova a cada tentativa; regras travadas antes de começar</p></div>
+      <div class="card accent"><span class="tag">Ordem sorteada</span><p class="small">A ordem das tentativas foi sorteada, e o sorteio pode ser repetido</p></div>
+      <div class="card accent"><span class="tag">Uma entrega</span><p class="small">Uma entrega por tentativa, sem chance de corrigir os erros</p></div>
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Uma tentativa pode ter vários casos de teste: 108 não é o número de testes. Piloto com alvos fora da amostra definiu os limites (o maior uso no piloto foi 14,7 mil caracteres; o limite ficou em 30 mil). Execução sequencial, cerca de 1h40 no total, sem contar a revisão humana. Análise descritiva, sem testes estatísticos.</aside>
+  <aside class="notes">Usar as mesmas funções e um só agente deixa a comparação justa: a diferença vem do contexto. Uma tentativa pode ter vários testes, então 108 não é o número de testes. Os limites saíram do piloto: o maior uso foi 14,7 mil caracteres, e o limite ficou em 30 mil. Tudo rodou um depois do outro, em cerca de 1h40, sem contar a revisão. A análise é descritiva, sem testes estatísticos.</aside>
 </section>
 
 <!-- ============ PROJETOS ============ -->
@@ -851,16 +879,16 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <table class="cmp reveal">
       <thead><tr><th>Projeto</th><th>Tipo</th><th>O que as funções fazem</th></tr></thead>
       <tbody>
-        <tr><td><strong>Fava</strong> 1.30.16</td><td>Aplicação <em>web</em></td><td>Orçamento, agrupamento e inserção de registros contábeis (Beancount)</td></tr>
-        <tr><td><strong>bump-my-version</strong> 1.8.1</td><td>Linha de comando</td><td>Interpretar, escrever e extrair versões de <em>software</em></td></tr>
-        <tr><td><strong>python-dotenv</strong> 1.2.4</td><td>Biblioteca</td><td>Ler valores de configuração e resolver variáveis</td></tr>
+        <tr><td><strong>Fava</strong> 1.30.16</td><td>Aplicação <em>web</em></td><td>Orçamentos e lançamentos contábeis (Beancount)</td></tr>
+        <tr><td><strong>bump-my-version</strong> 1.8.1</td><td>Linha de comando</td><td>Ler e escrever números de versão</td></tr>
+        <tr><td><strong>python-dotenv</strong> 1.2.4</td><td>Biblioteca</td><td>Ler configurações e variáveis</td></tr>
         <tr><td><strong>python-stdnum</strong> 2.2</td><td>Biblioteca</td><td>Validar CPF, ISBN e NIF espanhol</td></tr>
       </tbody>
     </table>
-    <p class="source reveal">Critérios: projeto público, licença compatível, versão fixada e instalação reproduzível; funções executáveis sem serviços externos e com comportamento verificável.</p>
+    <p class="source reveal">Critérios: projeto público, licença aberta e versão fixa; funções que rodam sem serviços externos e com resultado fácil de conferir.</p>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Seleção intencional, não aleatória. Os alvos das aplicações são funções internas: não foram testadas rotas HTTP nem comandos de terminal. Nenhuma função foi escolhida pelo desempenho do Codex.</aside>
+  <aside class="notes">Os projetos foram escolhidos de propósito, não sorteados. Nas aplicações testei funções internas, não rotas web nem comandos. Nenhuma função foi escolhida por o Codex ir bem ou mal nela.</aside>
 </section>
 
 <!-- ============ SEÇÃO 4 ============ -->
@@ -869,7 +897,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <p class="kicker reveal">Seção 4</p>
     <h2 class="reveal">Tecnologias</h2>
-    <p class="reveal">O que sustenta o ContextLab e a avaliação.</p>
+    <p class="reveal">O que foi usado para construir o ContextLab e avaliar os testes.</p>
   </div>
   <span class="num" aria-hidden="true">04</span>
   <img class="bsi-w" src="assets/bsi-branco.png" alt="">
@@ -877,21 +905,21 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
 
 <!-- ============ TECNOLOGIAS ============ -->
 <section class="slide" aria-label="Tecnologias utilizadas">
-  <div class="topbar"><span class="sec">Tecnologias</span><span>Pilha do instrumento</span></div>
+  <div class="topbar"><span class="sec">Tecnologias</span><span>Ferramentas</span></div>
   <div class="slide-content">
     <h2 class="reveal">Tecnologias utilizadas</h2>
     <div class="tech reveal">
-      <div class="t"><h3>Python</h3><p>Linguagem do ContextLab (CLI) e dos projetos avaliados</p></div>
-      <div class="t"><h3>AST do Python</h3><p>Análise estática para listar funções e recuperar dependências em R</p></div>
-      <div class="t red"><h3>Codex CLI</h3><p>Agente em modo não interativo, com ferramentas restritas de listar, ler e buscar</p></div>
-      <div class="t"><h3>Docker</h3><p>Avaliador isolado, sem rede, com dependências fixadas</p></div>
-      <div class="t"><h3>pytest e coverage</h3><p>Execução dos testes e cobertura de linhas e ramificações da função</p></div>
-      <div class="t"><h3>JSON, CSV e <em>hashes</em> SHA-256</h3><p>Manifesto, registros, relatórios e congelamento do protocolo</p></div>
+      <div class="t"><h3>Python</h3><p>Linguagem do ContextLab e dos projetos testados</p></div>
+      <div class="t"><h3>AST do Python</h3><p>Lê a estrutura do código para achar as funções e as dependências de R</p></div>
+      <div class="t red"><h3>Codex CLI</h3><p>O agente, rodando sozinho, só podendo listar, ler e buscar arquivos</p></div>
+      <div class="t"><h3>Docker</h3><p>Roda os testes isolado, sem internet e sempre com as mesmas versões</p></div>
+      <div class="t"><h3>pytest e coverage</h3><p>Rodam os testes e medem quais linhas e caminhos foram percorridos</p></div>
+      <div class="t"><h3>JSON, CSV e <em>hashes</em> SHA-256</h3><p>Guardam a configuração, os registros e os relatórios, e travam as regras</p></div>
     </div>
     <p class="source reveal">Código, documentação e resultados no GitHub (licença MIT); site com tutorial e página do experimento: <strong>contextlab.lspr.dev</strong></p>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">O modelo é acessado pelo serviço da OpenAI; o ContextLab e o cliente rodam na máquina do pesquisador. Contêineres temporários, com limite de recursos. O comando serve abre uma página com as tentativas, o contexto entregue e as consultas. Mencionar o tutorial: qualquer pessoa pode aplicar a um projeto Python próprio.</aside>
+  <aside class="notes">O modelo roda no serviço da OpenAI; o ContextLab roda no meu computador. Cada avaliação usa um contêiner novo, com limite de memória e processador. Tem uma página para ver as tentativas, o contexto e as consultas. Falar do tutorial: qualquer pessoa pode usar no próprio projeto Python.</aside>
 </section>
 
 <!-- ============ SEÇÃO 5 ============ -->
@@ -916,10 +944,10 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
       <div class="kpi low"><div class="lab">R · Recuperado</div><div class="bignum">25</div><p><strong>69%</strong> aprovadas</p></div>
       <div class="kpi"><div class="lab">A · Autônomo</div><div class="bignum">30</div><p><strong>83%</strong> aprovadas</p></div>
     </div>
-    <div class="insight reveal"><p>Todas as 108 gerações foram registradas, sem falhas de infraestrutura; 105 entregaram um arquivo de teste. Nenhuma suíte foi reprovada na revisão humana: todas as reprovações vieram dos critérios automáticos.</p></div>
+    <div class="insight reveal"><p>As 108 tentativas rodaram sem erros da ferramenta, e 105 entregaram um arquivo de teste. A revisão humana não reprovou nenhuma: todas as reprovações vieram das verificações automáticas.</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ao menos um teste começou a executar em 33 tentativas de L, 35 de R e 32 de A. Das 23 sem aprovação: 20 suítes reprovadas e 3 sem entrega (todas em A, por limite de contexto). L: erros ao construir entradas. R: erros de preparação e 4 expectativas incorretas. A: 3 limites, 1 erro de sintaxe, 2 asserções.</aside>
+  <aside class="notes">Pelo menos um teste rodou em 33 tentativas de L, 35 de R e 32 de A. Das 23 não aprovadas: 20 foram reprovadas e 3 nem entregaram, todas em A, por estourar o limite. L errou ao montar as entradas. R errou na preparação e em 4 resultados esperados. A: 3 limites, 1 erro de sintaxe e 2 resultados errados.</aside>
 </section>
 
 <!-- ============ QUALIDADE DAS APROVADAS ============ -->
@@ -928,14 +956,14 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <h2 class="reveal">Toda suíte aprovada foi completa</h2>
     <div class="cols reveal" style="--n:3">
-      <div class="card accent"><div class="bignum">100%</div><h3>Cobertura da função</h3><p class="small muted">Todas as linhas e, onde havia, todas as ramificações</p></div>
-      <div class="card accent"><div class="bignum">132</div><h3>Pares suíte × defeito</h3><p class="small muted">Todos detectados, com a falha atribuída à alteração</p></div>
+      <div class="card accent"><div class="bignum">100%</div><h3>Cobertura da função</h3><p class="small muted">Todas as linhas e todos os caminhos da função</p></div>
+      <div class="card accent"><div class="bignum">132</div><h3>Pares suíte × defeito</h3><p class="small muted">Todos os defeitos foram encontrados</p></div>
       <div class="card accent"><div class="bignum">3</div><h3>Suítes com dublês</h3><p class="small muted">Todas em L, em <code>group_entries_by_account</code></p></div>
     </div>
-    <div class="insight reveal"><p>Como cobertura e detecção chegaram ao máximo, o que separou as estratégias foi <strong>a taxa de aprovação</strong>: conseguir preparar entradas válidas e escrever expectativas corretas.</p></div>
+    <div class="insight reveal"><p>Como cobertura e defeitos chegaram ao máximo, o que fez diferença foi <strong>ser aprovada ou não</strong>: montar entradas válidas e esperar o resultado certo.</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Em 115 pares o defeito apareceu só por falha de asserção; em 16 houve asserção e erro em casos diferentes; em 1, só por erro de execução. Os dublês substituíram uma função auxiliar de outro arquivo, ausente do pacote L.</aside>
+  <aside class="notes">Quase sempre o defeito apareceu porque um teste esperava outro resultado: 115 vezes. Em 16, apareceu com falha e erro em testes diferentes; em 1, só por erro. Os dublês substituíram uma função de outro arquivo que não estava no pacote de L.</aside>
 </section>
 
 <!-- ============ ONDE DIFERIRAM ============ -->
@@ -946,8 +974,8 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <table class="cmp tight reveal">
       <thead><tr><th>Função</th><th>Por que é difícil</th><th class="c">L</th><th class="c">R</th><th class="c">A</th></tr></thead>
       <tbody>
-        <tr><td><code>find_insert_position</code><br><span class="muted small">Fava</span></td><td>Entradas são registros do Beancount, definidos em outro lugar</td><td class="c zero">0</td><td class="c">1</td><td class="c win">3</td></tr>
-        <tr><td><code>VersionConfig.parse</code><br><span class="muted small">bump-my-version</span></td><td>A regra que barra a entrada está no construtor de outra classe</td><td class="c zero">0</td><td class="c zero">0</td><td class="c win">1</td></tr>
+        <tr><td><code>find_insert_position</code><br><span class="muted small">Fava</span></td><td>As entradas são objetos do Beancount, criados em outro lugar</td><td class="c zero">0</td><td class="c">1</td><td class="c win">3</td></tr>
+        <tr><td><code>VersionConfig.parse</code><br><span class="muted small">bump-my-version</span></td><td>A regra que recusa a entrada está em outra classe</td><td class="c zero">0</td><td class="c zero">0</td><td class="c win">1</td></tr>
         <tr><td><code>group_entries_by_account</code><br><span class="muted small">Fava</span></td><td>Função auxiliar em outro arquivo</td><td class="c win">3</td><td class="c zero">0</td><td class="c win">3</td></tr>
         <tr class="total"><td colspan="2">Demais 9 funções</td><td class="c">27/27</td><td class="c">24/27</td><td class="c">23/27</td></tr>
       </tbody>
@@ -955,7 +983,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <p class="source reveal">Suítes aprovadas em 3 repetições por função e estratégia.</p>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">find_insert_position: L e R tentaram instanciar classes abstratas; a única aprovação de R usou o analisador do Beancount; A leu o arquivo das classes e usou os tipos certos. VersionConfig.parse: L e R criaram a configuração sem partes de versão. group_entries: L usou dublês e passou; R manteve a função real, mas com objetos simulados que ela não aceita.</aside>
+  <aside class="notes">find_insert_position: L e R tentaram criar objetos de um tipo que não pode ser criado direto; a única aprovação de R usou o leitor do Beancount; A leu o arquivo certo e usou os tipos certos. VersionConfig.parse: L e R montaram a configuração faltando partes da versão. group_entries: L usou dublês e passou; R usou a função real, mas com objetos falsos que ela não aceita.</aside>
 </section>
 
 <!-- ============ ESFORÇO ============ -->
@@ -971,7 +999,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
           <div class="bar"><b>R</b><div class="track"><div class="fill" style="--w:31%"></div></div><span class="val">23,7 mil</span></div>
           <div class="bar"><b>A</b><div class="track"><div class="fill r" style="--w:100%"></div></div><span class="val">77,0 mil</span></div>
         </div>
-        <p class="source">A ≈ <strong>3,2×</strong> L ou R</p>
+        <p class="source">A ≈ <strong>3,2×</strong> L ou R · consultas por tentativa: <strong>1,9</strong> em L, <strong>1,8</strong> em R e <strong>7,8</strong> em A</p>
       </div>
       <div>
         <p class="bar-title">Custo estimado por tentativa (US$)</p>
@@ -980,13 +1008,13 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
           <div class="bar"><b>R</b><div class="track"><div class="fill" style="--w:67%"></div></div><span class="val">0,037</span></div>
           <div class="bar"><b>A</b><div class="track"><div class="fill r" style="--w:100%"></div></div><span class="val">0,055</span></div>
         </div>
-        <p class="source">A ≈ <strong>1,5×</strong> L ou R, com 83% da entrada em <em>cache</em></p>
+        <p class="source">A ≈ <strong>1,5×</strong> L ou R, com 83% da entrada em <em>cache</em> · sem o desconto: L 0,069 e A 0,176 (≈ <strong>2,5×</strong>)</p>
       </div>
     </div>
-    <div class="insight reveal"><p>Consultas por tentativa: <strong>1,9</strong> em L, <strong>1,8</strong> em R e <strong>7,8</strong> em A. Tempo médio de geração parecido: de <strong>50 a 57 s</strong>.</p></div>
+    <div class="insight reveal"><p>Em dólar, a diferença é pequena; em <em>tokens</em>, não. O <em>cache</em> transformou 3,2× mais <em>tokens</em> em só 1,5× mais custo, e esse desconto é <strong>decisão de preço da OpenAI</strong>, que pode mudar. A quantidade de <em>tokens</em> não muda.</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Tokens de A medidos nas 33 sessões com consumo registrado; as 3 que estouraram o limite terminaram antes de informar o consumo. Cache: parte da entrada já processada é cobrada a um vigésimo do preço. Tokens de saída quase iguais nas três (cerca de 2,1 mil). Soma dos custos das 105 sessões com consumo conhecido: cerca de US$ 4,47.</aside>
+  <aside class="notes">Os tokens de A contam só 33 sessões, porque as 3 que estouraram o limite pararam antes de informar o consumo. Os tokens de saída foram quase iguais nas três, cerca de 2,1 mil. Tempo de geração parecido, de 50 a 57 segundos. Como funciona o cache: a cada consulta o agente manda a conversa inteira de novo; a parte repetida sai 20 vezes mais barata (0,10 em vez de 2,00 por milhão). Por isso A, que faz mais consultas, tem muitos tokens repetidos e baratos. Total das 105 sessões: cerca de US$ 4,47; sem o desconto, cerca de US$ 10,76. Se perguntarem se a diferença não é só de 2 centavos: o valor é pequeno porque as funções e os projetos são pequenos. O que importa é a proporção, e ela depende do desconto. Que a diferença cresça em projetos maiores é uma hipótese, não um resultado.</aside>
 </section>
 
 <!-- ============ QUALIDADE x ESFORÇO ============ -->
@@ -994,7 +1022,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="topbar"><span class="sec">Resultados</span><span>QP3 · Qualidade × esforço</span></div>
   <div class="slide-content">
     <h2 class="reveal">Esforço por suíte aprovada</h2>
-    <p class="lead reveal">Total consumido, incluindo tentativas reprovadas, dividido pelo número de suítes aprovadas.</p>
+    <p class="lead reveal">Tudo o que foi gasto, contando as tentativas reprovadas, dividido pelas suítes aprovadas.</p>
     <div class="cols reveal" style="--n:3; margin-top:var(--content-gap)">
       <div class="card accent">
         <span class="tag">L foi a mais eficiente</span>
@@ -1011,14 +1039,14 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Na média das doze funções: L 28,6 mil tokens e US$ 0,044 por suíte aprovada; R 34,1 mil e US$ 0,054; A pelo menos 84,7 mil e US$ 0,060. O cache explica por que A ganha em custo em find_insert_position mesmo gastando mais tokens. Não há estratégia superior em todas as funções.</aside>
+  <aside class="notes">Na média das doze funções, por suíte aprovada: L 28,6 mil tokens e US$ 0,044; R 34,1 mil e US$ 0,054; A pelo menos 84,7 mil e US$ 0,060. O cache explica por que A sai mais barata em find_insert_position mesmo gastando mais tokens. Nenhuma estratégia ganhou em todas as funções.</aside>
 </section>
 
 <!-- ============ INTERPRETAÇÃO ============ -->
 <section class="slide alt" aria-label="Interpretação dos resultados">
   <div class="topbar"><span class="sec">Resultados</span><span>Discussão</span></div>
   <div class="slide-content">
-    <h2 class="reveal">Mais contexto não resultou, por si só, em mais aprovações</h2>
+    <h2 class="reveal">Mais contexto não significou mais aprovações</h2>
     <div class="strat reveal">
       <div class="s">
         <div class="letter">L</div>
@@ -1026,17 +1054,17 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
       </div>
       <div class="s">
         <div class="letter">R</div>
-        <p>Ler as dependências levou a casos de borda mais detalhados e a <strong>expectativas incorretas</strong>. Em <code>isbn.validate</code>, 53 de 55 casos passaram, e a suíte foi reprovada.</p>
+        <p>Com mais código, escreveu testes mais detalhados e <strong>errou o resultado esperado</strong>. Em <code>isbn.validate</code>, 53 de 55 testes passaram, e a suíte foi reprovada.</p>
       </div>
       <div class="s">
         <div class="letter">A</div>
         <p>Ajudou quando encontrou o que faltava para montar as entradas. Custou mais, e 3 sessões atingiram o limite de contexto.</p>
       </div>
     </div>
-    <div class="insight reveal"><p>O efeito do contexto depende do <strong>conteúdo consultado</strong> e de <strong>como o agente o utiliza</strong>. O resultado é compatível com Ferrer e Chicano (2026): em projetos públicos, recuperar dependências trouxe benefício restrito.</p></div>
+    <div class="insight reveal"><p>O que importa é <strong>o que</strong> o agente lê e <strong>como usa</strong>, não a quantidade. Isso combina com Ferrer e Chicano (2026): em projetos públicos, incluir dependências ajudou pouco.</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Variabilidade apareceu em R e A, as estratégias que acrescentam material: quatro funções com repetições divergentes em cada uma. Em isbn.validate, A repetiu o mesmo erro de R ao ler os auxiliares, e L, que não os via, aprovou as três.</aside>
+  <aside class="notes">R e A, que trazem mais código, tiveram resultados diferentes entre as repetições em quatro funções cada. Em isbn.validate, A cometeu o mesmo erro de R ao ler as funções auxiliares, e L, que não via essas funções, aprovou as três.</aside>
 </section>
 
 <!-- ============ SEÇÃO 6 ============ -->
@@ -1045,7 +1073,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <p class="kicker reveal">Seção 6</p>
     <h2 class="reveal">Recomendações e conclusão</h2>
-    <p class="reveal">O que fazer a partir dos resultados.</p>
+    <p class="reveal">O que fazer com os resultados, até onde eles valem e a resposta final.</p>
   </div>
   <span class="num" aria-hidden="true">06</span>
   <img class="bsi-w" src="assets/bsi-branco.png" alt="">
@@ -1059,12 +1087,12 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <div class="cols prio reveal" style="--n:2; row-gap: calc(var(--content-gap)*1.6); margin-top: calc(var(--u)*1.5)">
       <div class="card"><h3>Começar pelo contexto local</h3><p class="small muted">Foi suficiente na maior parte da amostra e teve o menor esforço por suíte aprovada.</p></div>
       <div class="card"><h3>Liberar a exploração quando as entradas vêm de outros arquivos</h3><p class="small muted">Objetos e regras definidos fora do arquivo da função foram onde A fez diferença.</p></div>
-      <div class="card"><h3>Recuperar como construir os parâmetros</h3><p class="small muted">Só as funções chamadas não bastaram; construtores e funções de criação de objetos fizeram falta.</p></div>
-      <div class="card"><h3>Avaliar além do “passou”</h3><p class="small muted">Revisão humana, cobertura da função e defeitos controlados, considerando o <em>cache</em> ao estimar o custo.</p></div>
+      <div class="card"><h3>Incluir como criar os parâmetros</h3><p class="small muted">Só o código chamado pela função não bastou; faltou o código que cria os objetos de entrada.</p></div>
+      <div class="card"><h3>Avaliar além do “passou”</h3><p class="small muted">Revisar os testes, medir cobertura e defeitos, e levar o <em>cache</em> em conta no custo.</p></div>
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ligar cada recomendação a um resultado: 1) L com 83% e menor esforço; 2) find_insert_position e VersionConfig.parse; 3) falhas de L e R ao construir entradas; 4) testes que passam podem não verificar nada útil, e o custo real depende do cache. Valem para a amostra e a configuração avaliadas.</aside>
+  <aside class="notes">Ligar cada recomendação a um resultado: 1) L com 83% e o menor gasto; 2) find_insert_position e VersionConfig.parse; 3) L e R erraram ao montar as entradas; 4) um teste que passa pode não verificar nada útil, e o custo real depende do cache. Vale para estes projetos e esta configuração.</aside>
 </section>
 
 <!-- ============ ALCANCE E TRABALHOS FUTUROS ============ -->
@@ -1078,24 +1106,24 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
         <ul class="bullets small">
           <li>Doze funções pequenas de projetos públicos</li>
           <li>Uma configuração do Codex</li>
-          <li>Dependências diretas e uma submissão por tentativa</li>
-          <li>Cobertura e detecção no máximo em todas as aprovadas</li>
+          <li>Só dependências diretas e uma entrega por tentativa</li>
+          <li>Cobertura e defeitos no máximo em todas as aprovadas</li>
         </ul>
       </div>
       <div class="card accent">
         <span class="tag">Trabalhos futuros</span>
         <ul class="bullets small">
           <li>Repetir com outros agentes, como o Claude Code</li>
-          <li>Estender R aos construtores dos parâmetros</li>
+          <li>Incluir em R o código que cria os parâmetros</li>
           <li>Funções maiores e defeitos mais sutis</li>
-          <li>Projetos privados ou posteriores ao treinamento do modelo</li>
-          <li>Testes HTTP e de persistência</li>
+          <li>Projetos privados ou que o modelo ainda não conhece</li>
+          <li>Testes de rotas <em>web</em> e de banco de dados</li>
         </ul>
       </div>
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Projetos públicos podem ser conhecidos pelo modelo. Como todas as aprovadas atingiram cobertura e detecção completas, essas medidas não diferenciaram as estratégias; funções maiores e defeitos mais sutis permitiriam isso. Outros agentes exigem registrar versões, modelos e configurações.</aside>
+  <aside class="notes">O modelo pode já conhecer projetos públicos. Como todas as aprovadas chegaram ao máximo em cobertura e defeitos, essas medidas não separaram as estratégias; funções maiores e defeitos mais difíceis poderiam separar. Para outros agentes, é preciso registrar versões, modelos e configurações.</aside>
 </section>
 
 <!-- ============ CONCLUSÃO ============ -->
@@ -1106,11 +1134,11 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <div class="cols reveal" style="--n:3">
       <div class="card accent">
         <span class="tag">O instrumento</span>
-        <p class="small">O ContextLab executou as 108 tentativas sem falhas de infraestrutura e produziu comparações <strong>auditáveis</strong> de qualidade e esforço.</p>
+        <p class="small">O ContextLab rodou as 108 tentativas sem erros e deixou <strong>tudo registrado</strong> para conferir qualidade e custo.</p>
       </div>
       <div class="card accent">
         <span class="tag">A resposta</span>
-        <p class="small">O contexto preparado local teve a mesma aprovação de A (83%) com cerca de um terço dos <em>tokens</em>. A recuperação de dependências diretas não melhorou a aprovação.</p>
+        <p class="small">O contexto local teve a mesma aprovação de A (83%) com cerca de um terço dos <em>tokens</em>. Incluir as dependências (R) não aumentou as aprovações.</p>
       </div>
       <div class="card">
         <span class="tag">Disponível</span>
@@ -1123,7 +1151,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Retomar a pergunta do slide da questão de pesquisa e respondê-la em uma frase. Lembrar que a utilidade do instrumento não dependia de uma estratégia vencer: dependia de produzir comparações verificáveis.</aside>
+  <aside class="notes">Voltar à pergunta de pesquisa e responder em uma frase. Fechar o círculo com a motivação do começo: se os tokens ficarem caros, dá para começar pelo contexto local e chegar à mesma aprovação gastando cerca de um terço dos tokens. Lembrar que a ferramenta não precisava que uma estratégia ganhasse: ela precisava produzir comparações que dá para conferir.</aside>
 </section>
 
 <!-- ============ REFERÊNCIAS ============ -->
