@@ -668,39 +668,14 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <p class="kicker reveal">Seção 2</p>
     <h2 class="reveal">Relevância e objetivos</h2>
-    <p class="reveal">Por que essa escolha importa e o que o trabalho se propôs a fazer.</p>
+    <p class="reveal">O que já foi feito e o que faltava.</p>
   </div>
   <span class="num" aria-hidden="true">02</span>
   <img class="bsi-w" src="assets/bsi-branco.png" alt="">
 </section>
 
-<!-- ============ JUSTIFICATIVA ============ -->
-<section class="slide" aria-label="Justificativa">
-  <div class="topbar"><span class="sec">Relevância</span><span>Justificativa</span></div>
-  <div class="slide-content">
-    <h2 class="reveal">Escolher mal o <span class="hl">contexto</span> tem um preço</h2>
-    <div class="cols reveal" style="--n:3">
-      <div class="card accent">
-        <span class="tag">Teste ruim</span>
-        <p class="small">Com pouco contexto, o agente <strong>chuta o resultado esperado</strong>: o problema do oráculo (Barr <em>et al.</em>, 2015). O teste pode até passar sem proteger nada.</p>
-      </div>
-      <div class="card red">
-        <span class="tag red">Gasto à toa</span>
-        <p class="small">Com contexto demais, o agente lê o que não ajuda, e <strong>cada leitura vira <em>token</em> pago</strong>. Em muitos testes e muitas execuções, isso soma.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Decisão no escuro</span>
-        <p class="small">Quem usa agentes escolhe entre <strong>entregar os arquivos</strong> ou <strong>deixar o agente procurar</strong> sem saber qual funciona melhor.</p>
-      </div>
-    </div>
-    <div class="insight reveal"><p>Saber qual forma funciona ajuda a gerar <strong>testes bons gastando menos</strong>.</p></div>
-  </div>
-  <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ponte: "Se essa pergunta fica sem resposta, quem usa agentes paga de duas formas." Primeiro card: sem ver o código certo, o agente não sabe o que a função deve devolver e inventa; o teste passa, mas não protege. Segundo card: o outro lado, ler demais custa tokens sem melhorar o teste. Terceiro: hoje essa escolha é feita sem dados. Fechar com o destaque e emendar: por isso o objetivo do trabalho foi comparar as duas formas medindo qualidade e custo juntos.</aside>
-</section>
-
 <!-- ============ TRABALHOS RELACIONADOS ============ -->
-<section class="slide alt" aria-label="Trabalhos relacionados">
+<section class="slide" aria-label="Trabalhos relacionados">
   <div class="topbar"><span class="sec">Relevância</span><span>Trabalhos relacionados</span></div>
   <div class="slide-content">
     <h2 class="reveal">Outros estudaram o contexto, mas não com o agente escolhendo</h2>
@@ -726,11 +701,11 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ponte: "Outros trabalhos já olharam para o contexto. O que eles não fizeram?" Os outros trabalhos não são piores, só olharam outra coisa. Ferrer e Chicano compararam jeitos diferentes de montar o contexto pronto. Este trabalho acrescenta o caso em que o próprio agente decide o que ler.</aside>
+  <aside class="notes">Ponte: "Essa pergunta ainda não tinha resposta. Outros trabalhos olharam para o contexto, mas nenhum deixou o agente escolher." Os outros trabalhos não são piores, só olharam outra coisa. Ferrer e Chicano compararam jeitos diferentes de montar o contexto pronto. Este trabalho acrescenta o caso em que o próprio agente decide o que ler.</aside>
 </section>
 
 <!-- ============ OBJETIVOS ============ -->
-<section class="slide" aria-label="Objetivos">
+<section class="slide alt" aria-label="Objetivos">
   <div class="topbar"><span class="sec">Objetivos</span><span>Geral e específicos</span></div>
   <div class="slide-content">
     <h2 class="reveal">Objetivo: comparar as duas formas, nas mesmas funções</h2>
@@ -868,10 +843,10 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
       <div class="op"><div class="verb">Cobertura</div><p>Quantas linhas e caminhos da função os testes percorrem</p></div>
       <div class="op"><div class="verb">Detecção</div><p>Quantos defeitos colocados de propósito os testes encontram</p></div>
     </div>
-    <div class="insight reveal"><p>Cobertura sozinha não basta: um teste pode percorrer todo o código e não achar defeitos (Inozemtseva; Holmes, 2014). Por isso, <strong>defeitos controlados</strong>: mudanças feitas de propósito que quebram a função, cada uma com um teste de referência que prova que dá para encontrá-la. Foram 20, de 1 a 3 por função.</p></div>
+    <div class="insight reveal"><p>Um teste só serve se souber o resultado certo: o problema do oráculo (Barr <em>et al.</em>, 2015). E cobertura sozinha não basta: um teste pode percorrer todo o código e não achar defeitos (Inozemtseva; Holmes, 2014). Por isso, <strong>defeitos controlados</strong>: mudanças feitas de propósito que quebram a função, cada uma com um teste de referência que prova que dá para encontrá-la. Foram 20, de 1 a 3 por função.</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ponte: "Para cada uma das 108 tentativas, como julgar o teste? Aqui volta o problema do oráculo." A aprovação vale para o arquivo inteiro: se um teste falha, a entrega toda é reprovada. Na revisão humana eu conferi: o teste verifica alguma coisa de verdade? Usa a função real? Não mexeu no código do projeto? Simulações de outras partes (dublês) foram aceitas e marcadas. Por que contar defeitos: cobertura mostra por onde o teste passou, não se ele verifica algo; por isso cada defeito controlado tem que ser encontrado.</aside>
+  <aside class="notes">Ponte: "Para cada uma das 108 tentativas, como julgar o teste?" Oráculo: o agente precisa saber o que a função deve devolver; sem o contexto certo, ele chuta, e o teste pode passar sem proteger nada. A aprovação vale para o arquivo inteiro: se um teste falha, a entrega toda é reprovada. Na revisão humana eu conferi: o teste verifica alguma coisa de verdade? Usa a função real? Não mexeu no código do projeto? Simulações de outras partes (dublês) foram aceitas e marcadas. Por que contar defeitos: cobertura mostra por onde o teste passou, não se ele verifica algo; por isso cada defeito controlado tem que ser encontrado.</aside>
 </section>
 
 <!-- ============ CONTEXTLAB ============ -->
@@ -959,7 +934,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <div class="cols reveal" style="--n:3">
       <div class="card accent"><div class="bignum">100%</div><h3>Cobertura da função</h3><p class="small muted">Todas as linhas e todos os caminhos da função</p></div>
       <div class="card accent"><div class="bignum">132</div><h3>Pares suíte × defeito</h3><p class="small muted">Todos os defeitos foram encontrados</p></div>
-      <div class="card accent"><div class="bignum">3</div><h3>Suítes com dublês</h3><p class="small muted">Todas em L, em <code>group_entries_by_account</code></p></div>
+      <div class="card accent"><div class="bignum">3</div><h3>Suítes com dublês</h3><p class="small muted">Todas em L, na mesma função</p></div>
     </div>
     <div class="insight reveal"><p>Como cobertura e defeitos chegaram ao máximo, o que fez diferença foi <strong>ser aprovada ou não</strong>: montar entradas válidas e esperar o resultado certo.</p></div>
   </div>
@@ -971,20 +946,29 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
 <section class="slide" aria-label="Funções que concentraram as diferenças">
   <div class="topbar"><span class="sec">Resultados</span><span>QP1 · Por função</span></div>
   <div class="slide-content">
-    <h2 class="reveal">As diferenças se concentraram em três funções</h2>
-    <table class="cmp tight reveal">
-      <thead><tr><th>Função</th><th>Por que é difícil</th><th class="c">L</th><th class="c">R</th><th class="c">A</th></tr></thead>
-      <tbody>
-        <tr><td><code>find_insert_position</code><br><span class="muted small">Fava</span></td><td>As entradas são objetos do Beancount, criados em outro lugar</td><td class="c zero">0</td><td class="c">1</td><td class="c win">3</td></tr>
-        <tr><td><code>VersionConfig.parse</code><br><span class="muted small">bump-my-version</span></td><td>A regra que recusa a entrada está em outra classe</td><td class="c zero">0</td><td class="c zero">0</td><td class="c win">1</td></tr>
-        <tr><td><code>group_entries_by_account</code><br><span class="muted small">Fava</span></td><td>Função auxiliar em outro arquivo</td><td class="c win">3</td><td class="c zero">0</td><td class="c win">3</td></tr>
-        <tr class="total"><td colspan="2">Demais 9 funções</td><td class="c">27/27</td><td class="c">24/27</td><td class="c">23/27</td></tr>
-      </tbody>
-    </table>
-    <p class="source reveal">Suítes aprovadas em 3 repetições por função e estratégia.</p>
+    <h2 class="reveal">A exploração ajudou quando faltava código para montar as entradas</h2>
+    <p class="lead reveal">Em 9 das 12 funções, as três formas foram parecidas. A diferença veio de 3 funções em que algo importante estava em outro arquivo.</p>
+    <div class="cols reveal" style="--n:3; margin-top:var(--content-gap)">
+      <div class="card accent">
+        <span class="tag">A entrada vinha de outro arquivo</span>
+        <p class="small">L e R tentaram criar o objeto de entrada do jeito errado. A foi procurar como criá-lo.</p>
+        <p class="small muted" style="margin-top:.6em">Aprovadas: L 0 · R 1 · <strong>A 3</strong></p>
+      </div>
+      <div class="card accent">
+        <span class="tag">A regra estava em outra parte</span>
+        <p class="small">A regra que recusa a entrada ficava em outra classe. Só A a encontrou.</p>
+        <p class="small muted" style="margin-top:.6em">Aprovadas: L 0 · R 0 · <strong>A 1</strong></p>
+      </div>
+      <div class="card red">
+        <span class="tag red">Mais código atrapalhou</span>
+        <p class="small">R viu a função auxiliar e montou objetos falsos que ela não aceita. L e A passaram.</p>
+        <p class="small muted" style="margin-top:.6em">Aprovadas: <strong>L 3</strong> · R 0 · <strong>A 3</strong></p>
+      </div>
+    </div>
+    <p class="source reveal">Aprovadas em 3 tentativas por forma. Nas outras 9 funções: L 27/27, R 24/27, A 23/27.</p>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ponte: "Se as aprovadas eram todas completas, de onde veio a diferença?" find_insert_position: L e R tentaram criar objetos de um tipo que não pode ser criado direto; a única aprovação de R usou o leitor do Beancount; A leu o arquivo certo e usou os tipos certos. VersionConfig.parse: L e R montaram a configuração faltando partes da versão. group_entries: L usou dublês e passou; R usou a função real, mas com objetos falsos que ela não aceita.</aside>
+  <aside class="notes">Ponte: "Se as aprovadas eram todas completas, de onde veio a diferença?" Não precisa dizer o nome das funções; contar a situação. Primeiro card: a entrada era um objeto de outra biblioteca que não pode ser criado direto; A leu o arquivo certo e usou o jeito certo de criar. Segundo: L e R montaram a configuração faltando partes; só A achou a regra, e acertou uma vez. Terceiro: L não via a função auxiliar, simulou ela (dublê) e passou; R via, mas montou objetos falsos que ela recusa. Se perguntarem os nomes: find_insert_position e group_entries_by_account (Fava) e VersionConfig.parse (bump-my-version).</aside>
 </section>
 
 <!-- ============ ESFORÇO ============ -->
@@ -1031,7 +1015,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
       </div>
       <div class="card accent">
         <span class="tag">A compensou quando faltava material</span>
-        <p class="small">Menor custo por suíte em <code>find_insert_position</code> e única aprovada em <code>VersionConfig.parse</code></p>
+        <p class="small">Nas funções em que faltava código para montar as entradas: a mais barata em uma e a única aprovada em outra</p>
       </div>
       <div class="card red">
         <span class="tag red">R não superou L</span>
@@ -1055,7 +1039,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
       </div>
       <div class="s">
         <div class="letter">R</div>
-        <p>Com mais código, escreveu testes mais detalhados e <strong>errou o resultado esperado</strong>. Em <code>isbn.validate</code>, 53 de 55 testes passaram, e a suíte foi reprovada.</p>
+        <p>Com mais código, escreveu testes mais detalhados e <strong>errou o resultado esperado</strong>. Em uma das funções, 53 de 55 testes passaram, e a suíte foi reprovada.</p>
       </div>
       <div class="s">
         <div class="letter">A</div>

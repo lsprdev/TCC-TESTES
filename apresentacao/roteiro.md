@@ -40,31 +40,34 @@ Mudança: só acrescentar as pontes nas notas.
 
 ## 2. Relevância e objetivos
 
-**Capa (8):** trocar o subtítulo por *"Por que essa escolha importa e o que o trabalho se propôs a fazer."*
+**Capa (8):** subtítulo *"O que já foi feito e o que faltava."*
 
-| # | Hoje | Proposta | Ponte |
-|---|---|---|---|
-| 9 | "Por que esse problema importa". Os dois primeiros cards falam de como medir, sem ligar ao contexto | **"Por que a escolha do contexto importa"**: (1) *Saber o resultado certo*: o agente precisa saber o que a função deve devolver (oráculo); sem o contexto certo, ele chuta. (2) *Passar não basta*: cobrir todo o código não garante achar defeitos. (3) *Uma escolha sem dados*: fica igual. | "Essa pergunta importa porque o contexto afeta a qualidade do teste, e não só o custo." |
-| 10 | "O que já foi feito e o que faltava" | **"Outros estudaram o contexto, mas não com o agente escolhendo"**. O conteúdo fica igual. | "Outros trabalhos já olharam para o contexto. O que eles não fizeram?" |
-| 11 | Objetivos (sem título) | Ganha o título **"Objetivo: comparar as duas formas, nas mesmas funções"**. O conteúdo fica igual. | "Para preencher essa lacuna, o objetivo foi..." |
+O antigo slide de justificativa ("Escolher mal o contexto tem um preço") foi removido: o custo já aparece no slide 4,
+a "decisão sem dados" já é a própria questão de pesquisa, e o oráculo foi para o slide de qualidade (16).
+A relevância passa a ser a lacuna na literatura.
+
+| # | Slide | Ponte |
+|---|---|---|
+| 9 | **"Outros estudaram o contexto, mas não com o agente escolhendo"** | "Essa pergunta ainda não tinha resposta. Outros trabalhos olharam para o contexto, mas nenhum deixou o agente escolher." |
+| 10 | **"Objetivo: comparar as duas formas, nas mesmas funções"** | "Para preencher essa lacuna, o objetivo foi..." |
 
 ---
 
 ## 3. Solução proposta: reordenar para seguir a lógica "o quê → onde → quanto → como julgar → como roda"
 
-**Capa (12):** subtítulo *"Como comparar as três formas de um jeito justo?"*
+**Capa (11):** subtítulo *"Como comparar as três formas de um jeito justo?"*
 
 Ordem atual: Metodologia → Estratégias → ContextLab → Qualidade → Desenho → Amostra.
 O problema é que o ContextLab aparece antes de se saber o que ele mede e em quê, e a amostra só aparece no fim.
 
 | # novo | Slide | Mudança | Ponte |
 |---|---|---|---|
-| 13 | Metodologia | Título **"Para responder: uma ferramenta e um experimento"** | "Para responder, eu precisava de duas coisas." |
-| 14 | Estratégias L, R e A | Título **"O quê: três formas de dar contexto"** | "Primeiro, o que comparar: três formas de dar contexto." |
-| 15 | **Amostra** (antes no 18) | Título **"Em quê: quatro projetos Python públicos, doze funções"** | "Essas três formas foram testadas nestas funções." |
-| 16 | **Desenho** (antes no 17) | Título **"Quanto: 108 tentativas, nas mesmas condições"** | "Cada função recebeu as três estratégias, três vezes." |
-| 17 | **Qualidade** (antes no 16) | Título **"Como saber se o teste é bom"** (retoma o oráculo do slide 9) | "Para cada uma das 108 tentativas, como julgar o teste?" |
-| 18 | **ContextLab** (antes no 15) | Igual. Agora fecha a seção mostrando tudo junto | "E quem faz tudo isso, do início ao fim, é o ContextLab." |
+| 12 | Metodologia | Título **"Para responder: uma ferramenta e um experimento"** | "Para responder, eu precisava de duas coisas." |
+| 13 | Estratégias L, R e A | Título **"O quê: três formas de dar contexto"** | "Primeiro, o que comparar: três formas de dar contexto." |
+| 14 | **Amostra** (antes no 17) | Título **"Em quê: quatro projetos Python públicos, doze funções"** | "Essas três formas foram testadas nestas funções." |
+| 15 | **Desenho** (antes no 16) | Título **"Quanto: 108 tentativas, nas mesmas condições"** | "Cada função recebeu as três estratégias, três vezes." |
+| 16 | **Qualidade** (antes no 15) | Título **"Como saber se o teste é bom"** (abre com o problema do oráculo e o argumento da cobertura) | "Para cada uma das 108 tentativas, como julgar o teste?" |
+| 17 | **ContextLab** (antes no 14) | Igual. Agora fecha a seção mostrando tudo junto | "E quem faz tudo isso, do início ao fim, é o ContextLab." |
 
 Ganho: o ContextLab fica imediatamente antes de Tecnologias, que explica com o que ele foi feito.
 
@@ -72,47 +75,47 @@ Ganho: o ContextLab fica imediatamente antes de Tecnologias, que explica com o q
 
 ## 4. Tecnologias
 
-**Capa (19):** subtítulo *"Com o que o ContextLab foi construído."*
+**Capa (18):** subtítulo *"Com o que o ContextLab foi construído."*
 
 | # | Mudança | Ponte |
 |---|---|---|
-| 20 | Título **"O que há por dentro do ContextLab"** | "Cada etapa que vimos usa uma tecnologia." |
+| 19 | Título **"O que há por dentro do ContextLab"** | "Cada etapa que vimos usa uma tecnologia." |
 
 ---
 
 ## 5. Resultados: cada slide responde a uma dúvida que o anterior deixa
 
-**Capa (21):** subtítulo *"O que as 108 tentativas mostraram."*
+**Capa (20):** subtítulo *"O que as 108 tentativas mostraram."*
 
 | # | Hoje | Proposta de título | Ponte (a dúvida que o slide anterior deixa) |
 |---|---|---|---|
-| 22 | Suítes aprovadas, de 36 tentativas por estratégia | **"L e A empataram em aprovação; R ficou atrás"** | "Primeiro: os testes foram aprovados?" |
-| 23 | Toda suíte aprovada foi completa | **"E as aprovadas eram boas: cobertura e defeitos no máximo"** | "Mas aprovar basta? As aprovadas eram boas?" |
-| 24 | As diferenças se concentraram em três funções | Igual | "Se as aprovadas eram todas completas, de onde veio a diferença?" |
-| 25 | A exploração custou mais tokens, mas o cache reduziu a diferença | Igual | "Qualidade parecida. E quanto cada uma gastou?" |
-| 26 | Esforço por suíte aprovada | **"Juntando qualidade e custo, L foi a mais eficiente"** | "Agora juntando as duas coisas." |
-| 27 | Mais contexto não significou mais aprovações | Igual | "Mas por que mais contexto não ajudou?" |
+| 21 | Suítes aprovadas, de 36 tentativas por estratégia | **"L e A empataram em aprovação; R ficou atrás"** | "Primeiro: os testes foram aprovados?" |
+| 22 | Toda suíte aprovada foi completa | **"E as aprovadas eram boas: cobertura e defeitos no máximo"** | "Mas aprovar basta? As aprovadas eram boas?" |
+| 23 | As diferenças se concentraram em três funções (tabela com nomes) | **"A exploração ajudou quando faltava código para montar as entradas"**: três cards contando a situação, sem nomear funções | "Se as aprovadas eram todas completas, de onde veio a diferença?" |
+| 24 | A exploração custou mais tokens, mas o cache reduziu a diferença | Igual | "Qualidade parecida. E quanto cada uma gastou?" |
+| 25 | Esforço por suíte aprovada | **"Juntando qualidade e custo, L foi a mais eficiente"** | "Agora juntando as duas coisas." |
+| 26 | Mais contexto não significou mais aprovações | Igual | "Mas por que mais contexto não ajudou?" |
 
 ---
 
 ## 6. Recomendações e conclusão
 
-**Capa (28):** subtítulo *"O que fazer com isso."*
+**Capa (27):** subtítulo *"O que fazer com isso."*
 
 | # | Mudança | Ponte |
 |---|---|---|
-| 29 | Igual. Cada card já sai de um resultado | "Desses resultados saem quatro recomendações." |
-| 30 | Igual | "Essas recomendações valem para este recorte, e aqui estão os próximos passos." |
-| 31 | Igual | "Voltando à pergunta do início..." (a nota já fecha com a motivação dos tokens) |
-| 32–33 | Igual | — |
+| 28 | Igual. Cada card já sai de um resultado | "Desses resultados saem quatro recomendações." |
+| 29 | Igual | "Essas recomendações valem para este recorte, e aqui estão os próximos passos." |
+| 30 | Igual | "Voltando à pergunta do início..." (a nota já fecha com a motivação dos tokens) |
+| 31–32 | Igual | — |
 
 ---
 
 ## Resumo das mudanças
 
 1. **Ordem:** só na seção 3 (Amostra e Desenho sobem; Qualidade e ContextLab descem).
-2. **Títulos que afirmam algo:** slides 10, 11, 13, 15, 16, 17, 20, 22, 23 e 26.
-3. **Slide 9:** cards reescritos para ligar oráculo e cobertura ao contexto.
-4. **Subtítulos das capas de seção:** 8, 12, 19, 21 e 28 viram a pergunta que a seção responde.
+2. **Títulos que afirmam algo:** slides 9, 10, 12, 14, 15, 16, 19, 21, 22 e 25.
+3. **Justificativa:** slide removido; o oráculo e a cobertura ficaram no slide de qualidade (16).
+4. **Subtítulos das capas de seção:** 8, 11, 18, 20 e 27 viram a pergunta que a seção responde.
 5. **Notas:** todas começam com a frase-ponte da tabela.
 6. **Agenda:** o item 3 passa a dizer "Estratégias, amostra, experimento e o ContextLab".
