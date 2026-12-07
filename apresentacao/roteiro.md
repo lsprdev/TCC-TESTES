@@ -19,8 +19,14 @@ Cada seção responde a uma pergunta, e a resposta de uma leva à pergunta da pr
 | 5. Resultados | O que as 108 tentativas mostraram? | "O que fazer com isso?" |
 | 6. Recomendações e conclusão | O que fazer e qual a resposta? | Volta à pergunta do início |
 
-Regra usada abaixo: **o título de cada slide afirma algo**, e **a nota começa com uma
-frase-ponte** que liga o slide ao anterior. Quem só ler os títulos entende a história.
+> **Atualização (revisão do orientador, 07/12/2026):** os títulos voltaram a ser curtos, só nomeando o
+> assunto (ex.: "Contexto necessário para testes", "Aprovação por estratégia", "Conclusão"), porque títulos
+> longos pareciam gerados por IA. As frases que afirmam algo foram para a linha logo abaixo do título ou
+> para a fala. As tabelas abaixo guardam os títulos antigos como registro; a história continua nas
+> **frases-ponte das notas**.
+
+Regra original: o título de cada slide afirmava algo, e **a nota começa com uma
+frase-ponte** que liga o slide ao anterior.
 
 ---
 
@@ -91,7 +97,7 @@ Ganho: o ContextLab fica imediatamente antes de Tecnologias, que explica com o q
 |---|---|---|---|
 | 21 | Suítes aprovadas, de 36 tentativas por estratégia | **"L e A empataram em aprovação; R ficou atrás"** | "Primeiro: os testes foram aprovados?" |
 | 22 | Toda suíte aprovada foi completa | **"E as aprovadas eram boas: cobertura e defeitos no máximo"** | "Mas aprovar basta? As aprovadas eram boas?" |
-| 23 | As diferenças se concentraram em três funções (tabela com nomes) | **"A exploração ajudou quando faltava código para montar as entradas"**: três cards contando a situação, sem nomear funções | "Se as aprovadas eram todas completas, de onde veio a diferença?" |
+| 23 | ~~Diferenças por função~~ | **Removido** (07/12): a explicação por função foi para as notas do slide 22 |
 | 24 | A exploração custou mais tokens, mas o cache reduziu a diferença | Igual | "Qualidade parecida. E quanto cada uma gastou?" |
 | 25 | Esforço por suíte aprovada | **"Juntando qualidade e custo, L foi a mais eficiente"** | "Agora juntando as duas coisas." |
 | 26 | Mais contexto não significou mais aprovações | Igual | "Mas por que mais contexto não ajudou?" |
