@@ -56,7 +56,7 @@ Agentes de programação já escrevem testes, mas para isso precisam ler código
 - **L (Local):** o arquivo da função e os tipos dos parâmetros, entregues prontos.
 - **R (Recuperado):** L mais o código que a função chama diretamente (um nível só), entregue pronto. Veio da ideia do ChatUniTest.
 - **A (Autônomo):** nada pronto; o agente lista, lê e busca no repositório sozinho.
-- Nas três: o mesmo pedido, um limite de 30 mil caracteres para o pacote (o maior uso no piloto foi 14,7 mil) e nenhum teste do projeto visível.
+- Nas três: o mesmo pedido, um limite de 30 mil caracteres de contexto (o maior uso no piloto foi 14,7 mil) e nenhum teste do projeto visível. Em A, o limite vale para a soma do que o agente lê.
 - Ninguém podia rodar código durante a geração. Ferramentas permitidas: listar, ler e buscar.
 
 **Amostra:** 4 projetos Python públicos, com licença aberta e versão fixa: Fava 1.30.16 (aplicação web, orçamentos e lançamentos do Beancount), bump-my-version 1.8.1 (linha de comando, números de versão), python-dotenv 1.2.4 (biblioteca, ler configurações) e python-stdnum 2.2 (biblioteca, validar CPF, ISBN e NIF). As funções foram escolhidas por critério, não sorteadas, e nenhuma foi escolhida pelo desempenho do Codex.
@@ -92,7 +92,7 @@ Agentes de programação já escrevem testes, mas para isso precisam ler código
 - No TCC foi usada a versão "por manifesto", com os 4 projetos juntos. São os mesmos passos, mas separados em comandos próprios (doctor, validate, freeze, report) para registrar cada etapa.
 
 **Resultados QP1 (qualidade):**
-- 105 de 108 tentativas entregaram teste. As 3 sem entrega foram todas de A, que estourou o limite de contexto do modelo (é outro limite, diferente dos 30 mil caracteres do pacote).
+- 105 de 108 tentativas entregaram teste. As 3 sem entrega foram todas de A, no bump-my-version: a leitura seguinte passaria do limite de 30 mil caracteres, e a sessão terminou sem entrega. Duas delas foram em `VersionConfig.parse`.
 - Aprovadas: **L 30 (83%), R 25 (69%), A 30 (83%)**, 85 no total. Das 23 não aprovadas, 20 foram reprovadas e 3 não entregaram.
 - A revisão humana não reprovou nenhuma suíte; todas as reprovações vieram das verificações automáticas.
 - Todas as 85 aprovadas tiveram **100% de cobertura** de linhas e caminhos da função e **acharam todos os defeitos** da sua função, o que dá 132 pares suíte × defeito (115 só por asserção, 16 por asserção e erro, 1 só por erro).
@@ -100,7 +100,7 @@ Agentes de programação já escrevem testes, mas para isso precisam ler código
 - Conclusão da QP1: o que separou as estratégias foi ser aprovada ou não.
 - Onde houve diferença: em 9 das 12 funções os resultados foram parecidos. Nas outras 3 (aprovadas de 3):
   - `find_insert_position` (Fava): L 0, R 1, A 3. Era preciso montar registros do Beancount, e só A foi buscar como.
-  - `VersionConfig.parse` (bump-my-version): L 0, R 0, A 1. A regra estava no construtor de outra classe, que não faz parte de R.
+  - `VersionConfig.parse` (bump-my-version): L 0, R 0, A 1. A regra (a configuração precisa de ao menos uma parte de versão) estava no construtor de outra classe, que `parse` não chama, então não entrou em R. L e R criaram a configuração sem partes e falharam antes das asserções. Em A, o agente leu o arquivo dessa classe e aprovou 1; as outras 2 estouraram o limite de 30 mil caracteres. Como 2 sessões de A não registraram consumo, o esforço por suíte aprovada ficou sem cálculo nessa função; por isso a comparação de esforço é em 11 funções (L menor em 7 de 11 em tokens e 8 de 11 em custo).
   - `group_entries_by_account` (Fava): L 3, R 0, A 3.
 
 **Por que R aprovou menos que L (25 × 30):** R recebeu mais código que L em 10 das 12 funções. A diferença de 5 vem de 6 perdas e 1 ganho.
@@ -167,7 +167,7 @@ Agentes de programação já escrevem testes, mas para isso precisam ler código
 8. **Revisão humana:** se não reprovou nenhuma, para que serviu? E o risco de viés, já que o próprio pesquisador revisou.
 9. **Testes de referência e defeitos controlados:** para que servem e por que o agente não os vê.
 10. **Uma entrega, sem rodar código:** por que não deixar o agente rodar os testes e corrigir, como os outros trabalhos fazem?
-11. **Os dois limites:** os 30 mil caracteres do pacote L/R × o limite de contexto que A estourou 3 vezes.
+11. **O limite de 30 mil caracteres:** vale para as três estratégias; em A é a soma do que o agente leu, e por isso A estourou 3 vezes. Pergunte também sobre `VersionConfig.parse`: por que só A aprovou (1 de 3) e por que o esforço dela ficou sem cálculo.
 12. **Validade:** sem estatística, só 3 repetições, 12 funções, projetos públicos que o modelo pode conhecer, um modelo só. O que dá e o que não dá para afirmar?
 13. **Comandos:** a diferença entre o fluxo do tutorial (por projeto) e o fluxo por manifesto usado no TCC; para que servem `plan` e `context`.
 14. **Métodos:** por que DSR e experimento juntos, e o que é o artefato.

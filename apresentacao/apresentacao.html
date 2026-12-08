@@ -891,11 +891,12 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <div class="cols reveal" style="--n:3; margin-top:var(--content-gap)">
       <div class="card accent"><span class="tag">L foi a mais eficiente</span><p class="small">Menor esforço em <strong>7</strong> funções (<em>tokens</em>) e <strong>8</strong> (custo)</p></div>
       <div class="card accent"><span class="tag">A compensou em 2 funções</span><p class="small">Mais barata em uma, única aprovada na outra</p></div>
-      <div class="card red"><span class="tag red">R não superou L</span><p class="small">Mais material, menos aprovações (25 × 30)</p></div>
+      <div class="card red"><span class="tag red">R não superou L</span><p class="small">Mais material, menos aprovações (25&nbsp;×&nbsp;30)</p></div>
     </div>
+    <div class="insight reveal"><p><strong>Por que A compensou:</strong><br><code>find_insert_position</code>: só A aprovou as 3, então cada aprovação saiu mais barata<br><code>VersionConfig.parse</code>: só A leu a regra em outra classe e aprovou 1</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ponte: "Agora juntando as duas coisas." Na média das doze funções, por suíte aprovada: L 28,6 mil tokens e US$ 0,044; R 34,1 mil e US$ 0,054; A pelo menos 84,7 mil e US$ 0,060. O cache explica por que A sai mais barata em find_insert_position mesmo gastando mais tokens. Nenhuma estratégia ganhou em todas as funções. O gasto total conta também as tentativas reprovadas. As 2 funções de A são as em que faltava código para montar as entradas. R teve mais material em 10 das 12 funções.</aside>
+  <aside class="notes">Ponte: "Agora juntando as duas coisas." FALA: "Juntando qualidade e custo, dividi o gasto total pelas suítes aprovadas. L foi a mais eficiente na maioria das funções. A compensou em duas: em find_insert_position, só ela aprovou as três tentativas, então cada aprovação saiu mais barata; em VersionConfig.parse, só ela foi ler uma regra que estava em outra classe e aprovou uma. R não superou L." POR QUE 11 E NÃO 12: em VersionConfig.parse não dá para calcular o esforço; L e R não tiveram aprovação, e duas sessões de A estouraram o limite antes de informar o consumo. Em find_insert_position, L aprovou 0, R 1 e A 3; o cache também ajudou A, porque boa parte dos tokens dela era repetida e mais barata. Na média das doze funções, por suíte aprovada: L 28,6 mil tokens e US$ 0,044; R 34,1 mil e US$ 0,054; A pelo menos 84,7 mil e US$ 0,060. O cache explica por que A sai mais barata em find_insert_position mesmo gastando mais tokens. Nenhuma estratégia ganhou em todas as funções. O gasto total conta também as tentativas reprovadas. As 2 funções de A são as em que faltava código para montar as entradas. R teve mais material em 10 das 12 funções.</aside>
 </section>
 
 <!-- ============ POR QUE R ============ -->
@@ -920,14 +921,14 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <h2 class="reveal">Discussão</h2>
     <div class="strat reveal">
-      <div class="s"><div class="letter">L</div><p>Estável: 3 aprovações ou nenhuma</p></div>
-      <div class="s"><div class="letter">R</div><p>Mais código, mas <strong>expectativas erradas</strong></p></div>
-      <div class="s"><div class="letter">A</div><p>Achou o que faltava, mas custou mais</p></div>
+      <div class="s"><div class="letter">L</div><p>Previsível: as 3 tentativas sempre deram o mesmo resultado</p></div>
+      <div class="s"><div class="letter">R</div><p>Mais código, mas <strong>expectativas erradas</strong></p><p class="muted" style="margin-top:var(--element-gap)">Variou de uma tentativa para outra</p></div>
+      <div class="s"><div class="letter">A</div><p>Achou o que faltava, mas custou mais</p><p class="muted" style="margin-top:var(--element-gap)">Variou de uma tentativa para outra</p></div>
     </div>
     <div class="insight reveal"><p>Mais contexto ≠ mais aprovações: pesou <strong>o que</strong> foi lido (como em Ferrer; Chicano, 2026)</p></div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ponte: "Juntando as três estratégias, o que dá para concluir?" R e A, que trazem mais código, tiveram resultados diferentes entre as repetições em quatro funções cada. Em isbn.validate, A cometeu o mesmo erro de R ao ler as funções auxiliares, e L, que não via essas funções, aprovou as três. Detalhes que saíram do slide: L falhou só quando as entradas dependiam de objetos de outros arquivos. Em uma função, R teve 53 de 55 testes passando e a suíte foi reprovada. 3 sessões de A atingiram o limite de contexto. Ferrer e Chicano: em projetos públicos, incluir dependências ajudou pouco.</aside>
+  <aside class="notes">Ponte: "Juntando as três estratégias, o que dá para concluir?" FALA DO L: "L foi previsível: em cada função, as três tentativas deram o mesmo resultado. Passou nas três em dez funções e falhou nas três nas duas em que faltava o código para montar as entradas. R e A variaram de uma tentativa para outra." R e A, que trazem mais código, tiveram resultados diferentes entre as repetições em quatro funções cada. Em isbn.validate, A cometeu o mesmo erro de R ao ler as funções auxiliares, e L, que não via essas funções, aprovou as três. Detalhes que saíram do slide: L falhou só quando as entradas dependiam de objetos de outros arquivos. Em uma função, R teve 53 de 55 testes passando e a suíte foi reprovada. 3 sessões de A atingiram o limite de contexto. Ferrer e Chicano: em projetos públicos, incluir dependências ajudou pouco.</aside>
 </section>
 
 <!-- ============ SEÇÃO 6 ============ -->
@@ -951,11 +952,11 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
       <div class="card"><h3>Começar pelo contexto local</h3><p class="small muted">Bastou na maioria e gastou menos</p></div>
       <div class="card"><h3>Explorar quando as entradas vêm de fora</h3><p class="small muted">Onde A fez diferença</p></div>
       <div class="card"><h3>Incluir como criar os parâmetros</h3><p class="small muted">Faltou em L e R</p></div>
-      <div class="card"><h3>Avaliar além do “passou”</h3><p class="small muted">Revisão, cobertura, defeitos e <em>cache</em></p></div>
+      <div class="card"><h3>Não confiar só no “passou”</h3><p class="small muted">Conferir se o teste acha defeitos e medir <em>tokens</em>, não só preço</p></div>
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ponte: "Desses resultados saem quatro recomendações." Ligar cada recomendação a um resultado: 1) L com 83% e o menor gasto; 2) find_insert_position e VersionConfig.parse; 3) L e R erraram ao montar as entradas; 4) um teste que passa pode não verificar nada útil, e o custo real depende do cache. Vale para estes projetos e esta configuração.</aside>
+  <aside class="notes">Ponte: "Desses resultados saem quatro recomendações." FALA DA 4ª: "Não basta o teste passar: é preciso ver se ele acha defeitos. E no custo, olhar os tokens, porque o desconto do cache pode mudar." Ligar cada recomendação a um resultado: 1) L com 83% e o menor gasto; 2) find_insert_position e VersionConfig.parse; 3) L e R erraram ao montar as entradas; 4) um teste que passa pode não verificar nada útil, e o custo real depende do cache. Vale para estes projetos e esta configuração.</aside>
 </section>
 
 <!-- ============ ALCANCE E TRABALHOS FUTUROS ============ -->
@@ -964,12 +965,12 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
   <div class="slide-content">
     <h2 class="reveal">Alcance e trabalhos futuros</h2>
     <div class="cols reveal" style="--n:2">
-      <div class="card"><span class="tag">Alcance</span><ul class="bullets small"><li>12 funções de projetos públicos</li><li>Uma configuração do Codex</li><li>Dependências diretas, uma entrega</li><li>Cobertura e defeitos no máximo</li></ul></div>
+      <div class="card"><span class="tag">Alcance</span><ul class="bullets small"><li>12 funções pequenas de projetos públicos</li><li>Um modelo do Codex, uma configuração</li><li>Uma entrega, sem corrigir o teste</li><li>R buscando só um nível de código</li></ul><p class="small muted" style="margin-top:var(--element-gap)">Cobertura e defeitos <strong>não separaram</strong> as estratégias: todas as aprovadas chegaram a 100%</p></div>
       <div class="card accent"><span class="tag">Trabalhos futuros</span><ul class="bullets small"><li>Outros agentes (ex.: Claude Code)</li><li>R com a criação dos parâmetros</li><li>Funções maiores, defeitos sutis</li><li>Projetos privados</li><li>Rotas <em>web</em> e banco de dados</li></ul></div>
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ponte: "Essas recomendações valem para este recorte, e aqui estão os próximos passos." O modelo pode já conhecer projetos públicos. Como todas as aprovadas chegaram ao máximo em cobertura e defeitos, essas medidas não separaram as estratégias; funções maiores e defeitos mais difíceis poderiam separar. Para outros agentes, é preciso registrar versões, modelos e configurações.</aside>
+  <aside class="notes">Ponte: "Essas recomendações valem para este recorte, e aqui estão os próximos passos." FALA DO ALCANCE: "Esses resultados valem para este recorte: doze funções pequenas, de projetos públicos, com um modelo, uma entrega, e R buscando só um nível. E como todas as aprovadas tiveram cobertura e defeitos no máximo, essas medidas não separaram as estratégias. Daí vêm os trabalhos futuros." O modelo pode já conhecer projetos públicos. Como todas as aprovadas chegaram ao máximo em cobertura e defeitos, essas medidas não separaram as estratégias; funções maiores e defeitos mais difíceis poderiam separar. Para outros agentes, é preciso registrar versões, modelos e configurações.</aside>
 </section>
 
 <!-- ============ CONCLUSÃO ============ -->
@@ -980,7 +981,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     <p class="lead reveal" style="margin-bottom:var(--content-gap)">Contexto local bastou na maioria; a exploração ajudou quando faltava código das entradas.</p>
     <div class="cols reveal" style="--n:3">
       <div class="card accent"><span class="tag">O instrumento</span><p class="small">108 tentativas, sem erros, <strong>tudo registrado</strong></p></div>
-      <div class="card accent"><span class="tag">A resposta</span><p class="small">L = A em aprovação (83%) com <strong>~⅓ dos <em>tokens</em></strong>; R não melhorou</p></div>
+      <div class="card accent"><span class="tag">A resposta</span><p class="small">L e A: <strong>83%</strong> aprovadas<br>L gastou <strong>um terço dos <em>tokens</em></strong> de A<br>R, com mais código: só <strong>69%</strong></p></div>
       <div class="card"><span class="tag">Disponível</span><p class="small">Código, dados e tutorial públicos</p></div>
     </div>
     <div class="links reveal">
@@ -989,7 +990,7 @@ table.cmp tr.total td { border-top: 2px solid var(--green); font-weight: 800; }
     </div>
   </div>
   <div class="footer"><img src="assets/ifc-araquari.png" alt=""><span class="num"></span></div>
-  <aside class="notes">Ponte: "Voltando à pergunta do início." Voltar à pergunta de pesquisa e responder em uma frase. Fechar o círculo com a motivação do começo: se os tokens ficarem caros, dá para começar pelo contexto local e chegar à mesma aprovação gastando cerca de um terço dos tokens. Lembrar que a ferramenta não precisava que uma estratégia ganhasse: ela precisava produzir comparações que dá para conferir.</aside>
+  <aside class="notes">Ponte: "Voltando à pergunta do início." FALA DO CARD "A resposta": "O contexto local aprovou tanto quanto a exploração, 83%, gastando um terço dos tokens. E dar mais código, como em R, não ajudou: aprovou menos." Voltar à pergunta de pesquisa e responder em uma frase. Fechar o círculo com a motivação do começo: se os tokens ficarem caros, dá para começar pelo contexto local e chegar à mesma aprovação gastando cerca de um terço dos tokens. Lembrar que a ferramenta não precisava que uma estratégia ganhasse: ela precisava produzir comparações que dá para conferir.</aside>
 </section>
 
 <!-- ============ REFERÊNCIAS ============ -->
