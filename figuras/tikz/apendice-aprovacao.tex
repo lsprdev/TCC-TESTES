@@ -1,0 +1,28 @@
+% !TeX root = ../../TCC-IFC.tex
+% Apêndice B: caminho de uma tentativa até a aprovação ou a reprovação.
+\begin{tikzpicture}[node distance=0.75cm and 1.3cm]
+  \tikzset{principal/.style={text width=6.8cm}, lateral/.style={text width=5.2cm}}
+  \node[caixa, principal] (gen) {Geração em sessão nova\\\footnotesize enunciado comum e contexto de L, R ou A};
+  \node[decisao, principal, below=of gen] (rec) {A sessão terminou com um arquivo de teste?};
+  \node[caixa, principal, below=of rec] (pre) {Entrega preservada sem alteração\\\footnotesize nenhum erro volta ao agente};
+  \node[caixa, principal, below=of pre] (ava) {Avaliação em Docker\\\footnotesize suíte executada no código original};
+  \node[decisao, principal, below=of ava] (aut) {Sintaxe válida, todos os casos passam, código de produção intacto e corpo da função exercitado?};
+  \node[caixa, principal, below=of aut] (agu) {Aguardando revisão humana};
+  \node[decisao, principal, below=of agu] (rev) {Asserções sobre o comportamento, função usada sem resposta simulada e produção intacta?};
+  \node[final, principal, below=of rev] (apr) {\textbf{Suíte aprovada}};
+  \node[saida, principal, below=of apr] (met) {Cobertura focal e detecção de defeitos\\\footnotesize (Apêndice C)};
+
+  \node[saida, lateral, right=of gen, dashed] (inf) {Falha de infraestrutura\\\footnotesize não atribuível ao agente; tentativa repetida uma única vez};
+  \node[saida, lateral, right=of rec] (r1) {Reprovada\\\footnotesize sem entrega, inclusive por limite atingido};
+  \node[saida, lateral, right=of aut] (r2) {Reprovada\\\footnotesize erro de sintaxe, importação ou preparação, falha de asserção, produção alterada ou função não exercitada};
+  \node[saida, lateral, right=of rev] (r3) {Reprovada\\\footnotesize revisão negativa};
+
+  \foreach \a/\b in {gen/rec, pre/ava, ava/aut, agu/rev, apr/met} \draw[seta] (\a) -- (\b);
+  \draw[seta] (rec) -- node[rotulo, right] {sim} (pre);
+  \draw[seta] (aut) -- node[rotulo, right] {sim} (agu);
+  \draw[seta] (rev) -- node[rotulo, right] {sim} (apr);
+  \draw[seta, dashed] (gen) -- (inf);
+  \draw[seta] (rec) -- node[rotulo, above] {não} (r1);
+  \draw[seta] (aut) -- node[rotulo, above] {não} (r2);
+  \draw[seta] (rev) -- node[rotulo, above] {não} (r3);
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+% !TeX root = ../../TCC-IFC.tex
+% Apêndice C: verificação de um defeito controlado para uma suíte aprovada.
+\begin{tikzpicture}[node distance=0.75cm and 1.6cm]
+  \tikzset{principal/.style={text width=6.6cm}, lateral/.style={text width=4.9cm}}
+  \node[caixa, principal] (sui) {Suíte aprovada e um defeito do inventário da função};
+  \node[decisao, principal, below=of sui] (t1) {A testemunha passa no código original?};
+  \node[decisao, principal, below=of t1] (t2) {A testemunha falha no código alterado?};
+  \node[caixa, principal, below=of t2] (exe) {Suíte gerada executada no código alterado\\\footnotesize um defeito por vez, em contêiner novo};
+  \node[decisao, principal, below=of exe] (res) {Como terminou a execução da suíte?};
+  \node[decisao, principal, below=1.1cm of res] (atr) {Na revisão, a falha decorre do comportamento alterado?};
+  \node[final, principal, below=of atr] (det) {\textbf{Defeito detectado}};
+
+  \path (t1.north east) -- (t2.south east) coordinate[pos=0.5] (mt);
+  \node[saida, lateral, right=of mt, minimum height=2.45cm] (ine) {Defeito inelegível\\\footnotesize não demonstra mudança de comportamento e fica fora da medida};
+  \node[saida, lateral, right=of res, yshift=0.75cm] (sob) {Defeito sobreviveu\\\footnotesize todos os casos passaram};
+  \node[saida, lateral, right=of res, yshift=-0.75cm] (out) {Não conta como detecção\\\footnotesize tempo esgotado ou outra falha};
+  \node[saida, lateral, right=of atr] (nat) {Falha não atribuída ao defeito};
+
+  \draw[seta] (sui) -- (t1);
+  \draw[seta] (t1) -- node[rotulo, right] {sim} (t2);
+  \draw[seta] (t2) -- node[rotulo, right] {sim} (exe);
+  \draw[seta] (exe) -- (res);
+  \draw[seta] (t1.east) -- node[rotulo, above] {não} (t1.east -| ine.west);
+  \draw[seta] (t2.east) -- node[rotulo, above] {não} (t2.east -| ine.west);
+  \draw[seta] ([yshift=0.15cm]res.east) -- ++(0.6,0) |- node[rotulo, pos=0.68, above] {passou} (sob.west);
+  \draw[seta] ([yshift=-0.15cm]res.east) -- ++(0.6,0) |- node[rotulo, pos=0.68, below] {outra} (out.west);
+  \draw[seta] (res) -- node[rotulo, left, text width=2.6cm, align=right] {falha de asserção ou de execução} (atr);
+  \draw[seta] (atr) -- node[rotulo, above] {não} (nat);
+  \draw[seta] (atr) -- node[rotulo, right] {sim} (det);
+\end{tikzpicture}

@@ -1,6 +1,7 @@
 % Arquivo principal. Compile com `make pdf`; edite o conteúdo em texto/.
 % Adaptado do modelo pessoal lsprdev/TCC. Compilação: pdfLaTeX e BibTeX.
-\documentclass[12pt,oneside,a4paper,brazil]{abntex2}
+% Opções de títulos e sumário seguem o modelo de TCC do IFC Araquari.
+\documentclass[12pt,oneside,a4paper,chapter=TITLE,section=TITLE,sumario=abnt-6027-2012,brazil]{abntex2}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,indentfirst,graphicx,xcolor}
@@ -9,6 +10,10 @@
 \usepackage{booktabs,longtable,array,tabularx}
 \usepackage{amsmath,amssymb,enumitem,listings,xurl,etoolbox,float,needspace}
 \usepackage[alf]{abntex2cite}
+\usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\input{figuras/tikz/estilos}
 % Usa nos quadros o mesmo separador das legendas de figuras e tabelas.
 \makeatletter
 \patchcmd{\floatc@plain}{#1:}{#1 --}{}{}
@@ -17,37 +22,67 @@
 \newfloat{quadro}{htbp}{loq}
 \floatstyle{plain}
 \floatname{quadro}{Quadro}
-\definecolor{institucional}{HTML}{185C40}
+% Quadros entram na lista de ilustrações com as figuras (NBR 14724), cada um com seu nome.
+\makeatletter
+\def\ext@quadro{lof}
+\makeatother
+\newlistentry{quadro}{lof}{0}
+\renewcommand{\cftquadroname}{Quadro\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill\textendash\hfill}
 \definecolor{fundocodigo}{HTML}{F4F5F4}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \setlist{nosep,leftmargin=*,topsep=0.3em}
 \renewcommand{\lstlistingname}{Código}
 \renewcommand{\lstlistlistingname}{Lista de códigos}
+% Lista de códigos no mesmo formato das demais listas (adaptado do modelo do IFC).
+\begingroup\makeatletter
+\let\newcounter\@gobble\let\setcounter\@gobbletwo
+\globaldefs\@ne \let\c@loldepth\@ne
+\newlistof{listings}{lol}{\lstlistlistingname}
+\newlistentry{lstlisting}{lol}{0}
+\endgroup
+\renewcommand{\cftlstlistingname}{\lstlistingname\space}
+\renewcommand*{\cftlstlistingaftersnum}{\hfill\textendash\hfill}
 \lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
  keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{gray!35},
  backgroundcolor=\color{fundocodigo},numbers=left,numberstyle=\tiny,
- numbersep=7pt,captionpos=t,tabsize=4,
+ numbersep=7pt,captionpos=t,tabsize=4,numberbychapter=false,
  literate={á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1
  {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1
  {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1 {Á}{{\'A}}1 {É}{{\'E}}1
  {Ç}{{\c C}}1 {Ã}{{\~A}}1}
 \input{texto/definicoes}
 \instituicao{Instituto Federal Catarinense -- IFC\par Campus Araquari\par Bacharelado em Sistemas de Informação}
-\tipotrabalho{Trabalho de Conclusão de Curso}
-\preambulo{Trabalho de Conclusão de Curso apresentado ao Bacharelado em Sistemas de Informação do Instituto Federal Catarinense, Campus Araquari, como requisito parcial para a obtenção do título de Bacharel em Sistemas de Informação.}
+\tipotrabalho{Monografia (Graduação)}
+\preambulo{Trabalho de Conclusão de Curso submetido ao Curso Bacharelado em Sistemas de Informação do Instituto Federal Catarinense -- Campus Araquari para a obtenção do título Bacharel em Sistemas de Informação.}
 \hypersetup{pdftitle={Seleção de contexto na geração de testes unitários por agentes de programação: uma avaliação experimental},
  pdfauthor={Gabriel Lopes Pereira},pdfsubject={Trabalho de Conclusão de Curso},
- hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=institucional,bookmarksdepth=3}
+ hypertexnames=false,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,bookmarksdepth=3}
 \setlength{\parindent}{1.3cm}
-\setlength{\parskip}{0.08cm}
+\setlength{\parskip}{0.2cm}
 \setsecnumformat{\csname the#1\endcsname\hspace{1em}}
 \settocdepth{subsection}
 \maxtocdepth{subsection}
-\renewcommand{\cftsectionfont}{\normalfont}
-\renewcommand{\cftsectionpagefont}{\normalfont}
-\renewcommand{\cftsubsectionfont}{\normalfont}
-\renewcommand{\cftsubsectionpagefont}{\normalfont}
+% Fontes dos títulos e do sumário conforme o modelo de TCC do IFC Araquari.
+\renewcommand{\ABNTEXchapterfont}{\fontseries{b}}
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize}
+\renewcommand{\ABNTEXpartfont}{\ABNTEXchapterfont}
+\renewcommand{\ABNTEXpartfontsize}{\LARGE}
+\renewcommand{\ABNTEXsectionfont}{\normalfont}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsectionfont}{\fontseries{b}}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsectionfont}{\itshape}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsubsectionfont}{\normalfont}
+\renewcommand{\ABNTEXsubsubsubsectionfontsize}{\normalsize}
+\renewcommand{\cftchapterfont}{\ABNTEXchapterfont\selectfont}
+\renewcommand{\cftchapterpagefont}{\normalsize\selectfont}
+\renewcommand{\cftsectionfont}{\ABNTEXsectionfont\selectfont\MakeTextUppercase}
+\renewcommand{\cftsectionpagefont}{\normalsize\selectfont}
+\renewcommand{\cftsubsectionfont}{\ABNTEXsubsectionfont\selectfont}
+\renewcommand{\cftsubsectionpagefont}{\normalsize\selectfont}
 \AtBeginEnvironment{longtable}{\small\SingleSpacing}
 \renewcommand{\arraystretch}{1.12}
 \setlength{\emergencystretch}{3em}
@@ -55,9 +90,17 @@
 \selectlanguage{brazil}
 \frenchspacing
 \pretextual
-\imprimircapa
-\imprimirfolhaderosto{}
+\input{texto/pretextuais}
 \input{texto/resumo}
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+\pdfbookmark[0]{\lstlistlistingname}{lol}
+\listings*
+\cleardoublepage
 \begin{siglas}
  \item[A] Estratégia de contexto autônomo
  \item[API] Interface de Programação de Aplicações
@@ -95,4 +138,5 @@
 \postextual
 \citeoption{abntoptions}
 {\small\bibliography{bibliografia/referencias}}
+\input{texto/apendices}
 \end{document}

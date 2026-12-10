@@ -1,0 +1,111 @@
+% !TeX root = ../TCC-IFC.tex
+% Capa, folha de rosto, ficha catalográfica e folha de aprovação no padrão do modelo de TCC
+% do IFC Araquari. Os nomes da banca seguem a ata da defesa (08/12/2026).
+\makeatletter
+
+% --- Capa ---
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    \includegraphics[width=2.55cm,height=2.94cm]{figuras/ifc.png}\par
+    \vspace*{0.4cm}
+    Instituto Federal Catarinense\par
+    Bacharelado em Sistemas de Informação\par
+    \emph{Campus} Araquari\par
+    \vfill
+    {\fontseries{b}\selectfont\MakeTextUppercase{\imprimirautor}\par}
+    \vfill
+    {\fontseries{b}\selectfont\MakeTextUppercase{\imprimirtitulo}\par}
+    \vfill
+    \vfill
+    \imprimirlocal\par
+    \imprimirdata\par
+    \vspace*{1cm}
+  \end{capa}%
+}
+
+% --- Folha de rosto ---
+\renewcommand{\folhaderostocontent}{%
+  \begin{center}
+    {\fontseries{b}\selectfont\MakeTextUppercase{\imprimirautor}\par}
+    \vfill
+    {\fontseries{b}\selectfont\MakeTextUppercase{\imprimirtitulo}\par}
+    \vspace*{1.5cm}
+    \abntex@ifnotempty{\imprimirpreambulo}{%
+      \hspace{.45\textwidth}%
+      \begin{minipage}{.5\textwidth}
+        \SingleSpacing
+        \imprimirpreambulo\par
+        \vspace*{4pt}
+        \imprimirorientadorRotulo~\imprimirorientador\par
+      \end{minipage}%
+    }%
+    \vfill
+    \imprimirlocal\par
+    \imprimirdata\par
+    \vspace*{1cm}
+  \end{center}
+}
+
+\imprimircapa
+% O asterisco indica que a ficha catalográfica vem em seguida.
+\imprimirfolhaderosto*
+
+% --- Ficha catalográfica ---
+% Gerada pelo autor no programa de geração automática do IFC, depois de fechado o número de páginas. Salve o PDF
+% como figuras/ficha-catalografica.pdf; até lá, uma página reservada ocupa o lugar dela.
+\IfFileExists{figuras/ficha-catalografica.pdf}{%
+  \begin{fichacatalografica}
+    \includepdf{figuras/ficha-catalografica.pdf}
+  \end{fichacatalografica}%
+}{%
+  \begin{fichacatalografica}
+    \vspace*{\fill}
+    \begin{center}
+      \fbox{\begin{minipage}{12cm}\centering\vspace{3cm}
+        Ficha catalográfica
+      \vspace{3cm}\end{minipage}}
+    \end{center}
+  \end{fichacatalografica}%
+}
+
+% --- Folha de aprovação ---
+% Depois de assinada, salve o PDF como figuras/folha-aprovacao-assinada.pdf.
+\IfFileExists{figuras/folha-aprovacao-assinada.pdf}{%
+  \includepdf{figuras/folha-aprovacao-assinada.pdf}%
+}{%
+\begin{folhadeaprovacao}
+  \begin{center}
+    {\fontseries{b}\selectfont\MakeTextUppercase{\imprimirautor}\par}
+  \end{center}
+  \vfill
+  \begin{center}
+    {\fontseries{b}\selectfont\MakeTextUppercase{\imprimirtitulo}\par}
+  \end{center}
+  \vfill
+  \abntex@ifnotempty{\imprimirpreambulo}{%
+    \hspace{.45\textwidth}%
+    \begin{minipage}{.5\textwidth}
+      \SingleSpacing
+      \imprimirpreambulo\par
+      \vspace*{4pt}
+      \imprimirorientadorRotulo~\imprimirorientador\par
+    \end{minipage}%
+  }%
+  \vfill
+  \assinatura{\textbf{\imprimirorientador}}
+  {\centering Instituto Federal Catarinense -- \emph{Campus} Araquari\par}
+  \vspace{1em}
+  {\centering\textbf{BANCA EXAMINADORA}\par}
+  \assinatura{\textbf{Prof. Eduardo da Silva, Dr.}}
+  {\centering Instituto Federal Catarinense -- \emph{Campus} Araquari\par}
+  \assinatura{\textbf{Prof. Márcio Marcelo Piffer, Me.}}
+  {\centering Instituto Federal Catarinense -- \emph{Campus} Araquari\par}
+  \vspace{1.5cm}
+  \begin{center}
+    \imprimirlocal\par
+    \imprimirdata\par
+  \end{center}
+\end{folhadeaprovacao}
+}
+\makeatother

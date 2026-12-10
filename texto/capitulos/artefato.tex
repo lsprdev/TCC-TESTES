@@ -6,20 +6,10 @@
 O ContextLab é um programa Python de linha de comando que operacionaliza o protocolo deste estudo. Ele identifica a função selecionada, prepara o contexto permitido, inicia uma sessão do Codex e preserva o teste entregue. Em seguida, avalia essa entrega em ambiente separado e organiza os registros para revisão e análise. A Figura~\ref{fig:fluxo-contextlab} apresenta essa sequência.
 
 \begin{figure}[htbp]
-\centering\small
+\centering
 \caption{Fluxo de uma tentativa no ContextLab}
 \label{fig:fluxo-contextlab}
-\begin{tabular}{c}
-\fbox{\parbox{0.82\textwidth}{\centering Projeto e configuração\\Função-alvo, estratégia, agente e limites}}\\
-$\downarrow$\\
-\fbox{\parbox{0.82\textwidth}{\centering Preparação do contexto\\Seleção dos materiais permitidos e composição de L, R ou A}}\\
-$\downarrow$\\
-\fbox{\parbox{0.82\textwidth}{\centering Geração pelo Codex\\Consultas permitidas e uma submissão final preservada}}\\
-$\downarrow$\\
-\fbox{\parbox{0.82\textwidth}{\centering Avaliação em Docker\\Execução da suíte e registro dos resultados por caso}}\\
-$\downarrow$\\
-\fbox{\parbox{0.82\textwidth}{\centering Revisão humana e análise\\Aprovação, cobertura focal, defeitos e relatórios}}\\
-\end{tabular}
+\input{figuras/tikz/fluxo-tentativa}
 \fonte{Elaboração própria.}
 \end{figure}
 
@@ -163,7 +153,8 @@ A visão preparada é usada apenas para consulta durante a geração. O avaliado
 O registro de preparação informa quais candidatos foram incluídos ou excluídos e por quê. L e R são derivados desses conteúdos, evitando reintroduzir exemplos removidos. A preparação controla o acesso durante o experimento, mas não elimina o conhecimento adquirido pelo modelo antes da execução.
 
 \section{Estratégias de seleção de contexto}
-Todas as estratégias recebem um enunciado comum com alvo, caminho de importação, versões de execução, formato da entrega e restrições. As versões informadas são Python 3.11 ou superior e pytest 8.4.2, enquanto a imagem de avaliação usa Python 3.12.11. A versão da imagem atende ao requisito informado, e a indicação foi mantida no texto do enunciado para preservar o protocolo congelado após o piloto. O enunciado informa também os limites de conteúdo e de consultas da sessão, descritos na Seção~\ref{sec:limites-preparacao}, e avisa que ultrapassá-los encerra a sessão sem entrega. Esse aviso é idêntico nas três estratégias, para que o esgotamento de um limite decorra das escolhas do agente e não do desconhecimento da regra. O enunciado não fornece os resultados esperados dos casos. O Quadro~\ref{qua:estrategias-contexto} distingue o material disponível e quem decide sua seleção.
+\label{sec:estrategias-contexto}
+Todas as estratégias recebem um enunciado comum com alvo, caminho de importação, versões de execução, formato da entrega e restrições. As versões informadas são Python 3.11 ou superior e pytest 8.4.2, enquanto a imagem de avaliação usa Python 3.12.11. A versão da imagem atende ao requisito informado, e a indicação foi mantida no texto do enunciado para preservar o protocolo congelado após o piloto. O enunciado informa também os limites de conteúdo e de consultas da sessão, descritos na Seção~\ref{sec:limites-preparacao}, e avisa que ultrapassá-los encerra a sessão sem entrega. Esse aviso é idêntico nas três estratégias, para que o esgotamento de um limite decorra das escolhas do agente e não do desconhecimento da regra. O enunciado não fornece os resultados esperados dos casos. O Quadro~\ref{qua:estrategias-contexto} distingue o material disponível e quem decide sua seleção. O Apêndice~\ref{ap:contexto} representa a preparação e a composição das três estratégias em um fluxograma.
 
 \begin{quadro}[htbp]
 \centering\small
@@ -263,3 +254,5 @@ A rota \texttt{criar\_orcamento} recebe a requisição, chama o cálculo e salva
 O alvo de cálculo representa um teste de função, enquanto o alvo HTTP exercita também validação, rota e persistência. O ContextLab distingue esses contratos e exige uma verificação humana adicional do uso de HTTP. Esse recurso é destinado a demonstrações e pilotos. A coleta principal mantém testes unitários das doze funções selecionadas.
 
 Câmbio e OrçaAPI são externos à amostra principal. Seus exemplos explicam o funcionamento do instrumento e não fundamentam conclusões sobre a superioridade de uma estratégia.
+
+Em síntese, a partir de um manifesto, o ContextLab prepara uma visão do repositório sem testes e materiais reservados, compõe L e R por regras fixas e permite que, em A, o agente escolha suas leituras, sob o mesmo limite de conteúdo. A geração e a avaliação são separadas: a entrega é preservada, avaliada em Docker e revisada pelo pesquisador, e nenhum resultado volta ao agente. Os registros de cada tentativa permitem conferir essas etapas. O capítulo seguinte apresenta os resultados obtidos com esse instrumento nas 108 tentativas.

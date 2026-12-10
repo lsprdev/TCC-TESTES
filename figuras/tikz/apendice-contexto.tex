@@ -1,0 +1,22 @@
+% !TeX root = ../../TCC-IFC.tex
+% Apêndice A: preparação do contexto e composição de L, R e A.
+\begin{tikzpicture}[node distance=0.75cm and 1.6cm]
+  \tikzset{principal/.style={text width=7.4cm}}
+  \node[caixa, principal] (cand) {Arquivos candidatos\\\footnotesize indicados no manifesto, na revisão escolhida do projeto};
+  \node[decisao, principal, below=of cand] (reg) {Regras de exclusão e verificações de conteúdo};
+  \node[saida, right=of reg, text width=4.8cm] (exc) {Excluído, com o motivo registrado\\\footnotesize testes, histórico Git, resultados, instruções para agentes, credenciais, \textit{links} simbólicos e caminhos fora do projeto};
+  \node[caixa, principal, below=of reg] (doc) {Remoção dos exemplos \textit{doctest}\\\footnotesize de documentos e \textit{docstrings}, preservando a numeração das linhas};
+  \node[caixa, principal, below=of doc, fill=gray!25] (vis) {Visão preparada do repositório\\\footnotesize arquivos virtuais, lidos e nunca executados};
+  \node[final, below=1.2cm of vis.south west, anchor=north west, xshift=-0.4cm, text width=3.9cm] (L) {\textbf{L (local)}\\\footnotesize arquivo focal completo e tipos necessários à assinatura};
+  \node[final, right=1.7cm of L, text width=3.9cm] (R) {\textbf{R (recuperado)}\\\footnotesize L e as dependências diretas locais do corpo da função, com profundidade um};
+  \node[final, right=0.7cm of R, text width=3.9cm] (A) {\textbf{A (autônomo)}\\\footnotesize o agente lista, lê e busca na visão preparada; o código chega conforme as consultas};
+  \draw[seta] (cand) -- (reg);
+  \draw[seta] (reg) -- node[rotulo, above] {rejeitado} (exc);
+  \draw[seta] (reg) -- node[rotulo, right] {aceito} (doc);
+  \draw[seta] (doc) -- (vis);
+  \draw[seta] (vis.south -| L.north) -- (L.north);
+  \draw[seta] (vis.east) -| (A.north);
+  \draw[seta] (L) -- node[rotulo, above] {acrescenta} (R);
+  \node[rotulo, below=0.35cm of R, text width=13cm]
+    {Mesmo limite de conteúdo nas três estratégias: 30 mil caracteres por sessão.};
+\end{tikzpicture}

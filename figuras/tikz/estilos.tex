@@ -1,0 +1,14 @@
+% !TeX root = ../../TCC-IFC.tex
+% Estilos comuns aos fluxogramas da tese (Figura 1 e apêndices).
+\tikzset{
+  base/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=4pt,
+    minimum height=0.85cm,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  caixa/.style={base, fill=gray!10},
+  decisao/.style={base, fill=white, dashed},
+  saida/.style={base, fill=white},
+  final/.style={base, fill=gray!25, line width=0.9pt},
+  seta/.style={-{Stealth[length=2.2mm]}, line width=0.6pt},
+  rotulo/.style={font=\footnotesize, inner sep=2pt, align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+}

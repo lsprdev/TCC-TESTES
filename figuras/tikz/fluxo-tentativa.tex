@@ -1,0 +1,14 @@
+% !TeX root = ../../TCC-IFC.tex
+% Figura 1: fluxo de uma tentativa no ContextLab.
+\begin{tikzpicture}[node distance=0.55cm]
+  \tikzset{every node/.append style={text width=0.62\textwidth}}
+  \node[caixa] (cfg) {Projeto e configuração\\\footnotesize Função-alvo, estratégia, agente e limites};
+  \node[caixa, below=of cfg] (ctx) {Preparação do contexto\\\footnotesize Seleção dos materiais permitidos e composição de L, R ou A};
+  \node[caixa, below=of ctx] (gen) {Geração pelo Codex\\\footnotesize Consultas permitidas e uma submissão final preservada};
+  \node[caixa, below=of gen] (ava) {Avaliação em Docker\\\footnotesize Execução da suíte e registro dos resultados por caso};
+  \node[caixa, below=of ava] (rev) {Revisão humana e análise\\\footnotesize Aprovação, cobertura focal, defeitos e relatórios};
+  \foreach \a/\b in {cfg/ctx, ctx/gen, gen/ava, ava/rev} \draw[seta] (\a) -- (\b);
+  \draw[seta, dashed, -{Rays[length=2.6mm]}] (ava.east) -- ++(0.8,0) coordinate (v) |- (gen.east);
+  \node[rotulo, text width=2.7cm, align=left, right=0.1cm of v, yshift=0.65cm, anchor=west]
+    {nenhum resultado volta ao agente};
+\end{tikzpicture}

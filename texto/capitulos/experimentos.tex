@@ -119,7 +119,7 @@ Detecção & Quais defeitos do inventário comum são revelados pela suíte apro
 
 A coleta de testes mencionada na tabela corresponde à identificação dos testes pelo executor, antes de executá-los, e difere da coleta dos dados do experimento. A cobertura focal, por sua vez, mede o código exercitado na função selecionada, em vez de considerar o arquivo inteiro.
 
-Uma suíte que satisfez as verificações automáticas aguardou revisão humana. Nessa revisão, o pesquisador examinou as asserções, a preservação do código de produção e o uso efetivo da função-alvo, verificando se ela não foi substituída por uma resposta simulada. A substituição das dependências da função-alvo por dublês de teste foi aceita, pois isolar a unidade testada de suas dependências é uma prática usual em testes unitários, e a função-alvo continua sendo executada. Essas suítes foram marcadas na revisão, para que também pudessem ser analisadas separadamente. Foi marcada como dublê a troca, durante o teste, de uma função ou objeto do projeto chamado pela função-alvo por uma versão simulada. Entradas simplificadas criadas pelo próprio teste e o controle do ambiente do processo não receberam essa marcação. A decisão e seu responsável foram registrados.
+Uma suíte que satisfez as verificações automáticas aguardou revisão humana. Nessa revisão, o pesquisador examinou as asserções, a preservação do código de produção e o uso efetivo da função-alvo, verificando se ela não foi substituída por uma resposta simulada. A substituição das dependências da função-alvo por dublês de teste foi aceita, pois isolar a unidade testada de suas dependências é uma prática usual em testes unitários, e a função-alvo continua sendo executada. Essas suítes foram marcadas na revisão, para que também pudessem ser analisadas separadamente. Foi marcada como dublê a troca, durante o teste, de uma função ou objeto do projeto chamado pela função-alvo por uma versão simulada. Entradas simplificadas criadas pelo próprio teste e o controle do ambiente do processo não receberam essa marcação. A decisão e seu responsável foram registrados. O Apêndice~\ref{ap:aprovacao} representa os desfechos possíveis de uma tentativa, da geração à revisão.
 
 As taxas consideram todas as gerações observáveis, inclusive as saídas inválidas, e a análise informa também o total planejado e as faltas por infraestrutura. A aprovação é tratada por suíte, de modo que os casos individuais que passaram não transformam uma entrega reprovada em uma fração de aprovação. As contagens por caso servem ao diagnóstico e são acompanhadas de suas causas, sem aumentar o número de unidades experimentais.
 
@@ -135,7 +135,7 @@ No exemplo da escrita de versões, inverter a preferência pelos formatos de men
 
 O conjunto de alterações elegíveis constitui o inventário de defeitos. Ele reuniu vinte alterações, entre uma e três por função, todas validadas por suas testemunhas antes da geração principal. O inventário permaneceu idêntico entre as estratégias e as repetições da mesma função, e nenhum defeito foi acrescentado ou modificado depois de observados os testes do Codex.
 
-A avaliação executou uma alteração por vez. Uma suíte aprovada detecta o defeito quando produz uma falha atribuível ao comportamento modificado. O esgotamento do tempo limite e a falha do avaliador têm categorias próprias e não contam automaticamente como detecção. Por se limitar a um conjunto pequeno de alterações, essa avaliação não representa todos os defeitos reais \cite{just2014}.
+A avaliação executou uma alteração por vez. Uma suíte aprovada detecta o defeito quando produz uma falha atribuível ao comportamento modificado. O esgotamento do tempo limite e a falha do avaliador têm categorias próprias e não contam automaticamente como detecção. O Apêndice~\ref{ap:defeitos} representa essa verificação em um fluxograma. Por se limitar a um conjunto pequeno de alterações, essa avaliação não representa todos os defeitos reais \cite{just2014}.
 
 \subsection{Resultados da QP1}
 \label{sec:resultados-qp1}
@@ -187,11 +187,11 @@ A avaliação inicial e as reavaliações solicitadas durante a revisão possuem
 
 Quanto ao consumo, foram utilizados os totais de \textit{tokens} de entrada e saída informados para a sessão, incluindo as interações intermediárias. As categorias de \textit{cache} e raciocínio foram preservadas, sem somá-las novamente a totais que já as incluem. Uma medição indisponível é tratada como ausente, com seu motivo, e a contagem de caracteres não substitui os \textit{tokens} reais.
 
-A coleta usou acesso por assinatura, sem cobrança marginal observável por tentativa. Por isso, o custo monetário apresentado é um cenário hipotético de preço da interface de programação de aplicações (API) do provedor, identificado separadamente da despesa efetiva. Ele multiplica os \textit{tokens} de cada categoria pelas tarifas padrão do modelo, em dólares por milhão de \textit{tokens}: 2,00 para entrada, 0,10 para entrada em \textit{cache}, 2,50 para escrita em \textit{cache} e 10,00 para saída, consultadas em 22 de novembro de 2026 na documentação do modelo \cite{openaiGpt62Sol}.
+A coleta usou acesso por assinatura, sem cobrança marginal observável por tentativa. Por isso, o custo monetário apresentado é um cenário hipotético de preço da interface de programação de aplicações (API) do provedor, identificado separadamente da despesa efetiva. Ele multiplica os \textit{tokens} de cada categoria pelas tarifas padrão do modelo, em dólares por milhão de \textit{tokens}: 2,00 para entrada, 0,10 para entrada em \textit{cache}, 2,50 para escrita em \textit{cache} e 10,00 para saída, consultadas em 22 de novembro de 2026 na documentação do modelo \cite{openaiGpt62Sol}. A coleta das 108 tentativas ocorreu no mesmo dia, 22 de novembro de 2026. Como o provedor pode alterar as tarifas e o comportamento de um modelo sem mudar seu identificador, os custos apresentados correspondem às tarifas dessa data, e uma nova coleta com o mesmo modelo pode resultar em consumo e custo diferentes.
 
 \subsection{Resultados da QP2}
 \label{sec:resultados-qp2}
-A Tabela~\ref{tab:recursos-estrategia} resume o consumo por estratégia. L e R tiveram consumo quase igual, com cerca de 24 mil \textit{tokens} de entrada por tentativa e menos de duas consultas. Nas 33 tentativas de A com consumo registrado, a média foi de 76.954 \textit{tokens} de entrada, cerca de 3,2 vezes a média de L ou de R. Nas 36 tentativas de A, o agente fez em média 7,8 consultas, com máximo de 13. Os \textit{tokens} de saída foram semelhantes nas três estratégias, e o tempo de geração variou pouco, de 50 a 57 segundos em média.
+A Tabela~\ref{tab:recursos-estrategia} resume o consumo por estratégia. L e R tiveram consumo quase igual, com cerca de 24 mil \textit{tokens} de entrada por tentativa e menos de duas consultas. Nas 33 tentativas de A com consumo registrado, a média foi de 76.954 \textit{tokens} de entrada, cerca de 3,2 vezes a média de L ou de R. A Figura~\ref{fig:tokens-tentativa} apresenta o consumo de cada tentativa. Nas 36 tentativas de A, o agente fez em média 7,8 consultas, com máximo de 13. Os \textit{tokens} de saída foram semelhantes nas três estratégias, e o tempo de geração variou pouco, de 50 a 57 segundos em média.
 
 \begin{table}[htbp]
 \centering\small
@@ -213,12 +213,20 @@ Custo estimado por tentativa (US\$) & 0,037 & 0,037 & 0,055\\
 Soma dos custos estimados (US\$) & 1,32 & 1,34 & 1,80\\
 \bottomrule
 \end{tabularx}
-\fonte{Registros da coleta principal. Em A, as medidas de \textit{tokens}, \textit{cache} e custo abrangem as 33 sessões com consumo registrado. O tempo de avaliação inicial considera as 33 entregas. As demais médias de A abrangem as 36 tentativas.}
+\fonte{Registros da coleta principal. Em A, as medidas de \textit{tokens}, \textit{cache} e custo abrangem as 33 sessões com consumo registrado. O tempo de avaliação inicial considera as 33 entregas. As demais médias de A abrangem as 36 tentativas. Custos a preços de API de 22 nov. 2026.}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\caption{\textit{Tokens} de entrada de cada tentativa, por estratégia}
+\label{fig:tokens-tentativa}
+\includegraphics[width=\textwidth]{figuras/graficos/tokens-por-tentativa.pdf}
+\fonte{Registros da coleta principal. Cada ponto representa uma tentativa, e o traço vertical marca a média da estratégia. As três tentativas de A sem contagem de \textit{tokens} não aparecem.}
+\end{figure}
 
 As três sessões de A encerradas pelo limite de contexto terminaram antes que o cliente informasse o consumo. As outras 33 somaram 2.539.487 \textit{tokens} de entrada. Dividido pelas 36 tentativas planejadas, esse subtotal corresponde a cerca de 70.541 \textit{tokens} por tentativa e estabelece um limite inferior para a média de A.
 
-Em A, o \textit{cache} atendeu 83\% da entrada registrada, à tarifa de um vigésimo do preço da entrada nova. Nas sessões com medição, o custo médio estimado de A foi cerca de 1,5 vez o de L ou de R. A soma dos custos estimados das 105 sessões com consumo conhecido foi de aproximadamente US\$~4,47. Essa parcela constitui um limite inferior para o custo das 108 tentativas no cenário de preço de API.
+Em A, o \textit{cache} atendeu 83\% da entrada registrada, à tarifa de um vigésimo do preço da entrada nova. Nas sessões com medição, o custo médio estimado de A foi cerca de 1,5 vez o de L ou de R. A soma dos custos estimados das 105 sessões com consumo conhecido foi de aproximadamente US\$~4,47, a preços de 22 de novembro de 2026. Essa parcela constitui um limite inferior para o custo das 108 tentativas no cenário de preço de API.
 
 \section{Avaliação da QP3: relação entre qualidade e esforço}
 \label{sec:qualidade-esforco}
@@ -230,7 +238,7 @@ Como a aprovação não assegura a detecção de defeitos, a razão é acompanha
 
 \subsection{Resultados da QP3}
 \label{sec:resultados-qp3}
-Como todas as suítes aprovadas tiveram cobertura focal completa e detectaram todos os defeitos de seus alvos, a taxa de aprovação distinguiu as estratégias na análise de esforço por suíte aprovada. A Tabela~\ref{tab:esforco-funcao} apresenta as razões por função. No conjunto das doze funções, L consumiu 28,6 mil \textit{tokens} de entrada por suíte aprovada, e R, 34,1 mil, com custos estimados de US\$~0,044 e US\$~0,054, respectivamente. Em A, a divisão do consumo conhecido pelas 30 suítes aprovadas fornece limites inferiores de aproximadamente 84,65 mil \textit{tokens} de entrada e US\$~0,060 por suíte aprovada.
+Como todas as suítes aprovadas tiveram cobertura focal completa e detectaram todos os defeitos de seus alvos, a taxa de aprovação distinguiu as estratégias na análise de esforço por suíte aprovada. A Tabela~\ref{tab:esforco-funcao} apresenta as razões por função, e a Figura~\ref{fig:esforco-funcao} as representa em gráfico. No conjunto das doze funções, L consumiu 28,6 mil \textit{tokens} de entrada por suíte aprovada, e R, 34,1 mil, com custos estimados de US\$~0,044 e US\$~0,054, respectivamente. Em A, a divisão do consumo conhecido pelas 30 suítes aprovadas fornece limites inferiores de aproximadamente 84,65 mil \textit{tokens} de entrada e US\$~0,060 por suíte aprovada.
 
 \begin{table}[htbp]
 \centering\small
@@ -255,8 +263,16 @@ Função & L & R & A & L & R & A\\
 \texttt{es.nif.validate} & 24,0 & 29,0 & 110,8 & 0,031 & 0,042 & 0,075\\
 \bottomrule
 \end{tabularx}
-\fonte{Registros da coleta principal. O traço indica razão indefinida, sem suíte aprovada ou com tentativa sem contagem de \textit{tokens}.}
+\fonte{Registros da coleta principal. O traço indica razão indefinida, sem suíte aprovada ou com tentativa sem contagem de \textit{tokens}. Custos a preços de API de 22 nov. 2026.}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\caption{Esforço por suíte aprovada, por função, em milhares de \textit{tokens} de entrada e em custo estimado}
+\label{fig:esforco-funcao}
+\includegraphics[width=\textwidth]{figuras/graficos/esforco-por-funcao.pdf}
+\fonte{Registros da coleta principal, os mesmos da Tabela~\ref{tab:esforco-funcao}. O traço indica razão indefinida. Custos a preços de API de 22 nov. 2026.}
+\end{figure}
 
 Em \textit{tokens}, L teve o menor esforço em sete funções e R em quatro. Em duas delas, \texttt{find\_insert\_position} e \texttt{get\_version\_from\_tag}, a estratégia de menor esforço aprovou menos suítes que outra. Em custo, L teve o menor esforço em oito funções, R em duas e A em uma, \texttt{find\_insert\_position}, e em nenhuma delas a estratégia mais barata aprovou menos que as demais. A diferença entre as duas contagens decorre do \textit{cache}, que reduz mais o custo de A que o de L e R. Em \texttt{VersionConfig.parse}, a razão ficou indefinida em todas as estratégias.
 
